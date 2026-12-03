@@ -1,0 +1,28 @@
+1
+00:00:02,670 --> 00:00:12,155
+Stereo Arcade also includes three perceptual puzzle modes. Memory reveals nine floating shapes for a few seconds before asking you to locate each one.
+
+2
+00:00:12,696 --> 00:00:20,516
+Spot the Outlier displays twelve shapes where a single odd one out differs by shape, size, or depth elevation. Click it to score.
+
+3
+00:00:21,053 --> 00:00:29,793
+Word Search floats an entire grid of depth-rendered letters, with target words listed in the status bar. Click the first and last letter of a word to claim it.
+
+4
+00:00:30,320 --> 00:00:37,305
+Because everyone's eyes fuse differently, the Appearance menu turns Stereo Arcade into a live optical instrument.
+
+5
+00:00:37,928 --> 00:00:44,588
+Switch Noise mode between RGB, Grayscale, and crisp Black and White dots to match your visual comfort.
+
+6
+00:00:45,188 --> 00:00:52,168
+Dial in Eye separation and Depth factor, or disable Auto ribbon width to set the repeating pattern period manually.
+
+7
+00:00:52,751 --> 00:00:59,261
+Click Reset knobs at any time to restore the default optical settings. Thanks for watching Stereo Arcade!
+

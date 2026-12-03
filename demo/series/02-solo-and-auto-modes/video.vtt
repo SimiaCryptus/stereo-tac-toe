@@ -1,0 +1,26 @@
+WEBVTT
+
+1
+00:00:02.665 --> 00:00:08.685
+Open the Game menu to switch modes. Each mode comes with a short description and its own dedicated settings.
+
+2
+00:00:09.256 --> 00:00:16.941
+In 1-player Tic-Tac-Toe, you face a computer opponent on the hidden board. Let's toggle Depth view so we can watch the AI respond.
+
+3
+00:00:17.411 --> 00:00:26.236
+Place X in the center cell, and moments later the computer drops O into a corner. Take another cell and the AI immediately blocks or counters.
+
+4
+00:00:26.768 --> 00:00:33.708
+For hands-free fusion practice, switch to 0-player Tic-Tac-Toe. Two computer players trade moves at a steady pace.
+
+5
+00:00:34.354 --> 00:00:40.619
+Let's dial the move delay down to half a second and close the menu so we can watch marks rise out of the noise.
+
+6
+00:00:41.236 --> 00:00:48.141
+Peek at the depth map to follow the live tally, then press Space to pause the match whenever you want to hold a frame.
+
