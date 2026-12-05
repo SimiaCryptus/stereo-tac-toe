@@ -1,24 +1,24 @@
 1
-00:00:02,702 --> 00:00:09,182
+00:00:02,736 --> 00:00:09,216
 Open the Game menu to switch modes. Each mode comes with a short description and its own dedicated settings.
 
 2
-00:00:09,782 --> 00:00:17,782
+00:00:09,811 --> 00:00:17,811
 In 1-player Tic-Tac-Toe, you face a computer opponent on the hidden board. Let's toggle Depth view so we can watch the AI respond.
 
 3
-00:00:18,255 --> 00:00:27,935
+00:00:18,277 --> 00:00:27,957
 Place X in the center cell, and moments later the computer drops O into a corner. Take another cell and the AI immediately blocks or counters.
 
 4
-00:00:28,484 --> 00:00:36,004
+00:00:28,490 --> 00:00:36,010
 For hands-free fusion practice, switch to 0-player Tic-Tac-Toe. Two computer players trade moves at a steady pace.
 
 5
-00:00:36,653 --> 00:00:42,973
+00:00:36,621 --> 00:00:42,941
 Let's dial the move delay down to half a second and close the menu so we can watch marks rise out of the noise.
 
 6
-00:00:43,653 --> 00:00:50,133
+00:00:43,613 --> 00:00:50,093
 Peek at the depth map to follow the live tally, then press Space to pause the match whenever you want to hold a frame.
 
