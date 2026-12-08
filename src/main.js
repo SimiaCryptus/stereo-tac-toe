@@ -7,6 +7,8 @@ import { Stereogram } from './stereogram.js';
 import { Diagnostics } from './diagnostics.js';
 import { Controls } from './controls.js';
 import { MODES, createMode } from './modes/index.js';
+import { themes, applyTheme, getTheme } from '../themes.js';
+import { createThemeSync } from './color/themeSync.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -85,6 +87,8 @@ const input = new Input(canvas, () => mode, markDirty);
 
 // Appearance menu: stereogram / noise / depth / drawing / animation knobs.
 // Game menu: mode picker plus only the active mode's settings.
+let themeSync = null;
+
 const controls = new Controls({
   appearanceEl,
   gameEl: gameSettingsEl,
@@ -100,6 +104,23 @@ const controls = new Controls({
   },
   getSize: () => ({ w: CONFIG.WIDTH, h: CONFIG.HEIGHT }),
   canvas,
+  themes,
+  onThemeSelect: (id) => {
+    if (themeSync) themeSync.select(id);
+  },
+});
+
+themeSync = createThemeSync({
+  gameId: 'stereo-arcade',
+  themes,
+  onApply: (themeId, info) => {
+    const theme = applyTheme(themeId) || getTheme(themeId);
+    controls.setActiveTheme(info.choice, themeId);
+    if (theme && theme.swatches) {
+      diagnostics.setPalette(theme.swatches);
+    }
+    markDirty();
+  },
 });
 
 function setMode(id) {

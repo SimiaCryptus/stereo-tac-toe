@@ -111,7 +111,17 @@ export class Controls {
   // gameEl: container for the active mode's settings.
   // onRedraw(): mark dirty. onPatternChange(): rebuild noise ribbon.
   // onResize(w,h): change canvas resolution. getSize(): current {w,h}.
-  constructor({ appearanceEl, gameEl, onRedraw, onPatternChange, onResize, getSize, canvas }) {
+  constructor({
+    appearanceEl,
+    gameEl,
+    onRedraw,
+    onPatternChange,
+    onResize,
+    getSize,
+    canvas,
+    themes = [],
+    onThemeSelect = null,
+  }) {
     this.appearanceEl = appearanceEl;
     this.gameEl = gameEl;
     this.onRedraw = onRedraw;
@@ -119,6 +129,9 @@ export class Controls {
     this.onResize = onResize;
     this.getSize = getSize;
     this.canvas = canvas;
+    this.themes = themes;
+    this.onThemeSelect = onThemeSelect;
+    this.themeButtons = new Map();
     this.inputs = new Map();
     this.gameKeys = [];
     this._buildAppearance();
@@ -172,6 +185,17 @@ export class Controls {
     resSection.appendChild(this._buildResolutionRow());
     panel.appendChild(resSection);
 
+    // Theme swatch picker (built dynamically from themes.js manifest).
+    if (this.themes.length > 0 && this.onThemeSelect) {
+      const themeSection = document.createElement('fieldset');
+      themeSection.className = 'knob-group knob-group--wide';
+      const themeLegend = document.createElement('legend');
+      themeLegend.textContent = 'Theme';
+      themeSection.appendChild(themeLegend);
+      themeSection.appendChild(this._buildThemeSwatches());
+      panel.appendChild(themeSection);
+    }
+
     // Action buttons row.
     const actions = document.createElement('div');
     actions.className = 'panel-actions';
@@ -197,6 +221,60 @@ export class Controls {
     panel.appendChild(actions);
 
     this.appearanceEl.appendChild(panel);
+  }
+
+  _buildThemeSwatches() {
+    const wrap = document.createElement('div');
+    wrap.className = 'theme-swatches';
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', 'Color theme');
+
+    const makeChip = (id, label, dots) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'theme-chip';
+      btn.dataset.themeId = id;
+      btn.setAttribute('aria-pressed', 'false');
+
+      if (dots && dots.length) {
+        const dotWrap = document.createElement('span');
+        dotWrap.className = 'theme-dots';
+        dotWrap.setAttribute('aria-hidden', 'true');
+        for (const color of dots) {
+          const dot = document.createElement('span');
+          dot.className = 'theme-dot';
+          dot.style.background = color;
+          dotWrap.appendChild(dot);
+        }
+        btn.appendChild(dotWrap);
+      }
+
+      const text = document.createElement('span');
+      text.textContent = label;
+      btn.appendChild(text);
+
+      btn.addEventListener('click', () => {
+        this.onThemeSelect(id);
+      });
+
+      this.themeButtons.set(id, btn);
+      return btn;
+    };
+
+    wrap.appendChild(makeChip('auto', 'Auto', null));
+    for (const t of this.themes) {
+      const s = t.swatches || {};
+      const dots = [s.canvas, s.brand, s.accent].filter(Boolean);
+      wrap.appendChild(makeChip(t.id, t.label || t.id, dots));
+    }
+    return wrap;
+  }
+
+  setActiveTheme(choice, resolvedId) {
+    const activeKey = choice === 'auto' ? 'auto' : resolvedId;
+    for (const [id, btn] of this.themeButtons) {
+      btn.setAttribute('aria-pressed', String(id === activeKey));
+    }
   }
 
   _buildResolutionRow() {

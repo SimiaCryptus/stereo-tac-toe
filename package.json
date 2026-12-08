@@ -1,0 +1,9 @@
+{
+  "name": "stereo-arcade",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "solve:theme": "node .themecad/themecad.mjs solve theme.themecad.js --strict --json"
+  }
+}
