@@ -29,7 +29,11 @@ body {
     sans-serif;
   background: var(--color-canvas);
   color: var(--color-text);
-  padding: 0.5rem 0.75rem 1.5rem;
+  padding:
+    max(0.5rem, env(safe-area-inset-top, 0px))
+    max(0.75rem, env(safe-area-inset-right, 0px))
+    max(1.5rem, env(safe-area-inset-bottom, 0px))
+    max(0.75rem, env(safe-area-inset-left, 0px));
 }
 
 main {
@@ -44,24 +48,8 @@ main {
   gap: 0.6rem;
   flex-wrap: wrap;
   margin-bottom: 0.5rem;
+  padding-left: max(0px, var(--cognotik-safe-left, 0px));
   font-size: 0.85rem;
-}
-
-.title {
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
-  color: var(--color-text);
-  white-space: nowrap;
-}
-
-.home-link {
-  color: var(--color-link);
-  text-decoration: none;
-  font-size: 1rem;
-}
-.home-link:hover {
-  color: var(--color-brand-hover);
-  text-decoration: underline;
 }
 
 .hint {
@@ -144,6 +132,7 @@ kbd {
   z-index: 30;
   width: min(92vw, 780px);
   max-height: 74vh;
+  max-height: 74dvh;
   overflow: auto;
   background: var(--color-surface-1);
   border: 1px solid var(--color-border);
@@ -350,6 +339,7 @@ canvas {
 canvas:fullscreen {
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   max-width: none;
   object-fit: contain;
   background: var(--color-canvas);
@@ -360,6 +350,7 @@ canvas:fullscreen {
 canvas:-webkit-full-screen {
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   background: var(--color-canvas);
   border: none;
 }
