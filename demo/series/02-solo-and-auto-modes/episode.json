@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-solo-and-auto-modes",
+  "title": "Episode 2 — Solo AI & Zero-Player Fusion Trainer",
+  "projectName": "Stereo Arcade",
+  "generatedAt": "2026-12-08T14:35:09.675Z",
+  "theme": "dark",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 2: 1-player AI opponent and 0-player auto-play trainer",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Game menu showing 1-player Tic-Tac-Toe and its Computer plays setting.",
+          "imageRelPath": "screenshots/01-game-menu-solo.png",
+          "alt": "Game menu showing 1-player Tic-Tac-Toe and its Computer plays setting."
+        },
+        {
+          "kind": "screenshot",
+          "text": "1-player Tic-Tac-Toe depth view after trading moves with the computer AI.",
+          "imageRelPath": "screenshots/02-solo-ai-depth.png",
+          "alt": "1-player Tic-Tac-Toe depth view after trading moves with the computer AI."
+        },
+        {
+          "kind": "screenshot",
+          "text": "0-player Tic-Tac-Toe selected with its Move delay slider.",
+          "imageRelPath": "screenshots/03-game-menu-auto.png",
+          "alt": "0-player Tic-Tac-Toe selected with its Move delay slider."
+        },
+        {
+          "kind": "screenshot",
+          "text": "0-player auto-play running inside the live stereogram.",
+          "imageRelPath": "screenshots/04-auto-play-stereogram.png",
+          "alt": "0-player auto-play running inside the live stereogram."
+        },
+        {
+          "kind": "screenshot",
+          "text": "0-player depth view paused via Space with live tally in the status bar.",
+          "imageRelPath": "screenshots/05-auto-play-paused.png",
+          "alt": "0-player depth view paused via Space with live tally in the status bar."
+        }
+      ],
+      "durationMs": 5680
+    }
+  ]
+}

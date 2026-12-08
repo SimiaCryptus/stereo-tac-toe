@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Stereo Arcade",
+  "generatedAt": "2026-12-08T14:35:32.735Z",
+  "episodes": [
+    {
+      "slug": "01-magic-eye-basics",
+      "title": "Episode 1 — Magic Eye Basics & Depth Map",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "02-solo-and-auto-modes",
+      "title": "Episode 2 — Solo AI & Zero-Player Fusion Trainer",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "03-arcade-action-modes",
+      "title": "Episode 3 — Stereo Pong & Depth Maze",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "04-perception-and-tuning",
+      "title": "Episode 4 — Perception Puzzles & Stereogram Tuning",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    }
+  ]
+}

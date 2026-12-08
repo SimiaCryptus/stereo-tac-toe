@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-magic-eye-basics",
+  "title": "Episode 1 — Magic Eye Basics & Depth Map",
+  "projectName": "Stereo Arcade",
+  "generatedAt": "2026-12-08T14:35:03.876Z",
+  "theme": "dark",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 6
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 1: Stereo Tic-Tac-Toe, depth map peek, and winning match",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Initial autostereogram view hiding the 3x3 tic-tac-toe board.",
+          "imageRelPath": "screenshots/01-initial-stereogram.png",
+          "alt": "Initial autostereogram view hiding the 3x3 tic-tac-toe board."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Pressing D reveals the raw grayscale depth map of the empty grid and cursor.",
+          "imageRelPath": "screenshots/02-depth-map-empty.png",
+          "alt": "Pressing D reveals the raw grayscale depth map of the empty grid and cursor."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Mid-game depth map showing distinct elevation layers for the grid, X/O marks, and cursor.",
+          "imageRelPath": "screenshots/03-depth-map-midgame.png",
+          "alt": "Mid-game depth map showing distinct elevation layers for the grid, X/O marks, and cursor."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Back in autostereogram view with four marks encoded in the noise field.",
+          "imageRelPath": "screenshots/04-stereogram-midgame.png",
+          "alt": "Back in autostereogram view with four marks encoded in the noise field."
+        },
+        {
+          "kind": "screenshot",
+          "text": "X wins along the main diagonal with the victory line rendered in the depth buffer.",
+          "imageRelPath": "screenshots/05-depth-map-victory.png",
+          "alt": "X wins along the main diagonal with the victory line rendered in the depth buffer."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Board cleared and ready for a fresh game.",
+          "imageRelPath": "screenshots/06-board-reset.png",
+          "alt": "Board cleared and ready for a fresh game."
+        }
+      ],
+      "durationMs": 3527
+    }
+  ]
+}

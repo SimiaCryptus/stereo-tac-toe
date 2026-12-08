@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-perception-and-tuning",
+  "title": "Episode 4 — Perception Puzzles & Stereogram Tuning",
+  "projectName": "Stereo Arcade",
+  "generatedAt": "2026-12-08T14:35:32.207Z",
+  "theme": "dark",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 7
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 4: Memory, Outlier, Word Search, and live Appearance tuning",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Memory mode depth view revealing nine distinct geometric shapes.",
+          "imageRelPath": "screenshots/01-memory-depth-reveal.png",
+          "alt": "Memory mode depth view revealing nine distinct geometric shapes."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Spot the Outlier mode displaying twelve shapes with one subtle difference.",
+          "imageRelPath": "screenshots/02-outlier-depth.png",
+          "alt": "Spot the Outlier mode displaying twelve shapes with one subtle difference."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Word Search mode with depth-rendered letters and target words in the status bar.",
+          "imageRelPath": "screenshots/03-wordsearch-depth.png",
+          "alt": "Word Search mode with depth-rendered letters and target words in the status bar."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Appearance panel exposing Stereogram, Noise, Depth, Drawing, Animation, and Resolution knobs.",
+          "imageRelPath": "screenshots/04-appearance-panel-open.png",
+          "alt": "Appearance panel exposing Stereogram, Noise, Depth, Drawing, Animation, and Resolution knobs."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Stereogram switched to high-contrast Black & White dot noise.",
+          "imageRelPath": "screenshots/05-appearance-bw-noise.png",
+          "alt": "Stereogram switched to high-contrast Black & White dot noise."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Custom eye separation, depth factor, and manual pattern width unlocked.",
+          "imageRelPath": "screenshots/06-appearance-tuned.png",
+          "alt": "Custom eye separation, depth factor, and manual pattern width unlocked."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Default RGB stereogram restored after clicking Reset knobs.",
+          "imageRelPath": "screenshots/07-appearance-restored.png",
+          "alt": "Default RGB stereogram restored after clicking Reset knobs."
+        }
+      ],
+      "durationMs": 7103
+    }
+  ]
+}

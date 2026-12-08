@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-arcade-action-modes",
+  "title": "Episode 3 — Stereo Pong & Depth Maze",
+  "projectName": "Stereo Arcade",
+  "generatedAt": "2026-12-08T14:35:24.964Z",
+  "theme": "dark",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 3: Stereo Pong rally and Depth Maze navigation",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Stereo Pong depth view showing the net, paddles, and ball at distinct depths.",
+          "imageRelPath": "screenshots/01-pong-depth-rally.png",
+          "alt": "Stereo Pong depth view showing the net, paddles, and ball at distinct depths."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live Pong rally inside the autostereogram.",
+          "imageRelPath": "screenshots/02-pong-stereogram.png",
+          "alt": "Live Pong rally inside the autostereogram."
+        },
+        {
+          "kind": "screenshot",
+          "text": "6x6 procedural Maze in depth view with start disc, X hazards, and exit ring.",
+          "imageRelPath": "screenshots/03-maze-depth-initial.png",
+          "alt": "6x6 procedural Maze in depth view with start disc, X hazards, and exit ring."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Maze after steering the raised disc through open corridors.",
+          "imageRelPath": "screenshots/04-maze-depth-progress.png",
+          "alt": "Maze after steering the raised disc through open corridors."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Fresh 10x10 Maze generated after raising Maze size and clicking New Game.",
+          "imageRelPath": "screenshots/05-maze-resized-10x10.png",
+          "alt": "Fresh 10x10 Maze generated after raising Maze size and clicking New Game."
+        }
+      ],
+      "durationMs": 15152
+    }
+  ]
+}
