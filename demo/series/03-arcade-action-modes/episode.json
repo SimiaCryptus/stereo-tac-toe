@@ -3,7 +3,7 @@
   "slug": "03-arcade-action-modes",
   "title": "Episode 3 — Stereo Pong & Depth Maze",
   "projectName": "Stereo Arcade",
-  "generatedAt": "2026-12-08T14:35:24.964Z",
+  "generatedAt": "2026-12-08T15:34:35.802Z",
   "theme": "dark",
   "stats": {
     "sectionsTotal": 1,
@@ -11,7 +11,17 @@
     "sectionsFailed": 0,
     "screenshots": 5
   },
-  "video": null,
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 71.56,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
   "sections": [
     {
       "title": "Episode 3: Stereo Pong rally and Depth Maze navigation",
@@ -48,7 +58,7 @@
           "alt": "Fresh 10x10 Maze generated after raising Maze size and clicking New Game."
         }
       ],
-      "durationMs": 15152
+      "durationMs": 71283
     }
   ]
 }

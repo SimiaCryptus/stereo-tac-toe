@@ -1,43 +1,63 @@
 {
   "schemaVersion": 1,
   "projectName": "Stereo Arcade",
-  "generatedAt": "2026-12-08T14:35:32.735Z",
+  "generatedAt": "2026-12-08T15:35:49.788Z",
   "episodes": [
     {
       "slug": "01-magic-eye-basics",
       "title": "Episode 1 — Magic Eye Basics & Depth Map",
+      "duration": "63.0s",
+      "durationSec": 62.96,
+      "provider": "elevenlabs",
+      "cueCount": 7,
       "hasVideo": true,
       "hasSrt": true,
       "hasVtt": true,
       "hasReport": true,
-      "hasManifest": true
+      "hasManifest": true,
+      "hasTimeline": true
     },
     {
       "slug": "02-solo-and-auto-modes",
       "title": "Episode 2 — Solo AI & Zero-Player Fusion Trainer",
+      "duration": "54.7s",
+      "durationSec": 54.72,
+      "provider": "elevenlabs",
+      "cueCount": 6,
       "hasVideo": true,
       "hasSrt": true,
       "hasVtt": true,
       "hasReport": true,
-      "hasManifest": true
+      "hasManifest": true,
+      "hasTimeline": true
     },
     {
       "slug": "03-arcade-action-modes",
       "title": "Episode 3 — Stereo Pong & Depth Maze",
+      "duration": "71.6s",
+      "durationSec": 71.56,
+      "provider": "elevenlabs",
+      "cueCount": 6,
       "hasVideo": true,
       "hasSrt": true,
       "hasVtt": true,
       "hasReport": true,
-      "hasManifest": true
+      "hasManifest": true,
+      "hasTimeline": true
     },
     {
       "slug": "04-perception-and-tuning",
       "title": "Episode 4 — Perception Puzzles & Stereogram Tuning",
+      "duration": "67.0s",
+      "durationSec": 67,
+      "provider": "elevenlabs",
+      "cueCount": 7,
       "hasVideo": true,
       "hasSrt": true,
       "hasVtt": true,
       "hasReport": true,
-      "hasManifest": true
+      "hasManifest": true,
+      "hasTimeline": true
     }
   ]
 }

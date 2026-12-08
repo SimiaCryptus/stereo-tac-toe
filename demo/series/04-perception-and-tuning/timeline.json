@@ -1,0 +1,1003 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-perception-and-tuning",
+  "title": "Episode 4 — Perception Puzzles & Stereogram Tuning",
+  "projectName": "Stereo Arcade",
+  "generatedAt": "2026-12-08T15:35:49.533Z",
+  "clockOriginEpochMs": 1796744075907,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 67000,
+    "rawVideoDurationMs": 66480
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 1,
+      "endMs": 2487,
+      "durationMs": 2486,
+      "label": "Perception Puzzles & Tuning"
+    },
+    "gameplay": {
+      "startMs": 2487,
+      "endMs": 62737,
+      "durationMs": 60250,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 62737,
+      "endMs": 66629,
+      "durationMs": 3892,
+      "label": "Explore Stereo Arcade · Autostereogram Games"
+    },
+    "sections": [
+      {
+        "title": "Episode 4: Memory, Outlier, Word Search, and live Appearance tuning",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 66630,
+        "durationMs": 66695
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Perception Puzzles & Tuning",
+      "startMs": 1,
+      "endMs": 2487,
+      "box": {
+        "x": 165.1,
+        "y": 305.5,
+        "width": 1109.7,
+        "height": 410.9,
+        "normX": 0.1147,
+        "normY": 0.3055,
+        "normWidth": 0.7706,
+        "normHeight": 0.4109
+      },
+      "data": {
+        "badge": "Episode 4",
+        "title": "Perception Puzzles & Tuning",
+        "subtitle": "Explore Memory, Spot the Outlier, Word Search, and the live stereogram Appearance controls.",
+        "commands": [
+          "Memory",
+          "Outlier",
+          "Word Search",
+          "Appearance Knobs"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2486
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2746,
+      "endMs": 12506,
+      "durationMs": 9760,
+      "data": {
+        "cueIndex": 1,
+        "text": "Stereo Arcade also includes three perceptual puzzle modes. Memory reveals nine floating shapes for a few seconds before asking you to locate each one.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "key",
+      "label": "d",
+      "startMs": 2746,
+      "endMs": 3059,
+      "data": {
+        "key": "d"
+      },
+      "id": 3,
+      "durationMs": 313
+    },
+    {
+      "kind": "click",
+      "label": "game-btn",
+      "startMs": 3707,
+      "endMs": 4080,
+      "point": {
+        "x": 322.6,
+        "y": 22.6,
+        "normX": 0.224,
+        "normY": 0.0226
+      },
+      "box": {
+        "x": 284.6,
+        "y": 8,
+        "width": 76,
+        "height": 29.2,
+        "normX": 0.1976,
+        "normY": 0.008,
+        "normWidth": 0.0528,
+        "normHeight": 0.0292
+      },
+      "target": {
+        "tag": "button",
+        "id": "game-btn",
+        "className": "menu-btn",
+        "text": "Game ▾"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 3080
+      },
+      "id": 4,
+      "durationMs": 373
+    },
+    {
+      "kind": "select",
+      "label": "mode",
+      "startMs": 4080,
+      "endMs": 5175,
+      "point": {
+        "x": 454.6,
+        "y": 97.1,
+        "normX": 0.3157,
+        "normY": 0.0971
+      },
+      "box": {
+        "x": 297.6,
+        "y": 83.6,
+        "width": 314,
+        "height": 27,
+        "normX": 0.2066,
+        "normY": 0.0836,
+        "normWidth": 0.2181,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "select",
+        "id": "mode",
+        "text": "Tic-Tac-Toe Tic-Tac-Toe (1-player) Tic-Tac-Toe (0-player) Memory Spot the Outlie"
+      },
+      "data": {
+        "value": "memory"
+      },
+      "id": 5,
+      "durationMs": 1095
+    },
+    {
+      "kind": "click",
+      "label": "game-btn",
+      "startMs": 5822,
+      "endMs": 6175,
+      "point": {
+        "x": 322.6,
+        "y": 22.6,
+        "normX": 0.224,
+        "normY": 0.0226
+      },
+      "box": {
+        "x": 284.6,
+        "y": 8,
+        "width": 76,
+        "height": 29.2,
+        "normX": 0.1976,
+        "normY": 0.008,
+        "normWidth": 0.0528,
+        "normHeight": 0.0292
+      },
+      "target": {
+        "tag": "button",
+        "id": "game-btn",
+        "className": "menu-btn",
+        "text": "Game ▾"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 5175
+      },
+      "id": 6,
+      "durationMs": 353
+    },
+    {
+      "kind": "screenshot",
+      "label": "memory-depth-reveal",
+      "startMs": 12974,
+      "endMs": 13046,
+      "data": {
+        "slug": "memory-depth-reveal",
+        "narrative": "Memory mode depth view revealing nine distinct geometric shapes.",
+        "imageRelPath": "screenshots/01-memory-depth-reveal.png",
+        "index": 1
+      },
+      "id": 7,
+      "durationMs": 72
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13046,
+      "endMs": 21606,
+      "durationMs": 8560,
+      "data": {
+        "cueIndex": 2,
+        "text": "Spot the Outlier displays twelve shapes where a single odd one out differs by shape, size, or depth elevation. Click it to score.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 8
+    },
+    {
+      "kind": "click",
+      "label": "game-btn",
+      "startMs": 13676,
+      "endMs": 14044,
+      "point": {
+        "x": 322.6,
+        "y": 22.6,
+        "normX": 0.224,
+        "normY": 0.0226
+      },
+      "box": {
+        "x": 284.6,
+        "y": 8,
+        "width": 76,
+        "height": 29.2,
+        "normX": 0.1976,
+        "normY": 0.008,
+        "normWidth": 0.0528,
+        "normHeight": 0.0292
+      },
+      "target": {
+        "tag": "button",
+        "id": "game-btn",
+        "className": "menu-btn",
+        "text": "Game ▾"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13050
+      },
+      "id": 9,
+      "durationMs": 368
+    },
+    {
+      "kind": "select",
+      "label": "mode",
+      "startMs": 14044,
+      "endMs": 15167,
+      "point": {
+        "x": 454.6,
+        "y": 97.1,
+        "normX": 0.3157,
+        "normY": 0.0971
+      },
+      "box": {
+        "x": 297.6,
+        "y": 83.6,
+        "width": 314,
+        "height": 27,
+        "normX": 0.2066,
+        "normY": 0.0836,
+        "normWidth": 0.2181,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "select",
+        "id": "mode",
+        "text": "Tic-Tac-Toe Tic-Tac-Toe (1-player) Tic-Tac-Toe (0-player) Memory Spot the Outlie"
+      },
+      "data": {
+        "value": "outlier"
+      },
+      "id": 10,
+      "durationMs": 1123
+    },
+    {
+      "kind": "click",
+      "label": "game-btn",
+      "startMs": 15788,
+      "endMs": 16140,
+      "point": {
+        "x": 322.6,
+        "y": 22.6,
+        "normX": 0.224,
+        "normY": 0.0226
+      },
+      "box": {
+        "x": 284.6,
+        "y": 8,
+        "width": 76,
+        "height": 29.2,
+        "normX": 0.1976,
+        "normY": 0.008,
+        "normWidth": 0.0528,
+        "normHeight": 0.0292
+      },
+      "target": {
+        "tag": "button",
+        "id": "game-btn",
+        "className": "menu-btn",
+        "text": "Game ▾"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 15167
+      },
+      "id": 11,
+      "durationMs": 352
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 16608,
+      "endMs": 17023,
+      "point": {
+        "x": 505,
+        "y": 361,
+        "normX": 0.3507,
+        "normY": 0.361
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 16146
+      },
+      "id": 12,
+      "durationMs": 415
+    },
+    {
+      "kind": "screenshot",
+      "label": "outlier-depth",
+      "startMs": 22072,
+      "endMs": 22144,
+      "data": {
+        "slug": "outlier-depth",
+        "narrative": "Spot the Outlier mode displaying twelve shapes with one subtle difference.",
+        "imageRelPath": "screenshots/02-outlier-depth.png",
+        "index": 2
+      },
+      "id": 13,
+      "durationMs": 72
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 22144,
+      "endMs": 31264,
+      "durationMs": 9120,
+      "data": {
+        "cueIndex": 3,
+        "text": "Word Search floats an entire grid of depth-rendered letters, with target words listed in the status bar. Click the first and last letter of a word to claim it.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "click",
+      "label": "game-btn",
+      "startMs": 22799,
+      "endMs": 23176,
+      "point": {
+        "x": 322.6,
+        "y": 22.6,
+        "normX": 0.224,
+        "normY": 0.0226
+      },
+      "box": {
+        "x": 284.6,
+        "y": 8,
+        "width": 76,
+        "height": 29.2,
+        "normX": 0.1976,
+        "normY": 0.008,
+        "normWidth": 0.0528,
+        "normHeight": 0.0292
+      },
+      "target": {
+        "tag": "button",
+        "id": "game-btn",
+        "className": "menu-btn",
+        "text": "Game ▾"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 22147
+      },
+      "id": 15,
+      "durationMs": 377
+    },
+    {
+      "kind": "select",
+      "label": "mode",
+      "startMs": 23177,
+      "endMs": 24290,
+      "point": {
+        "x": 454.6,
+        "y": 97.1,
+        "normX": 0.3157,
+        "normY": 0.0971
+      },
+      "box": {
+        "x": 297.6,
+        "y": 83.6,
+        "width": 314,
+        "height": 27,
+        "normX": 0.2066,
+        "normY": 0.0836,
+        "normWidth": 0.2181,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "select",
+        "id": "mode",
+        "text": "Tic-Tac-Toe Tic-Tac-Toe (1-player) Tic-Tac-Toe (0-player) Memory Spot the Outlie"
+      },
+      "data": {
+        "value": "wordsearch"
+      },
+      "id": 16,
+      "durationMs": 1113
+    },
+    {
+      "kind": "click",
+      "label": "game-btn",
+      "startMs": 24922,
+      "endMs": 25275,
+      "point": {
+        "x": 322.6,
+        "y": 22.6,
+        "normX": 0.224,
+        "normY": 0.0226
+      },
+      "box": {
+        "x": 284.6,
+        "y": 8,
+        "width": 76,
+        "height": 29.2,
+        "normX": 0.1976,
+        "normY": 0.008,
+        "normWidth": 0.0528,
+        "normHeight": 0.0292
+      },
+      "target": {
+        "tag": "button",
+        "id": "game-btn",
+        "className": "menu-btn",
+        "text": "Game ▾"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24290
+      },
+      "id": 17,
+      "durationMs": 353
+    },
+    {
+      "kind": "screenshot",
+      "label": "wordsearch-depth",
+      "startMs": 31733,
+      "endMs": 31793,
+      "data": {
+        "slug": "wordsearch-depth",
+        "narrative": "Word Search mode with depth-rendered letters and target words in the status bar.",
+        "imageRelPath": "screenshots/03-wordsearch-depth.png",
+        "index": 3
+      },
+      "id": 18,
+      "durationMs": 60
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 31793,
+      "endMs": 38993,
+      "durationMs": 7200,
+      "data": {
+        "cueIndex": 4,
+        "text": "Because everyone's eyes fuse differently, the Appearance menu turns Stereo Arcade into a live optical instrument.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 19
+    },
+    {
+      "kind": "key",
+      "label": "d",
+      "startMs": 31793,
+      "endMs": 32100,
+      "data": {
+        "key": "d"
+      },
+      "id": 20,
+      "durationMs": 307
+    },
+    {
+      "kind": "click",
+      "label": "game-btn",
+      "startMs": 32741,
+      "endMs": 33124,
+      "point": {
+        "x": 322.6,
+        "y": 22.6,
+        "normX": 0.224,
+        "normY": 0.0226
+      },
+      "box": {
+        "x": 284.6,
+        "y": 8,
+        "width": 76,
+        "height": 29.2,
+        "normX": 0.1976,
+        "normY": 0.008,
+        "normWidth": 0.0528,
+        "normHeight": 0.0292
+      },
+      "target": {
+        "tag": "button",
+        "id": "game-btn",
+        "className": "menu-btn",
+        "text": "Game ▾"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 32106
+      },
+      "id": 21,
+      "durationMs": 383
+    },
+    {
+      "kind": "select",
+      "label": "mode",
+      "startMs": 33124,
+      "endMs": 34429,
+      "point": {
+        "x": 454.6,
+        "y": 97.1,
+        "normX": 0.3157,
+        "normY": 0.0971
+      },
+      "box": {
+        "x": 297.6,
+        "y": 83.6,
+        "width": 314,
+        "height": 27,
+        "normX": 0.2066,
+        "normY": 0.0836,
+        "normWidth": 0.2181,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "select",
+        "id": "mode",
+        "text": "Tic-Tac-Toe Tic-Tac-Toe (1-player) Tic-Tac-Toe (0-player) Memory Spot the Outlie"
+      },
+      "data": {
+        "value": "tictactoe"
+      },
+      "id": 22,
+      "durationMs": 1305
+    },
+    {
+      "kind": "click",
+      "label": "game-btn",
+      "startMs": 35161,
+      "endMs": 35528,
+      "point": {
+        "x": 322.6,
+        "y": 22.6,
+        "normX": 0.224,
+        "normY": 0.0226
+      },
+      "box": {
+        "x": 284.6,
+        "y": 8,
+        "width": 76,
+        "height": 29.2,
+        "normX": 0.1976,
+        "normY": 0.008,
+        "normWidth": 0.0528,
+        "normHeight": 0.0292
+      },
+      "target": {
+        "tag": "button",
+        "id": "game-btn",
+        "className": "menu-btn",
+        "text": "Game ▾"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34429
+      },
+      "id": 23,
+      "durationMs": 367
+    },
+    {
+      "kind": "click",
+      "label": "appearance-btn",
+      "startMs": 36453,
+      "endMs": 36947,
+      "point": {
+        "x": 217,
+        "y": 22.6,
+        "normX": 0.1507,
+        "normY": 0.0226
+      },
+      "box": {
+        "x": 159,
+        "y": 8,
+        "width": 116,
+        "height": 29.2,
+        "normX": 0.1104,
+        "normY": 0.008,
+        "normWidth": 0.0806,
+        "normHeight": 0.0292
+      },
+      "target": {
+        "tag": "button",
+        "id": "appearance-btn",
+        "className": "menu-btn",
+        "text": "Appearance ▾"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 35528
+      },
+      "id": 24,
+      "durationMs": 494
+    },
+    {
+      "kind": "screenshot",
+      "label": "appearance-panel-open",
+      "startMs": 39468,
+      "endMs": 39635,
+      "data": {
+        "slug": "appearance-panel-open",
+        "narrative": "Appearance panel exposing Stereogram, Noise, Depth, Drawing, Animation, and Resolution knobs.",
+        "imageRelPath": "screenshots/04-appearance-panel-open.png",
+        "index": 4
+      },
+      "id": 25,
+      "durationMs": 167
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 39635,
+      "endMs": 46835,
+      "durationMs": 7200,
+      "data": {
+        "cueIndex": 5,
+        "text": "Switch Noise mode between RGB, Grayscale, and crisp Black and White dots to match your visual comfort.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 26
+    },
+    {
+      "kind": "select",
+      "label": "select",
+      "startMs": 39635,
+      "endMs": 40910,
+      "point": {
+        "x": 549,
+        "y": 118.5,
+        "normX": 0.3812,
+        "normY": 0.1185
+      },
+      "box": {
+        "x": 438.7,
+        "y": 105,
+        "width": 220.6,
+        "height": 27,
+        "normX": 0.3046,
+        "normY": 0.105,
+        "normWidth": 0.1532,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "select",
+        "text": "RGB Grayscale Black & White"
+      },
+      "data": {
+        "value": "grayscale"
+      },
+      "id": 27,
+      "durationMs": 1275
+    },
+    {
+      "kind": "select",
+      "label": "select",
+      "startMs": 40910,
+      "endMs": 42333,
+      "point": {
+        "x": 549,
+        "y": 118.5,
+        "normX": 0.3812,
+        "normY": 0.1185
+      },
+      "box": {
+        "x": 438.7,
+        "y": 105,
+        "width": 220.6,
+        "height": 27,
+        "normX": 0.3046,
+        "normY": 0.105,
+        "normWidth": 0.1532,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "select",
+        "text": "RGB Grayscale Black & White"
+      },
+      "data": {
+        "value": "bw"
+      },
+      "id": 28,
+      "durationMs": 1423
+    },
+    {
+      "kind": "screenshot",
+      "label": "appearance-bw-noise",
+      "startMs": 47301,
+      "endMs": 47450,
+      "data": {
+        "slug": "appearance-bw-noise",
+        "narrative": "Stereogram switched to high-contrast Black & White dot noise.",
+        "imageRelPath": "screenshots/05-appearance-bw-noise.png",
+        "index": 5
+      },
+      "id": 29,
+      "durationMs": 149
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 47450,
+      "endMs": 54730,
+      "durationMs": 7280,
+      "data": {
+        "cueIndex": 6,
+        "text": "Dial in Eye separation and Depth factor, or disable Auto ribbon width to set the repeating pattern period manually.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 30
+    },
+    {
+      "kind": "range",
+      "label": "range",
+      "startMs": 47450,
+      "endMs": 48683,
+      "point": {
+        "x": 296.4,
+        "y": 115,
+        "normX": 0.2058,
+        "normY": 0.115
+      },
+      "box": {
+        "x": 186.1,
+        "y": 107,
+        "width": 220.6,
+        "height": 16,
+        "normX": 0.1293,
+        "normY": 0.107,
+        "normWidth": 0.1532,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input"
+      },
+      "data": {
+        "value": 220
+      },
+      "id": 31,
+      "durationMs": 1233
+    },
+    {
+      "kind": "range",
+      "label": "range",
+      "startMs": 48683,
+      "endMs": 49758,
+      "point": {
+        "x": 296.4,
+        "y": 273.9,
+        "normX": 0.2058,
+        "normY": 0.2739
+      },
+      "box": {
+        "x": 186.1,
+        "y": 265.9,
+        "width": 220.6,
+        "height": 16,
+        "normX": 0.1293,
+        "normY": 0.2659,
+        "normWidth": 0.1532,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input"
+      },
+      "data": {
+        "value": 0.55
+      },
+      "id": 32,
+      "durationMs": 1075
+    },
+    {
+      "kind": "click",
+      "label": "click",
+      "startMs": 50428,
+      "endMs": 51236,
+      "point": {
+        "x": 395.2,
+        "y": 159.9,
+        "normX": 0.2744,
+        "normY": 0.1599
+      },
+      "box": {
+        "x": 388.7,
+        "y": 153.4,
+        "width": 13,
+        "height": 13,
+        "normX": 0.2699,
+        "normY": 0.1534,
+        "normWidth": 0.009,
+        "normHeight": 0.013
+      },
+      "target": {
+        "tag": "input"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 49758
+      },
+      "id": 33,
+      "durationMs": 808
+    },
+    {
+      "kind": "screenshot",
+      "label": "appearance-tuned",
+      "startMs": 55193,
+      "endMs": 55332,
+      "data": {
+        "slug": "appearance-tuned",
+        "narrative": "Custom eye separation, depth factor, and manual pattern width unlocked.",
+        "imageRelPath": "screenshots/06-appearance-tuned.png",
+        "index": 6
+      },
+      "id": 34,
+      "durationMs": 139
+    },
+    {
+      "kind": "narration",
+      "label": "cue-7",
+      "startMs": 55332,
+      "endMs": 62132,
+      "durationMs": 6800,
+      "data": {
+        "cueIndex": 7,
+        "text": "Click Reset knobs at any time to restore the default optical settings. Thanks for watching Stereo Arcade!",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 35
+    },
+    {
+      "kind": "click",
+      "label": "Reset knobs",
+      "startMs": 55973,
+      "endMs": 56656,
+      "point": {
+        "x": 756.4,
+        "y": 754.1,
+        "normX": 0.5252,
+        "normY": 0.7541
+      },
+      "box": {
+        "x": 703.1,
+        "y": 796,
+        "width": 106.4,
+        "height": 32.2,
+        "normX": 0.4883,
+        "normY": 0.796,
+        "normWidth": 0.0739,
+        "normHeight": 0.0322
+      },
+      "target": {
+        "tag": "button",
+        "text": "Reset knobs"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 55332
+      },
+      "id": 36,
+      "durationMs": 683
+    },
+    {
+      "kind": "click",
+      "label": "appearance-btn",
+      "startMs": 57295,
+      "endMs": 57731,
+      "point": {
+        "x": 217,
+        "y": 22.6,
+        "normX": 0.1507,
+        "normY": 0.0226
+      },
+      "box": {
+        "x": 159,
+        "y": 8,
+        "width": 116,
+        "height": 29.2,
+        "normX": 0.1104,
+        "normY": 0.008,
+        "normWidth": 0.0806,
+        "normHeight": 0.0292
+      },
+      "target": {
+        "tag": "button",
+        "id": "appearance-btn",
+        "className": "menu-btn",
+        "text": "Appearance ▾"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 56656
+      },
+      "id": 37,
+      "durationMs": 436
+    },
+    {
+      "kind": "screenshot",
+      "label": "appearance-restored",
+      "startMs": 62603,
+      "endMs": 62734,
+      "data": {
+        "slug": "appearance-restored",
+        "narrative": "Default RGB stereogram restored after clicking Reset knobs.",
+        "imageRelPath": "screenshots/07-appearance-restored.png",
+        "index": 7
+      },
+      "id": 38,
+      "durationMs": 131
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Stereo Arcade · Autostereogram Games",
+      "startMs": 62737,
+      "endMs": 66629,
+      "box": {
+        "x": 167.2,
+        "y": 231.4,
+        "width": 1105.6,
+        "height": 568.1,
+        "normX": 0.1161,
+        "normY": 0.2314,
+        "normWidth": 0.7678,
+        "normHeight": 0.5681
+      },
+      "data": {
+        "heading": "Explore Stereo Arcade · Autostereogram Games",
+        "repoUrl": "https://games.cognotik.com/games/stereo-arcade/index.html",
+        "installCmd": "npx serve games/stereo-arcade",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 946,
+          "y": 374.8,
+          "width": 254.7,
+          "height": 281.3,
+          "normX": 0.657,
+          "normY": 0.3748,
+          "normWidth": 0.1769,
+          "normHeight": 0.2813
+        }
+      },
+      "id": 39,
+      "durationMs": 3892
+    }
+  ]
+}
