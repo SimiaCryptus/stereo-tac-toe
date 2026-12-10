@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="sa-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141b2d" />
+      <stop offset="100%" stop-color="#090d16" />
+    </linearGradient>
+    <radialGradient id="sa-glow" cx="50%" cy="54%" r="50%">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.24" />
+      <stop offset="65%" stop-color="#bc8cff" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#090d16" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="sa-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.65" />
+      <stop offset="50%" stop-color="#bc8cff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#ff5c77" stop-opacity="0.62" />
+    </linearGradient>
+    <clipPath id="sa-badge-clip">
+      <rect x="22" y="22" width="468" height="468" rx="102" />
+    </clipPath>
+  </defs>
+
+  <!-- Rounded-square badge backdrop -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#sa-bg)" />
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#sa-glow)" />
+
+  <!-- Repeating autostereogram vertical disparity wave bands -->
+  <g clip-path="url(#sa-badge-clip)" opacity="0.26" fill="none" stroke-width="10" stroke-linecap="round">
+    <path d="M64,20 Q72,140 64,256 Q56,372 64,492" stroke="#38bdf8" />
+    <path d="M112,20 Q124,140 110,256 Q98,372 112,492" stroke="#bc8cff" />
+    <path d="M160,20 Q180,140 154,256 Q138,372 160,492" stroke="#38bdf8" />
+    <path d="M208,20 Q232,140 200,256 Q186,372 208,492" stroke="#ff5c77" />
+    <path d="M256,20 Q280,140 248,256 Q234,372 256,492" stroke="#bc8cff" />
+    <path d="M304,20 Q328,140 296,256 Q282,372 304,492" stroke="#38bdf8" />
+    <path d="M352,20 Q372,140 346,256 Q330,372 352,492" stroke="#ff5c77" />
+    <path d="M400,20 Q412,140 398,256 Q386,372 400,492" stroke="#bc8cff" />
+    <path d="M448,20 Q456,140 448,256 Q440,372 448,492" stroke="#38bdf8" />
+  </g>
+
+  <!-- Magic Eye convergence dots at top -->
+  <g>
+    <circle cx="204" cy="100" r="14" fill="#38bdf8" opacity="0.55" />
+    <circle cx="211" cy="100" r="11" fill="#e6edf3" />
+    <circle cx="308" cy="100" r="14" fill="#ff5c77" opacity="0.55" />
+    <circle cx="301" cy="100" r="11" fill="#e6edf3" />
+  </g>
+
+  <!-- Outer Frame Stereo Parallax Echoes -->
+  <rect x="82" y="154" width="320" height="248" rx="34" fill="none" stroke="#38bdf8" stroke-width="12" opacity="0.78" />
+  <rect x="110" y="154" width="320" height="248" rx="34" fill="none" stroke="#ff5c77" stroke-width="12" opacity="0.78" />
+
+  <!-- Elevated Front Frame Backdrop -->
+  <rect x="96" y="154" width="320" height="248" rx="34" fill="#0e1526" fill-opacity="0.86" stroke="#e6edf3" stroke-width="10" />
+
+  <!-- Interior Playfield Elements with Visible 3D Stereo Parallax Echoes -->
+  <!-- Left-shifted Cyan Echo (paddles & net) -->
+  <g transform="translate(-10, 0)" opacity="0.72">
+    <rect x="134" y="198" width="22" height="94" rx="11" fill="#38bdf8" />
+    <rect x="356" y="262" width="22" height="94" rx="11" fill="#38bdf8" />
+    <line x1="256" y1="184" x2="256" y2="372" stroke="#38bdf8" stroke-width="7" stroke-dasharray="16 18" stroke-linecap="round" />
+  </g>
+
+  <!-- Right-shifted Coral Echo (paddles & net) -->
+  <g transform="translate(10, 0)" opacity="0.72">
+    <rect x="134" y="198" width="22" height="94" rx="11" fill="#ff5c77" />
+    <rect x="356" y="262" width="22" height="94" rx="11" fill="#ff5c77" />
+    <line x1="256" y1="184" x2="256" y2="372" stroke="#ff5c77" stroke-width="7" stroke-dasharray="16 18" stroke-linecap="round" />
+  </g>
+
+  <!-- Front White Paddles & Net -->
+  <g>
+    <rect x="134" y="198" width="22" height="94" rx="11" fill="#f0f6fc" />
+    <rect x="356" y="262" width="22" height="94" rx="11" fill="#f0f6fc" />
+    <line x1="256" y1="184" x2="256" y2="372" stroke="#b6cae4" stroke-width="7" stroke-dasharray="16 18" stroke-linecap="round" />
+  </g>
+
+  <!-- Nearest Depth Layer: Floating Ball with strongest stereo parallax -->
+  <g>
+    <circle cx="268" cy="246" r="24" fill="#38bdf8" opacity="0.86" />
+    <circle cx="304" cy="246" r="24" fill="#ff5c77" opacity="0.86" />
+    <circle cx="286" cy="246" r="24" fill="#ffffff" />
+    <circle cx="279" cy="239" r="7" fill="#38bdf8" opacity="0.32" />
+  </g>
+
+  <!-- Badge crisp rim -->
+  <rect x="19" y="19" width="474" height="474" rx="105" fill="none" stroke="url(#sa-rim)" stroke-width="6" />
+</svg>
