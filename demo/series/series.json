@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "projectName": "Stereo Arcade",
-  "generatedAt": "2026-12-08T15:35:49.788Z",
+  "generatedAt": "2026-12-10T20:17:46.269Z",
   "episodes": [
     {
       "slug": "01-magic-eye-basics",
       "title": "Episode 1 — Magic Eye Basics & Depth Map",
-      "duration": "63.0s",
-      "durationSec": 62.96,
+      "duration": "62.8s",
+      "durationSec": 62.84,
       "provider": "elevenlabs",
       "cueCount": 7,
       "hasVideo": true,
@@ -34,8 +34,8 @@
     {
       "slug": "03-arcade-action-modes",
       "title": "Episode 3 — Stereo Pong & Depth Maze",
-      "duration": "71.6s",
-      "durationSec": 71.56,
+      "duration": "71.2s",
+      "durationSec": 71.16,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
@@ -49,7 +49,7 @@
       "slug": "04-perception-and-tuning",
       "title": "Episode 4 — Perception Puzzles & Stereogram Tuning",
       "duration": "67.0s",
-      "durationSec": 67,
+      "durationSec": 66.96,
       "provider": "elevenlabs",
       "cueCount": 7,
       "hasVideo": true,

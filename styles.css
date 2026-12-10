@@ -32,12 +32,17 @@ body {
   padding:
     max(0.5rem, env(safe-area-inset-top, 0px))
     max(0.75rem, env(safe-area-inset-right, 0px))
-    max(1.5rem, env(safe-area-inset-bottom, 0px))
+    max(1rem, env(safe-area-inset-bottom, 0px))
     max(0.75rem, env(safe-area-inset-left, 0px));
+  min-height: calc(100vh - var(--cognotik-bar-height, 0px));
+  min-height: calc(100dvh - var(--cognotik-bar-height, 0px));
 }
 
-main {
+main.app-shell {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 /* --- Compact toolbar --- */
@@ -45,11 +50,16 @@ main {
 .topbar {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   flex-wrap: wrap;
-  margin-bottom: 0.5rem;
   padding-left: max(0px, var(--cognotik-safe-left, 0px));
   font-size: 0.85rem;
+}
+
+.topbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .hint {
@@ -59,38 +69,81 @@ main {
 }
 
 .chk {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   cursor: pointer;
   white-space: nowrap;
   color: var(--color-text);
+  min-height: 36px;
 }
 
 .chk input[type='checkbox'] {
   accent-color: var(--color-brand);
 }
 
+.chk.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.classic-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: color-mix(in oklab, var(--color-accent) 22%, var(--color-surface-1));
+  color: var(--color-accent);
+  border: 1px solid color-mix(in oklab, var(--color-accent) 60%, transparent);
+}
+
 button {
   background: var(--color-brand);
   color: var(--color-on-accent);
   border: none;
-  padding: 0.35rem 0.8rem;
-  border-radius: 4px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
   font-weight: 600;
   cursor: pointer;
   font-size: 0.85rem;
+  min-height: 36px;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 90ms ease;
 }
 
-button:hover {
-  background: var(--color-brand-hover);
+@media (hover: hover) {
+  button:hover {
+    background: var(--color-brand-hover);
+  }
 }
 
 button:focus-visible,
 select:focus-visible,
-input:focus-visible {
+input:focus-visible,
+[tabindex]:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+.util-btn {
+  background: var(--color-surface-1);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  min-width: 36px;
+  padding: 0.35rem 0.6rem;
+}
+
+@media (hover: hover) {
+  .util-btn:hover {
+    background: var(--color-surface-2);
+    border-color: var(--color-brand);
+  }
 }
 
 .status {
@@ -98,6 +151,7 @@ input:focus-visible {
   font-weight: 600;
   color: var(--color-brand);
   text-align: right;
+  font-size: 0.84rem;
 }
 
 kbd {
@@ -120,9 +174,12 @@ kbd {
   color: var(--color-text);
   border: 1px solid var(--color-border);
 }
-.menu-btn:hover {
-  background: var(--color-surface-2);
-  border-color: var(--color-brand);
+
+@media (hover: hover) {
+  .menu-btn:hover {
+    background: var(--color-surface-2);
+    border-color: var(--color-brand);
+  }
 }
 
 .menu-panel {
@@ -134,9 +191,10 @@ kbd {
   max-height: 74vh;
   max-height: 74dvh;
   overflow: auto;
+  touch-action: pan-y;
   background: var(--color-surface-1);
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 0.75rem;
   box-shadow: 0 12px 34px color-mix(in oklab, var(--color-canvas) 65%, transparent);
 }
@@ -162,16 +220,44 @@ kbd {
   line-height: 1.45;
 }
 
-/* --- Canvas --- */
+/* --- Canvas & Playfield --- */
 
 canvas {
   display: block;
   max-width: 100%;
   background: var(--color-canvas);
   border: 1px solid color-mix(in oklab, var(--color-border) 50%, transparent);
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: crosshair;
   image-rendering: pixelated;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Canvas wrapper + drag-to-resize handle. */
+.canvas-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  align-self: center;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+.resize-handle {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 18px;
+  height: 18px;
+  background: var(--color-brand);
+  border: 2px solid var(--color-canvas);
+  border-radius: 3px;
+  cursor: nwse-resize;
+  touch-action: none;
 }
 
 /* --- Knobs --- */
@@ -239,7 +325,7 @@ canvas {
   color: var(--color-text);
   border: 1px solid var(--color-border);
   border-radius: 4px;
-  padding: 0.25rem;
+  padding: 0.3rem;
 }
 
 .knob input:disabled {
@@ -266,11 +352,14 @@ canvas {
   padding: 0.25rem 0.6rem;
   font-size: 0.75rem;
   font-weight: 500;
+  min-height: 32px;
 }
 
-.theme-chip:hover {
-  background: var(--color-surface-2);
-  border-color: var(--color-brand);
+@media (hover: hover) {
+  .theme-chip:hover {
+    background: var(--color-surface-2);
+    border-color: var(--color-brand);
+  }
 }
 
 .theme-chip[aria-pressed='true'] {
@@ -307,6 +396,7 @@ canvas {
   gap: 0.4rem;
   font-size: 0.78rem;
 }
+
 .res-input {
   width: 5rem;
   background: var(--color-surface-1);
@@ -316,23 +406,364 @@ canvas {
   padding: 0.25rem;
 }
 
-/* Canvas wrapper + drag-to-resize handle. */
-.canvas-wrap {
-  position: relative;
-  display: block;
-  max-width: 100%;
-}
-.resize-handle {
-  position: absolute;
-  right: -4px;
-  bottom: -4px;
-  width: 16px;
-  height: 16px;
-  background: var(--color-brand);
-  border: 2px solid var(--color-canvas);
-  border-radius: 3px;
-  cursor: nwse-resize;
+/* --- On-Screen Touch Control Bar --- */
+
+.touch-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom, 0px));
   touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touch-controls[hidden] {
+  display: none;
+}
+
+.touch-btn {
+  min-width: 52px;
+  min-height: 48px;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  background: var(--color-surface-1);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  font-size: 1rem;
+  font-weight: 700;
+  touch-action: none;
+}
+
+.touch-btn:active,
+.touch-btn.is-pressed {
+  background: var(--color-brand);
+  color: var(--color-on-accent);
+  border-color: var(--color-brand);
+}
+
+.touch-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  grid-template-rows: repeat(2, 48px);
+  gap: 0.4rem;
+}
+
+.touch-dpad .touch-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.touch-dpad .touch-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.touch-dpad .touch-down {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.touch-dpad .touch-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.touch-hint {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+/* --- Canonical Modals (Welcome, Pause, Help) --- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(1rem, env(safe-area-inset-top, 0px))
+    max(1rem, env(safe-area-inset-right, 0px))
+    max(1rem, env(safe-area-inset-bottom, 0px))
+    max(1rem, env(safe-area-inset-left, 0px));
+  background: color-mix(in oklab, var(--color-canvas) 74%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.modal-card {
+  width: min(100%, 440px);
+  max-height: 88vh;
+  max-height: 88dvh;
+  overflow-y: auto;
+  touch-action: pan-y;
+  background: var(--color-surface-1);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 1.35rem 1.4rem;
+  box-shadow: 0 20px 56px color-mix(in oklab, var(--color-canvas) 80%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.modal-card--narrow {
+  width: min(100%, 340px);
+}
+
+.modal-card--scroll {
+  width: min(100%, 520px);
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+.modal-hook {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.setup-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.setup-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-brand);
+}
+
+.setup-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  background: var(--color-canvas);
+  padding: 0.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+}
+
+.seg-btn {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  min-height: 40px;
+  font-weight: 600;
+}
+
+.seg-btn[aria-pressed='true'] {
+  background: var(--color-brand);
+  color: var(--color-on-accent);
+  border-color: var(--color-brand);
+}
+
+.welcome-select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+.best-strip {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-brand);
+  background: color-mix(in oklab, var(--color-brand) 10%, var(--color-canvas));
+  border: 1px solid color-mix(in oklab, var(--color-brand) 30%, transparent);
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  text-align: center;
+}
+
+.cta-btn {
+  width: 100%;
+  min-height: 46px;
+  font-size: 1rem;
+  border-radius: 8px;
+}
+
+.utility-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.utility-row button {
+  min-height: 44px;
+}
+
+.modal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.modal-stack button {
+  width: 100%;
+  min-height: 44px;
+}
+
+.help-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.help-section h3 {
+  margin: 0;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-brand);
+}
+
+.help-section p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.shortcut-list {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 0.8rem;
+  align-items: baseline;
+  font-size: 0.83rem;
+}
+
+.shortcut-list dt {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.shortcut-list dd {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* --- Responsive Mobile & Touch Breakpoints --- */
+
+@media (pointer: coarse) {
+  .hint {
+    display: none;
+  }
+
+  .resize-handle {
+    display: none;
+  }
+
+  button,
+  .util-btn,
+  .menu-btn,
+  .chk {
+    min-height: 44px;
+  }
+
+  .util-btn {
+    min-width: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    padding:
+      max(0.35rem, env(safe-area-inset-top, 0px))
+      max(0.45rem, env(safe-area-inset-right, 0px))
+      max(0.6rem, env(safe-area-inset-bottom, 0px))
+      max(0.45rem, env(safe-area-inset-left, 0px));
+  }
+
+  .topbar {
+    gap: 0.35rem;
+    font-size: 0.8rem;
+  }
+
+  .hint {
+    display: none;
+  }
+
+  .status {
+    flex-basis: 100%;
+    margin-left: 0;
+    text-align: left;
+    font-size: 0.78rem;
+    order: 10;
+  }
+
+  .topbar-actions {
+    margin-left: auto;
+  }
+
+  .modal-card {
+    padding: 1.1rem;
+  }
+}
+
+@media (max-height: 500px) and (pointer: coarse) {
+  .topbar {
+    gap: 0.3rem;
+  }
+
+  .touch-controls {
+    padding: 0.25rem 0.5rem calc(0.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .touch-btn {
+    min-height: 44px;
+    padding: 0.35rem 0.85rem;
+  }
+}
+
+/* --- Reduced Motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .overlay {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
 /* Immersive fullscreen: center canvas on themed canvas color, hide chrome. */

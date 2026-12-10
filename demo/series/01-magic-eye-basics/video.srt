@@ -1,28 +1,28 @@
 1
-00:00:03,031 --> 00:00:12,471
+00:00:02,895 --> 00:00:12,335
 Welcome to Stereo Arcade. At first glance this looks like colored static, but a full tic-tac-toe board is floating inside the autostereogram.
 
 2
-00:00:13,074 --> 00:00:20,674
+00:00:12,919 --> 00:00:20,519
 As you sweep the mouse across the canvas, only the local depth ripple shifts so your fused Magic Eye view stays rock steady.
 
 3
-00:00:21,134 --> 00:00:28,974
+00:00:20,979 --> 00:00:28,819
 Press D at any time to peek behind the curtain. The grayscale depth map reveals the exact height field driving the stereogram.
 
 4
-00:00:29,507 --> 00:00:37,427
+00:00:29,361 --> 00:00:37,281
 The grid sits at mid-depth, played X and O marks rise closer, and your cursor hovers highest of all. Let's play a few moves.
 
 5
-00:00:37,977 --> 00:00:45,737
+00:00:37,826 --> 00:00:45,586
 Press D again to return to the live stereogram. Every mark you placed is now sculpted directly into the repeating noise ribbon.
 
 6
-00:00:46,344 --> 00:00:53,624
+00:00:46,176 --> 00:00:53,456
 Let's finish the diagonal for X and check the depth map. Even the winning strike-through line is rendered in the same depth buffer.
 
 7
-00:00:54,163 --> 00:00:58,883
+00:00:54,009 --> 00:00:58,729
 Click New Game or press R to clear the board and start a fresh match.
 

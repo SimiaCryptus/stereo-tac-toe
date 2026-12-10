@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Stereo Arcade</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
@@ -62,7 +62,7 @@
     <!-- cognotik:game-bar:end -->
   </head>
   <body>
-    <main>
+    <main class="app-shell">
       <div class="topbar">
         <div class="menu">
           <button type="button" class="menu-btn" id="appearance-btn" aria-expanded="false">
@@ -75,25 +75,181 @@
           <button type="button" class="menu-btn" id="game-btn" aria-expanded="false">Game ▾</button>
           <div class="menu-panel menu-panel--narrow" id="game-panel" hidden>
             <label class="knob">
-              <span class="knob-label">Mode</span>
+              <span class="knob-label">Mini-Game</span>
               <select id="mode"></select>
+            </label>
+            <label class="knob">
+              <span class="knob-label">Classic 2D Mode (no static)</span>
+              <input type="checkbox" id="classic-mode-toggle" />
+            </label>
+            <label class="knob">
+              <span class="knob-label">On-screen Touch Pad</span>
+              <input type="checkbox" id="touch-pad-toggle" />
             </label>
             <p class="blurb" id="blurb"></p>
             <div id="game-settings"></div>
           </div>
         </div>
 
-        <label class="chk">
+        <span id="classic-badge" class="classic-badge" hidden title="Classic Visible 2D Mode active">
+          CLASSIC
+        </span>
+
+        <label class="chk" id="diagnostics-wrap">
           <input type="checkbox" id="diagnostics" />
           Depth
         </label>
-        <button id="reset">New Game</button>
-        <span class="hint"><kbd>D</kbd> depth · <kbd>R</kbd> restart</span>
-        <span id="status" class="status"></span>
+
+        <span class="hint"><kbd>D</kbd> depth · <kbd>C</kbd> classic · <kbd>R</kbd> restart · <kbd>?</kbd> help</span>
+
+        <span id="status" class="status" aria-live="polite"></span>
+
+        <div class="topbar-actions">
+          <button type="button" id="pause-btn" class="util-btn" title="Pause (Esc / P)" aria-label="Pause">
+            ❚❚
+          </button>
+          <button type="button" id="reset" title="New Game (R)">New Game</button>
+          <button type="button" id="help-btn" class="util-btn" title="Help &amp; Shortcuts (?)" aria-label="Help and keyboard shortcuts">
+            ?
+          </button>
+        </div>
       </div>
 
       <canvas id="game"></canvas>
+
+      <div id="touch-controls" class="touch-controls" aria-label="Touch controls" hidden></div>
     </main>
+
+    <!-- Welcome Overlay (only <h1> on page; hidden during gameplay) -->
+    <section
+      id="welcome-overlay"
+      class="overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="welcome-title"
+      hidden
+    >
+      <div class="modal-card welcome-card">
+        <h1 id="welcome-title" class="modal-title">Stereo Arcade</h1>
+        <p class="modal-hook">
+          Play eight classic arcade and puzzle games hidden in live 3D Magic Eye static — or switch
+          to crisp 2D Classic Mode.
+        </p>
+
+        <div class="setup-row">
+          <span class="setup-label">Visual Mode</span>
+          <div class="segmented" role="group" aria-label="Visual mode">
+            <button
+              type="button"
+              id="welcome-sig-btn"
+              class="seg-btn"
+              data-classic-choice="0"
+              aria-pressed="true"
+            >
+              Signature 3D
+            </button>
+            <button
+              type="button"
+              id="welcome-classic-btn"
+              class="seg-btn"
+              data-classic-choice="1"
+              aria-pressed="false"
+            >
+              Classic 2D
+            </button>
+          </div>
+          <p class="setup-note" id="welcome-mode-note">
+            Autostereogram depth illusion — relax your eyes to fuse the 3D layers.
+          </p>
+        </div>
+
+        <div class="setup-row">
+          <label class="setup-label" for="welcome-mode">Mini-Game</label>
+          <select id="welcome-mode" class="welcome-select"></select>
+          <p class="setup-note" id="welcome-game-desc"></p>
+        </div>
+
+        <div class="best-strip" id="welcome-best">3D Stereo Best: —</div>
+
+        <button type="button" id="welcome-play" class="cta-btn">Play</button>
+
+        <div class="utility-row">
+          <button type="button" id="welcome-help" class="menu-btn">How to Play (?)</button>
+          <button type="button" id="welcome-appearance" class="menu-btn">Appearance ⚙</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <section
+      id="pause-overlay"
+      class="overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pause-title"
+      hidden
+    >
+      <div class="modal-card modal-card--narrow">
+        <h2 id="pause-title" class="modal-title">Paused</h2>
+        <p class="modal-hook" id="pause-summary"></p>
+        <div class="modal-stack">
+          <button type="button" id="pause-resume" class="cta-btn">Resume</button>
+          <button type="button" id="pause-restart" class="menu-btn">Restart</button>
+          <button type="button" id="pause-toggle-classic" class="menu-btn">
+            Switch to Classic 2D
+          </button>
+          <button type="button" id="pause-help" class="menu-btn">How to Play (?)</button>
+          <button type="button" id="pause-menu" class="menu-btn">Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help & Shortcuts Modal -->
+    <section
+      id="help-overlay"
+      class="overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="help-title"
+      hidden
+    >
+      <div class="modal-card modal-card--scroll">
+        <h2 id="help-title" class="modal-title">How to Play &amp; Shortcuts</h2>
+        <p class="modal-hook" id="help-mode-desc"></p>
+
+        <div class="help-section">
+          <h3>Signature 3D vs. Classic 2D</h3>
+          <p>
+            <strong>Signature 3D</strong> embeds each mini-game in a live Magic Eye stereogram —
+            soften your gaze behind the screen until the floating layers snap into focus.
+            <strong>Classic 2D</strong> (<code>?classic=1</code> or press <kbd>C</kbd>) turns off
+            the static and renders crisp high-contrast 2D visuals with separate personal bests.
+          </p>
+        </div>
+
+        <div class="help-section">
+          <h3>Keyboard &amp; Touch Controls</h3>
+          <dl class="shortcut-list">
+            <dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> / <kbd>WASD</kbd></dt>
+            <dd>Move paddle (Pong) or steer disc (Maze)</dd>
+            <dt>Tap / Drag / Swipe</dt>
+            <dd>Place marks, drag Pong paddle, swipe Maze, or use the bottom Touch Pad</dd>
+            <dt><kbd>C</kbd></dt>
+            <dd>Toggle Classic 2D Mode</dd>
+            <dt><kbd>D</kbd></dt>
+            <dd>Peek at raw Depth View (in Signature 3D)</dd>
+            <dt><kbd>P</kbd> / <kbd>Esc</kbd></dt>
+            <dd>Pause / Resume or close open dialog</dd>
+            <dt><kbd>R</kbd></dt>
+            <dd>Restart current mini-game</dd>
+            <dt><kbd>?</kbd> / <kbd>F1</kbd></dt>
+            <dd>Toggle this Help dialog</dd>
+          </dl>
+        </div>
+
+        <button type="button" id="help-close" class="cta-btn">Got it</button>
+      </div>
+    </section>
 
     <script type="module" src="src/main.js"></script>
   </body>

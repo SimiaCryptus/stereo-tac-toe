@@ -3,8 +3,8 @@
   "slug": "01-magic-eye-basics",
   "title": "Episode 1 — Magic Eye Basics & Depth Map",
   "projectName": "Stereo Arcade",
-  "generatedAt": "2026-12-08T15:32:16.926Z",
-  "clockOriginEpochMs": 1796743866902,
+  "generatedAt": "2026-12-10T20:14:14.172Z",
+  "clockOriginEpochMs": 1796933584496,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 62960,
-    "rawVideoDurationMs": 62440
+    "durationMs": 62840,
+    "rawVideoDurationMs": 62320
   },
   "segments": {
     "introSplash": {
-      "startMs": 8,
-      "endMs": 2525,
-      "durationMs": 2517,
+      "startMs": 9,
+      "endMs": 2529,
+      "durationMs": 2520,
       "label": "Magic Eye Basics & Depth Map"
     },
     "gameplay": {
-      "startMs": 2525,
-      "endMs": 59434,
-      "durationMs": 56909,
+      "startMs": 2529,
+      "endMs": 59301,
+      "durationMs": 56772,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 59434,
-      "endMs": 63310,
-      "durationMs": 3876,
+      "startMs": 59301,
+      "endMs": 63175,
+      "durationMs": 3874,
       "label": "Explore Stereo Arcade · Autostereogram Games"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Stereo Tic-Tac-Toe, depth map peek, and winning match",
         "status": "passed",
         "startMs": 0,
-        "endMs": 63311,
-        "durationMs": 63423
+        "endMs": 63176,
+        "durationMs": 63285
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Magic Eye Basics & Depth Map",
-      "startMs": 8,
-      "endMs": 2525,
+      "startMs": 9,
+      "endMs": 2529,
       "box": {
         "x": 168.4,
         "y": 313.7,
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2517
+      "durationMs": 2520
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3031,
-      "endMs": 12471,
+      "startMs": 2895,
+      "endMs": 12335,
       "durationMs": 9440,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "screenshot",
       "label": "initial-stereogram",
-      "startMs": 12942,
-      "endMs": 13074,
+      "startMs": 12803,
+      "endMs": 12919,
       "data": {
         "slug": "initial-stereogram",
         "narrative": "Initial autostereogram view hiding the 3x3 tic-tac-toe board.",
@@ -102,13 +102,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 132
+      "durationMs": 116
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13074,
-      "endMs": 20674,
+      "startMs": 12919,
+      "endMs": 20519,
       "durationMs": 7600,
       "data": {
         "cueIndex": 2,
@@ -121,8 +121,8 @@
     {
       "kind": "hover",
       "label": "hover",
-      "startMs": 13086,
-      "endMs": 13897,
+      "startMs": 12932,
+      "endMs": 13765,
       "point": {
         "x": 414,
         "y": 249,
@@ -130,13 +130,13 @@
         "normY": 0.249
       },
       "id": 5,
-      "durationMs": 811
+      "durationMs": 833
     },
     {
       "kind": "hover",
       "label": "hover",
-      "startMs": 13897,
-      "endMs": 14648,
+      "startMs": 13765,
+      "endMs": 14537,
       "point": {
         "x": 661,
         "y": 496,
@@ -144,13 +144,13 @@
         "normY": 0.496
       },
       "id": 6,
-      "durationMs": 751
+      "durationMs": 772
     },
     {
       "kind": "hover",
       "label": "hover",
-      "startMs": 14648,
-      "endMs": 15420,
+      "startMs": 14537,
+      "endMs": 15305,
       "point": {
         "x": 908,
         "y": 743,
@@ -158,13 +158,13 @@
         "normY": 0.743
       },
       "id": 7,
-      "durationMs": 772
+      "durationMs": 768
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 21134,
-      "endMs": 28974,
+      "startMs": 20979,
+      "endMs": 28819,
       "durationMs": 7840,
       "data": {
         "cueIndex": 3,
@@ -177,19 +177,19 @@
     {
       "kind": "key",
       "label": "d",
-      "startMs": 21134,
-      "endMs": 21648,
+      "startMs": 20979,
+      "endMs": 21515,
       "data": {
         "key": "d"
       },
       "id": 9,
-      "durationMs": 514
+      "durationMs": 536
     },
     {
       "kind": "screenshot",
       "label": "depth-map-empty",
-      "startMs": 29446,
-      "endMs": 29507,
+      "startMs": 29295,
+      "endMs": 29361,
       "data": {
         "slug": "depth-map-empty",
         "narrative": "Pressing D reveals the raw grayscale depth map of the empty grid and cursor.",
@@ -197,13 +197,13 @@
         "index": 2
       },
       "id": 10,
-      "durationMs": 61
+      "durationMs": 66
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 29507,
-      "endMs": 37427,
+      "startMs": 29361,
+      "endMs": 37281,
       "durationMs": 7920,
       "data": {
         "cueIndex": 4,
@@ -216,8 +216,8 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 29918,
-      "endMs": 30433,
+      "startMs": 29761,
+      "endMs": 30293,
       "point": {
         "x": 661,
         "y": 496,
@@ -226,16 +226,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 29511
+        "glideStartMs": 29365
       },
       "id": 12,
-      "durationMs": 515
+      "durationMs": 532
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 30841,
-      "endMs": 31356,
+      "startMs": 30747,
+      "endMs": 31262,
       "point": {
         "x": 661,
         "y": 249,
@@ -244,7 +244,7 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 30441
+        "glideStartMs": 30299
       },
       "id": 13,
       "durationMs": 515
@@ -252,8 +252,8 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 31776,
-      "endMs": 32292,
+      "startMs": 31685,
+      "endMs": 32199,
       "point": {
         "x": 414,
         "y": 249,
@@ -262,16 +262,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 31367
+        "glideStartMs": 31269
       },
       "id": 14,
-      "durationMs": 516
+      "durationMs": 514
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 32690,
-      "endMs": 33202,
+      "startMs": 32612,
+      "endMs": 33143,
       "point": {
         "x": 414,
         "y": 496,
@@ -280,16 +280,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32297
+        "glideStartMs": 32204
       },
       "id": 15,
-      "durationMs": 512
+      "durationMs": 531
     },
     {
       "kind": "screenshot",
       "label": "depth-map-midgame",
-      "startMs": 37897,
-      "endMs": 37977,
+      "startMs": 37749,
+      "endMs": 37826,
       "data": {
         "slug": "depth-map-midgame",
         "narrative": "Mid-game depth map showing distinct elevation layers for the grid, X/O marks, and cursor.",
@@ -297,13 +297,13 @@
         "index": 3
       },
       "id": 16,
-      "durationMs": 80
+      "durationMs": 77
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 37977,
-      "endMs": 45737,
+      "startMs": 37826,
+      "endMs": 45586,
       "durationMs": 7760,
       "data": {
         "cueIndex": 5,
@@ -316,19 +316,19 @@
     {
       "kind": "key",
       "label": "d",
-      "startMs": 37977,
-      "endMs": 38487,
+      "startMs": 37826,
+      "endMs": 38335,
       "data": {
         "key": "d"
       },
       "id": 18,
-      "durationMs": 510
+      "durationMs": 509
     },
     {
       "kind": "screenshot",
       "label": "stereogram-midgame",
-      "startMs": 46214,
-      "endMs": 46344,
+      "startMs": 46059,
+      "endMs": 46176,
       "data": {
         "slug": "stereogram-midgame",
         "narrative": "Back in autostereogram view with four marks encoded in the noise field.",
@@ -336,13 +336,13 @@
         "index": 4
       },
       "id": 19,
-      "durationMs": 130
+      "durationMs": 117
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 46344,
-      "endMs": 53624,
+      "startMs": 46176,
+      "endMs": 53456,
       "durationMs": 7280,
       "data": {
         "cueIndex": 6,
@@ -355,8 +355,8 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 47098,
-      "endMs": 47700,
+      "startMs": 46850,
+      "endMs": 47454,
       "point": {
         "x": 908,
         "y": 743,
@@ -365,27 +365,27 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 46362
+        "glideStartMs": 46179
       },
       "id": 21,
-      "durationMs": 602
+      "durationMs": 604
     },
     {
       "kind": "key",
       "label": "d",
-      "startMs": 47700,
-      "endMs": 48288,
+      "startMs": 47454,
+      "endMs": 48045,
       "data": {
         "key": "d"
       },
       "id": 22,
-      "durationMs": 588
+      "durationMs": 591
     },
     {
       "kind": "screenshot",
       "label": "depth-map-victory",
-      "startMs": 54094,
-      "endMs": 54163,
+      "startMs": 53925,
+      "endMs": 54009,
       "data": {
         "slug": "depth-map-victory",
         "narrative": "X wins along the main diagonal with the victory line rendered in the depth buffer.",
@@ -393,13 +393,13 @@
         "index": 5
       },
       "id": 23,
-      "durationMs": 69
+      "durationMs": 84
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 54163,
-      "endMs": 58883,
+      "startMs": 54009,
+      "endMs": 58729,
       "durationMs": 4720,
       "data": {
         "cueIndex": 7,
@@ -412,20 +412,20 @@
     {
       "kind": "click",
       "label": "reset",
-      "startMs": 54834,
-      "endMs": 55338,
+      "startMs": 54669,
+      "endMs": 55192,
       "point": {
-        "x": 492.1,
+        "x": 345.2,
         "y": 22.6,
-        "normX": 0.3418,
+        "normX": 0.2397,
         "normY": 0.0226
       },
       "box": {
-        "x": 444.6,
+        "x": 297.6,
         "y": 9.5,
         "width": 95.1,
         "height": 26.2,
-        "normX": 0.3087,
+        "normX": 0.2067,
         "normY": 0.0095,
         "normWidth": 0.066,
         "normHeight": 0.0262
@@ -437,16 +437,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 54164
+        "glideStartMs": 54009
       },
       "id": 25,
-      "durationMs": 504
+      "durationMs": 523
     },
     {
       "kind": "screenshot",
       "label": "board-reset",
-      "startMs": 59350,
-      "endMs": 59423,
+      "startMs": 59197,
+      "endMs": 59286,
       "data": {
         "slug": "board-reset",
         "narrative": "Board cleared and ready for a fresh game.",
@@ -454,22 +454,22 @@
         "index": 6
       },
       "id": 26,
-      "durationMs": 73
+      "durationMs": 89
     },
     {
       "kind": "splash_outro",
       "label": "Explore Stereo Arcade · Autostereogram Games",
-      "startMs": 59434,
-      "endMs": 63310,
+      "startMs": 59301,
+      "endMs": 63175,
       "box": {
         "x": 167.2,
         "y": 231.4,
         "width": 1105.6,
-        "height": 568.1,
+        "height": 568,
         "normX": 0.1161,
         "normY": 0.2314,
         "normWidth": 0.7678,
-        "normHeight": 0.5681
+        "normHeight": 0.568
       },
       "data": {
         "heading": "Explore Stereo Arcade · Autostereogram Games",
@@ -488,7 +488,7 @@
         }
       },
       "id": 27,
-      "durationMs": 3876
+      "durationMs": 3874
     }
   ]
 }

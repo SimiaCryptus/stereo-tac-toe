@@ -4,11 +4,11 @@
     "category": "game",
     "href": "index.html",
     "readme": "README.md",
-    "video": "/videos/demo_stereo_arcade.mp4",
+    "video": "demo/demo.mp4",
     "thumbnail": "logo.svg",
     "order": 12,
     "section": "games",
     "icon": "ST",
     "launchLabel": "Open Stereo Arcade",
-    "pitch": "A fully playable game collection of classic arcade games, including Tic-Tac-Toe, Pong, and others, embedded in an autostereogram"
+    "pitch": "Relax your eyes to see hidden 3D boards pop out of Magic Eye–style static, then play eight live classics—bounce paddles in Pong, navigate mazes, match shapes, hunt hidden words, and play Tic-Tac-Toe."
 }

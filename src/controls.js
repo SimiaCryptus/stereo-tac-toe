@@ -4,6 +4,7 @@
 // Also handles the fullscreen button and drag-to-resize handle.
 
 import { CONFIG, resetConfig, effectivePatternWidth } from './config.js';
+import { TEXTURES } from './textures.js';
 
 // Declarative spec for appearance controls. `pattern: true` controls
 // trigger a stereogram noise-ribbon rebuild; all controls trigger a redraw.
@@ -33,6 +34,7 @@ const APPEARANCE = [
         type: 'select',
         pattern: true,
         options: [
+          ['theme', 'Theme'],
           ['rgb', 'RGB'],
           ['grayscale', 'Grayscale'],
           ['bw', 'Black & White'],
@@ -58,6 +60,34 @@ const APPEARANCE = [
     ],
   },
   {
+    group: 'Texture',
+    items: [
+      {
+        key: 'NOISE_TEXTURE',
+        label: 'Generator',
+        type: 'select',
+        pattern: true,
+        options: TEXTURES.map((t) => [t.id, t.label]),
+      },
+      {
+        key: 'NOISE_TEXTURE_SCALE',
+        label: 'Texture scale',
+        min: 4,
+        max: 96,
+        step: 1,
+        pattern: true,
+      },
+      {
+        key: 'NOISE_TEXTURE_STRENGTH',
+        label: 'Texture strength',
+        min: 0,
+        max: 1,
+        step: 0.05,
+        pattern: true,
+      },
+    ],
+  },
+  {
     group: 'Depth',
     items: [
       { key: 'DEPTH_CONTRAST', label: 'Depth contrast', min: 0.2, max: 1, step: 0.01 },
@@ -80,6 +110,9 @@ const APPEARANCE = [
     items: [
       { key: 'ANIMATE', label: 'Animate ribbon', type: 'checkbox', pattern: true },
       { key: 'NOISE_REGEN_HZ', label: 'Noise regen (Hz)', min: 0, max: 30, step: 0.5 },
+      { key: 'TEXTURE_DRIFT_X', label: 'Texture drift X', min: -120, max: 120, step: 2 },
+      { key: 'TEXTURE_DRIFT_Y', label: 'Texture drift Y', min: -120, max: 120, step: 2 },
+      { key: 'TEXTURE_PULSE_HZ', label: 'Texture pulse (Hz)', min: 0, max: 4, step: 0.1 },
     ],
   },
 ];
@@ -364,7 +397,9 @@ export class Controls {
       else v = Number(input.value);
       CONFIG[item.key] = v;
       if (valueOut) valueOut.textContent = this._fmt(v);
-      if (item.key === 'AUTO_PATTERN_WIDTH') this._reflectAutoPattern();
+      if (item.key === 'AUTO_PATTERN_WIDTH' || item.key === 'NOISE_MODE' || item.key === 'NOISE_TEXTURE' || item.key === 'ANIMATE') {
+        this._reflectAutoPattern();
+      }
       if (item.pattern) this.onPatternChange();
       this.onRedraw();
       // Auto width depends on eye separation; keep its readout current.
@@ -379,18 +414,34 @@ export class Controls {
     return wrap;
   }
 
-  // Disable manual pattern-width slider while auto is on, and show the
-  // derived width in its readout.
+  // Disable controls whose parent toggle/mode makes them inactive, and keep
+  // derived readouts (like auto ribbon width) current.
   _reflectAutoPattern() {
     const pw = this.inputs.get('PATTERN_WIDTH');
     const auto = !!CONFIG.AUTO_PATTERN_WIDTH;
-    if (!pw) return;
-    pw.input.disabled = auto;
-    if (auto) {
-      const eff = effectivePatternWidth();
-      if (pw.valueOut) pw.valueOut.textContent = `${eff} (auto)`;
-    } else if (pw.valueOut) {
-      pw.valueOut.textContent = this._fmt(CONFIG.PATTERN_WIDTH);
+    if (pw) {
+      pw.input.disabled = auto;
+      if (auto) {
+        const eff = effectivePatternWidth();
+        if (pw.valueOut) pw.valueOut.textContent = `${eff} (auto)`;
+      } else if (pw.valueOut) {
+        pw.valueOut.textContent = this._fmt(CONFIG.PATTERN_WIDTH);
+      }
+    }
+
+    const density = this.inputs.get('NOISE_DENSITY');
+    if (density) density.input.disabled = CONFIG.NOISE_MODE !== 'bw';
+
+    const hasTexture = (CONFIG.NOISE_TEXTURE || 'none') !== 'none';
+    for (const key of ['NOISE_TEXTURE_SCALE', 'NOISE_TEXTURE_STRENGTH']) {
+      const entry = this.inputs.get(key);
+      if (entry) entry.input.disabled = !hasTexture;
+    }
+
+    const animTex = hasTexture && !!CONFIG.ANIMATE;
+    for (const key of ['TEXTURE_DRIFT_X', 'TEXTURE_DRIFT_Y', 'TEXTURE_PULSE_HZ']) {
+      const entry = this.inputs.get(key);
+      if (entry) entry.input.disabled = !animTex;
     }
   }
 

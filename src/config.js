@@ -14,12 +14,11 @@ export const DEFAULTS = Object.freeze({
   MU: 1 / 3, // depth of field factor (fraction of eye separation)
 
   // Noise / pattern tuning.
-  NOISE_MODE: 'rgb', // 'rgb' | 'grayscale' | 'bw'
+  NOISE_MODE: 'theme', // 'theme' | 'rgb' | 'grayscale' | 'bw'
   NOISE_DENSITY: 0.5, // for 'bw': fraction of white dots
   NOISE_CONTRAST: 1.0, // 0..1 scales dot brightness spread around mid
   NOISE_SEED: 1, // reseed to regenerate the ribbon
-  // Ribbon texture applied on top of the base noise.
-  // 'none' | 'stripes' | 'checker' | 'plasma' | 'dots'
+  // Procedural texture applied on top of the base noise (see src/textures.js).
   NOISE_TEXTURE: 'none',
   NOISE_TEXTURE_SCALE: 16, // feature size (px) for textures
   NOISE_TEXTURE_STRENGTH: 0.6, // 0..1 blend of texture over base noise

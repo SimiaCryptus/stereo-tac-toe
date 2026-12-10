@@ -3,8 +3,8 @@
   "slug": "03-arcade-action-modes",
   "title": "Episode 3 — Stereo Pong & Depth Maze",
   "projectName": "Stereo Arcade",
-  "generatedAt": "2026-12-08T15:34:35.800Z",
-  "clockOriginEpochMs": 1796743997360,
+  "generatedAt": "2026-12-10T20:16:32.602Z",
+  "clockOriginEpochMs": 1796933714530,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 71560,
-    "rawVideoDurationMs": 71040
+    "durationMs": 71160,
+    "rawVideoDurationMs": 70640
   },
   "segments": {
     "introSplash": {
-      "startMs": 2,
-      "endMs": 2496,
-      "durationMs": 2494,
+      "startMs": 3,
+      "endMs": 2501,
+      "durationMs": 2498,
       "label": "Stereo Pong & Depth Maze"
     },
     "gameplay": {
-      "startMs": 2496,
-      "endMs": 67352,
-      "durationMs": 64856,
+      "startMs": 2501,
+      "endMs": 66959,
+      "durationMs": 64458,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 67352,
-      "endMs": 71216,
-      "durationMs": 3864,
+      "startMs": 66959,
+      "endMs": 70827,
+      "durationMs": 3868,
       "label": "Explore Stereo Arcade · Autostereogram Games"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Stereo Pong rally and Depth Maze navigation",
         "status": "passed",
         "startMs": 0,
-        "endMs": 71217,
-        "durationMs": 71283
+        "endMs": 70828,
+        "durationMs": 70901
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Stereo Pong & Depth Maze",
-      "startMs": 2,
-      "endMs": 2496,
+      "startMs": 3,
+      "endMs": 2501,
       "box": {
         "x": 165.1,
         "y": 305.5,
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2494
+      "durationMs": 2498
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2797,
-      "endMs": 10637,
+      "startMs": 2786,
+      "endMs": 10626,
       "durationMs": 7840,
       "data": {
         "cueIndex": 1,
@@ -93,20 +93,20 @@
     {
       "kind": "click",
       "label": "game-btn",
-      "startMs": 3520,
-      "endMs": 3912,
+      "startMs": 3470,
+      "endMs": 3862,
       "point": {
-        "x": 322.6,
+        "x": 175.6,
         "y": 22.6,
-        "normX": 0.224,
+        "normX": 0.1219,
         "normY": 0.0226
       },
       "box": {
-        "x": 284.6,
+        "x": 137.6,
         "y": 8,
         "width": 76,
         "height": 29.2,
-        "normX": 0.1976,
+        "normX": 0.0956,
         "normY": 0.008,
         "normWidth": 0.0528,
         "normHeight": 0.0292
@@ -119,7 +119,7 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 2816
+        "glideStartMs": 2820
       },
       "id": 3,
       "durationMs": 392
@@ -127,20 +127,20 @@
     {
       "kind": "select",
       "label": "mode",
-      "startMs": 3912,
-      "endMs": 5525,
+      "startMs": 3862,
+      "endMs": 5465,
       "point": {
-        "x": 454.6,
+        "x": 307.6,
         "y": 97.1,
-        "normX": 0.3157,
+        "normX": 0.2136,
         "normY": 0.0971
       },
       "box": {
-        "x": 297.6,
+        "x": 150.6,
         "y": 83.6,
         "width": 314,
         "height": 27,
-        "normX": 0.2066,
+        "normX": 0.1046,
         "normY": 0.0836,
         "normWidth": 0.2181,
         "normHeight": 0.027
@@ -154,25 +154,25 @@
         "value": "pong"
       },
       "id": 4,
-      "durationMs": 1613
+      "durationMs": 1603
     },
     {
       "kind": "click",
       "label": "game-btn",
-      "startMs": 11815,
-      "endMs": 14052,
+      "startMs": 11778,
+      "endMs": 14058,
       "point": {
-        "x": 322.6,
+        "x": 175.6,
         "y": 22.6,
-        "normX": 0.224,
+        "normX": 0.1219,
         "normY": 0.0226
       },
       "box": {
-        "x": 284.6,
+        "x": 137.6,
         "y": 8,
         "width": 76,
         "height": 29.2,
-        "normX": 0.1976,
+        "normX": 0.0956,
         "normY": 0.008,
         "normWidth": 0.0528,
         "normHeight": 0.0292
@@ -185,16 +185,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 5526
+        "glideStartMs": 5465
       },
       "id": 5,
-      "durationMs": 2237
+      "durationMs": 2280
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 14722,
-      "endMs": 21762,
+      "startMs": 14705,
+      "endMs": 21745,
       "durationMs": 7040,
       "data": {
         "cueIndex": 2,
@@ -207,19 +207,19 @@
     {
       "kind": "key",
       "label": "d",
-      "startMs": 14722,
-      "endMs": 15540,
+      "startMs": 14705,
+      "endMs": 15508,
       "data": {
         "key": "d"
       },
       "id": 7,
-      "durationMs": 818
+      "durationMs": 803
     },
     {
       "kind": "screenshot",
       "label": "pong-depth-rally",
-      "startMs": 22246,
-      "endMs": 22512,
+      "startMs": 22276,
+      "endMs": 22611,
       "data": {
         "slug": "pong-depth-rally",
         "narrative": "Stereo Pong depth view showing the net, paddles, and ball at distinct depths.",
@@ -227,13 +227,13 @@
         "index": 1
       },
       "id": 8,
-      "durationMs": 266
+      "durationMs": 335
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 22512,
-      "endMs": 28992,
+      "startMs": 22611,
+      "endMs": 29091,
       "durationMs": 6480,
       "data": {
         "cueIndex": 3,
@@ -246,8 +246,8 @@
     {
       "kind": "hover",
       "label": "hover",
-      "startMs": 22579,
-      "endMs": 23215,
+      "startMs": 22759,
+      "endMs": 23444,
       "point": {
         "x": 1154,
         "y": 271,
@@ -255,13 +255,13 @@
         "normY": 0.271
       },
       "id": 10,
-      "durationMs": 636
+      "durationMs": 685
     },
     {
       "kind": "hover",
       "label": "hover",
-      "startMs": 23215,
-      "endMs": 23883,
+      "startMs": 23444,
+      "endMs": 24151,
       "point": {
         "x": 1154,
         "y": 695,
@@ -269,13 +269,13 @@
         "normY": 0.695
       },
       "id": 11,
-      "durationMs": 668
+      "durationMs": 707
     },
     {
       "kind": "hover",
       "label": "hover",
-      "startMs": 23883,
-      "endMs": 24426,
+      "startMs": 24151,
+      "endMs": 24723,
       "point": {
         "x": 1154,
         "y": 496,
@@ -283,24 +283,24 @@
         "normY": 0.496
       },
       "id": 12,
-      "durationMs": 543
+      "durationMs": 572
     },
     {
       "kind": "key",
       "label": "d",
-      "startMs": 24426,
-      "endMs": 24993,
+      "startMs": 24723,
+      "endMs": 25620,
       "data": {
         "key": "d"
       },
       "id": 13,
-      "durationMs": 567
+      "durationMs": 897
     },
     {
       "kind": "screenshot",
       "label": "pong-stereogram",
-      "startMs": 29981,
-      "endMs": 31761,
+      "startMs": 30056,
+      "endMs": 31749,
       "data": {
         "slug": "pong-stereogram",
         "narrative": "Live Pong rally inside the autostereogram.",
@@ -308,13 +308,13 @@
         "index": 2
       },
       "id": 14,
-      "durationMs": 1780
+      "durationMs": 1693
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 31761,
-      "endMs": 39041,
+      "startMs": 31749,
+      "endMs": 39029,
       "durationMs": 7280,
       "data": {
         "cueIndex": 4,
@@ -327,20 +327,20 @@
     {
       "kind": "click",
       "label": "game-btn",
-      "startMs": 38596,
-      "endMs": 41200,
+      "startMs": 38397,
+      "endMs": 40918,
       "point": {
-        "x": 322.6,
+        "x": 175.6,
         "y": 22.6,
-        "normX": 0.224,
+        "normX": 0.1219,
         "normY": 0.0226
       },
       "box": {
-        "x": 284.6,
+        "x": 137.6,
         "y": 8,
         "width": 76,
         "height": 29.2,
-        "normX": 0.1976,
+        "normX": 0.0956,
         "normY": 0.008,
         "normWidth": 0.0528,
         "normHeight": 0.0292
@@ -353,28 +353,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32107
+        "glideStartMs": 32066
       },
       "id": 16,
-      "durationMs": 2604
+      "durationMs": 2521
     },
     {
       "kind": "select",
       "label": "mode",
-      "startMs": 41200,
-      "endMs": 48848,
+      "startMs": 40918,
+      "endMs": 48541,
       "point": {
-        "x": 454.6,
+        "x": 307.6,
         "y": 97.1,
-        "normX": 0.3157,
+        "normX": 0.2136,
         "normY": 0.0971
       },
       "box": {
-        "x": 297.6,
+        "x": 150.6,
         "y": 83.6,
         "width": 314,
         "height": 27,
-        "normX": 0.2066,
+        "normX": 0.1046,
         "normY": 0.0836,
         "normWidth": 0.2181,
         "normHeight": 0.027
@@ -388,25 +388,25 @@
         "value": "maze"
       },
       "id": 17,
-      "durationMs": 7648
+      "durationMs": 7623
     },
     {
       "kind": "click",
       "label": "game-btn",
-      "startMs": 49507,
-      "endMs": 49895,
+      "startMs": 49184,
+      "endMs": 49545,
       "point": {
-        "x": 322.6,
+        "x": 175.6,
         "y": 22.6,
-        "normX": 0.224,
+        "normX": 0.1219,
         "normY": 0.0226
       },
       "box": {
-        "x": 284.6,
+        "x": 137.6,
         "y": 8,
         "width": 76,
         "height": 29.2,
-        "normX": 0.1976,
+        "normX": 0.0956,
         "normY": 0.008,
         "normWidth": 0.0528,
         "normHeight": 0.0292
@@ -419,27 +419,27 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 48848
+        "glideStartMs": 48541
       },
       "id": 18,
-      "durationMs": 388
+      "durationMs": 361
     },
     {
       "kind": "key",
       "label": "d",
-      "startMs": 49895,
-      "endMs": 50422,
+      "startMs": 49545,
+      "endMs": 50025,
       "data": {
         "key": "d"
       },
       "id": 19,
-      "durationMs": 527
+      "durationMs": 480
     },
     {
       "kind": "screenshot",
       "label": "maze-depth-initial",
-      "startMs": 50446,
-      "endMs": 50510,
+      "startMs": 50041,
+      "endMs": 50126,
       "data": {
         "slug": "maze-depth-initial",
         "narrative": "6x6 procedural Maze in depth view with start disc, X hazards, and exit ring.",
@@ -447,13 +447,13 @@
         "index": 3
       },
       "id": 20,
-      "durationMs": 64
+      "durationMs": 85
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 50511,
-      "endMs": 58671,
+      "startMs": 50126,
+      "endMs": 58286,
       "durationMs": 8160,
       "data": {
         "cueIndex": 5,
@@ -466,74 +466,74 @@
     {
       "kind": "key",
       "label": "ArrowRight",
-      "startMs": 50511,
-      "endMs": 50779,
+      "startMs": 50126,
+      "endMs": 50393,
       "data": {
         "key": "ArrowRight"
       },
       "id": 22,
-      "durationMs": 268
+      "durationMs": 267
     },
     {
       "kind": "key",
       "label": "ArrowDown",
-      "startMs": 50779,
-      "endMs": 51049,
+      "startMs": 50393,
+      "endMs": 50678,
       "data": {
         "key": "ArrowDown"
       },
       "id": 23,
-      "durationMs": 270
+      "durationMs": 285
     },
     {
       "kind": "key",
       "label": "ArrowRight",
-      "startMs": 51049,
-      "endMs": 51321,
+      "startMs": 50678,
+      "endMs": 50965,
       "data": {
         "key": "ArrowRight"
       },
       "id": 24,
-      "durationMs": 272
+      "durationMs": 287
     },
     {
       "kind": "key",
       "label": "ArrowDown",
-      "startMs": 51321,
-      "endMs": 51607,
+      "startMs": 50965,
+      "endMs": 51236,
       "data": {
         "key": "ArrowDown"
       },
       "id": 25,
-      "durationMs": 286
+      "durationMs": 271
     },
     {
       "kind": "key",
       "label": "ArrowLeft",
-      "startMs": 51607,
-      "endMs": 51876,
+      "startMs": 51236,
+      "endMs": 51506,
       "data": {
         "key": "ArrowLeft"
       },
       "id": 26,
-      "durationMs": 269
+      "durationMs": 270
     },
     {
       "kind": "key",
       "label": "ArrowDown",
-      "startMs": 51876,
-      "endMs": 52146,
+      "startMs": 51506,
+      "endMs": 51777,
       "data": {
         "key": "ArrowDown"
       },
       "id": 27,
-      "durationMs": 270
+      "durationMs": 271
     },
     {
       "kind": "screenshot",
       "label": "maze-depth-progress",
-      "startMs": 59141,
-      "endMs": 59214,
+      "startMs": 58751,
+      "endMs": 58819,
       "data": {
         "slug": "maze-depth-progress",
         "narrative": "Maze after steering the raised disc through open corridors.",
@@ -541,13 +541,13 @@
         "index": 4
       },
       "id": 28,
-      "durationMs": 73
+      "durationMs": 68
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 59214,
-      "endMs": 66814,
+      "startMs": 58819,
+      "endMs": 66419,
       "durationMs": 7600,
       "data": {
         "cueIndex": 6,
@@ -560,20 +560,20 @@
     {
       "kind": "click",
       "label": "game-btn",
-      "startMs": 59837,
-      "endMs": 60193,
+      "startMs": 59449,
+      "endMs": 59799,
       "point": {
-        "x": 322.6,
+        "x": 175.6,
         "y": 22.6,
-        "normX": 0.224,
+        "normX": 0.1219,
         "normY": 0.0226
       },
       "box": {
-        "x": 284.6,
+        "x": 137.6,
         "y": 8,
         "width": 76,
         "height": 29.2,
-        "normX": 0.1976,
+        "normX": 0.0956,
         "normY": 0.008,
         "normWidth": 0.0528,
         "normHeight": 0.0292
@@ -586,28 +586,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 59215
+        "glideStartMs": 58819
       },
       "id": 30,
-      "durationMs": 356
+      "durationMs": 350
     },
     {
       "kind": "range",
       "label": "range",
-      "startMs": 60193,
-      "endMs": 61193,
+      "startMs": 59799,
+      "endMs": 60814,
       "point": {
-        "x": 456.6,
+        "x": 309.6,
         "y": 210.3,
-        "normX": 0.3171,
+        "normX": 0.215,
         "normY": 0.2103
       },
       "box": {
-        "x": 299.6,
+        "x": 152.6,
         "y": 202.3,
         "width": 314,
         "height": 16,
-        "normX": 0.208,
+        "normX": 0.106,
         "normY": 0.2023,
         "normWidth": 0.2181,
         "normHeight": 0.016
@@ -619,25 +619,25 @@
         "value": 10
       },
       "id": 31,
-      "durationMs": 1000
+      "durationMs": 1015
     },
     {
       "kind": "click",
       "label": "game-btn",
-      "startMs": 61820,
-      "endMs": 62123,
+      "startMs": 61455,
+      "endMs": 61765,
       "point": {
-        "x": 322.6,
+        "x": 175.6,
         "y": 22.6,
-        "normX": 0.224,
+        "normX": 0.1219,
         "normY": 0.0226
       },
       "box": {
-        "x": 284.6,
+        "x": 137.6,
         "y": 8,
         "width": 76,
         "height": 29.2,
-        "normX": 0.1976,
+        "normX": 0.0956,
         "normY": 0.008,
         "normWidth": 0.0528,
         "normHeight": 0.0292
@@ -650,28 +650,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 61193
+        "glideStartMs": 60814
       },
       "id": 32,
-      "durationMs": 303
+      "durationMs": 310
     },
     {
       "kind": "click",
       "label": "reset",
-      "startMs": 62777,
-      "endMs": 63272,
+      "startMs": 62410,
+      "endMs": 62913,
       "point": {
-        "x": 492.1,
+        "x": 345.2,
         "y": 22.6,
-        "normX": 0.3418,
+        "normX": 0.2397,
         "normY": 0.0226
       },
       "box": {
-        "x": 444.6,
+        "x": 297.6,
         "y": 9.5,
         "width": 95.1,
         "height": 26.2,
-        "normX": 0.3087,
+        "normX": 0.2067,
         "normY": 0.0095,
         "normWidth": 0.066,
         "normHeight": 0.0262
@@ -683,16 +683,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 62123
+        "glideStartMs": 61765
       },
       "id": 33,
-      "durationMs": 495
+      "durationMs": 503
     },
     {
       "kind": "screenshot",
       "label": "maze-resized-10x10",
-      "startMs": 67275,
-      "endMs": 67347,
+      "startMs": 66883,
+      "endMs": 66955,
       "data": {
         "slug": "maze-resized-10x10",
         "narrative": "Fresh 10x10 Maze generated after raising Maze size and clicking New Game.",
@@ -705,17 +705,17 @@
     {
       "kind": "splash_outro",
       "label": "Explore Stereo Arcade · Autostereogram Games",
-      "startMs": 67352,
-      "endMs": 71216,
+      "startMs": 66959,
+      "endMs": 70827,
       "box": {
-        "x": 168.4,
-        "y": 234.6,
-        "width": 1103.2,
-        "height": 566.8,
-        "normX": 0.1169,
-        "normY": 0.2346,
-        "normWidth": 0.7661,
-        "normHeight": 0.5668
+        "x": 166.1,
+        "y": 228.5,
+        "width": 1107.7,
+        "height": 569.2,
+        "normX": 0.1154,
+        "normY": 0.2285,
+        "normWidth": 0.7693,
+        "normHeight": 0.5692
       },
       "data": {
         "heading": "Explore Stereo Arcade · Autostereogram Games",
@@ -734,7 +734,7 @@
         }
       },
       "id": 35,
-      "durationMs": 3864
+      "durationMs": 3868
     }
   ]
 }

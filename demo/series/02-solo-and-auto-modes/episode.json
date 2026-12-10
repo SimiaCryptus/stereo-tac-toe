@@ -3,7 +3,7 @@
   "slug": "02-solo-and-auto-modes",
   "title": "Episode 2 — Solo AI & Zero-Player Fusion Trainer",
   "projectName": "Stereo Arcade",
-  "generatedAt": "2026-12-08T15:33:17.255Z",
+  "generatedAt": "2026-12-10T20:15:14.414Z",
   "theme": "dark",
   "stats": {
     "sectionsTotal": 1,
@@ -58,7 +58,7 @@
           "alt": "0-player depth view paused via Space with live tally in the status bar."
         }
       ],
-      "durationMs": 54458
+      "durationMs": 54438
     }
   ]
 }

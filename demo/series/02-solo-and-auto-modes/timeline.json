@@ -3,8 +3,8 @@
   "slug": "02-solo-and-auto-modes",
   "title": "Episode 2 — Solo AI & Zero-Player Fusion Trainer",
   "projectName": "Stereo Arcade",
-  "generatedAt": "2026-12-08T15:33:17.253Z",
-  "clockOriginEpochMs": 1796743937040,
+  "generatedAt": "2026-12-10T20:15:14.412Z",
+  "clockOriginEpochMs": 1796933654288,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -18,21 +18,21 @@
   },
   "segments": {
     "introSplash": {
-      "startMs": 2,
-      "endMs": 2495,
-      "durationMs": 2493,
+      "startMs": 1,
+      "endMs": 2491,
+      "durationMs": 2490,
       "label": "Solo AI & Fusion Trainer"
     },
     "gameplay": {
-      "startMs": 2495,
-      "endMs": 50525,
-      "durationMs": 48030,
+      "startMs": 2491,
+      "endMs": 50501,
+      "durationMs": 48010,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 50525,
-      "endMs": 54387,
-      "durationMs": 3862,
+      "startMs": 50501,
+      "endMs": 54369,
+      "durationMs": 3868,
       "label": "Explore Stereo Arcade · Autostereogram Games"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: 1-player AI opponent and 0-player auto-play trainer",
         "status": "passed",
         "startMs": 0,
-        "endMs": 54388,
-        "durationMs": 54458
+        "endMs": 54370,
+        "durationMs": 54438
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Solo AI & Fusion Trainer",
-      "startMs": 2,
-      "endMs": 2495,
+      "startMs": 1,
+      "endMs": 2491,
       "box": {
         "x": 165.1,
         "y": 305.5,
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2493
+      "durationMs": 2490
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2818,
-      "endMs": 9378,
+      "startMs": 2798,
+      "endMs": 9358,
       "durationMs": 6560,
       "data": {
         "cueIndex": 1,
@@ -93,20 +93,20 @@
     {
       "kind": "click",
       "label": "game-btn",
-      "startMs": 3566,
-      "endMs": 3942,
+      "startMs": 3480,
+      "endMs": 3857,
       "point": {
-        "x": 322.6,
+        "x": 175.6,
         "y": 22.6,
-        "normX": 0.224,
+        "normX": 0.1219,
         "normY": 0.0226
       },
       "box": {
-        "x": 284.6,
+        "x": 137.6,
         "y": 8,
         "width": 76,
         "height": 29.2,
-        "normX": 0.1976,
+        "normX": 0.0956,
         "normY": 0.008,
         "normWidth": 0.0528,
         "normHeight": 0.0292
@@ -119,28 +119,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 2833
+        "glideStartMs": 2818
       },
       "id": 3,
-      "durationMs": 376
+      "durationMs": 377
     },
     {
       "kind": "select",
       "label": "mode",
-      "startMs": 3942,
-      "endMs": 5438,
+      "startMs": 3857,
+      "endMs": 5150,
       "point": {
-        "x": 454.6,
+        "x": 307.6,
         "y": 97.1,
-        "normX": 0.3157,
+        "normX": 0.2136,
         "normY": 0.0971
       },
       "box": {
-        "x": 297.6,
+        "x": 150.6,
         "y": 83.6,
         "width": 314,
         "height": 27,
-        "normX": 0.2066,
+        "normX": 0.1046,
         "normY": 0.0836,
         "normWidth": 0.2181,
         "normHeight": 0.027
@@ -154,13 +154,13 @@
         "value": "tictactoe1"
       },
       "id": 4,
-      "durationMs": 1496
+      "durationMs": 1293
     },
     {
       "kind": "screenshot",
       "label": "game-menu-solo",
-      "startMs": 9849,
-      "endMs": 9984,
+      "startMs": 9828,
+      "endMs": 9965,
       "data": {
         "slug": "game-menu-solo",
         "narrative": "Game menu showing 1-player Tic-Tac-Toe and its Computer plays setting.",
@@ -168,13 +168,13 @@
         "index": 1
       },
       "id": 5,
-      "durationMs": 135
+      "durationMs": 137
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 9984,
-      "endMs": 17904,
+      "startMs": 9965,
+      "endMs": 17885,
       "durationMs": 7920,
       "data": {
         "cueIndex": 2,
@@ -187,20 +187,20 @@
     {
       "kind": "click",
       "label": "game-btn",
-      "startMs": 10682,
-      "endMs": 11037,
+      "startMs": 10661,
+      "endMs": 11017,
       "point": {
-        "x": 322.6,
+        "x": 175.6,
         "y": 22.6,
-        "normX": 0.224,
+        "normX": 0.1219,
         "normY": 0.0226
       },
       "box": {
-        "x": 284.6,
+        "x": 137.6,
         "y": 8,
         "width": 76,
         "height": 29.2,
-        "normX": 0.1976,
+        "normX": 0.0956,
         "normY": 0.008,
         "normWidth": 0.0528,
         "normHeight": 0.0292
@@ -213,27 +213,27 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 9984
+        "glideStartMs": 9965
       },
       "id": 7,
-      "durationMs": 355
+      "durationMs": 356
     },
     {
       "kind": "key",
       "label": "d",
-      "startMs": 11037,
-      "endMs": 11604,
+      "startMs": 11017,
+      "endMs": 11523,
       "data": {
         "key": "d"
       },
       "id": 8,
-      "durationMs": 567
+      "durationMs": 506
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 18372,
-      "endMs": 28052,
+      "startMs": 18353,
+      "endMs": 28033,
       "durationMs": 9680,
       "data": {
         "cueIndex": 3,
@@ -246,8 +246,8 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 18779,
-      "endMs": 19194,
+      "startMs": 18792,
+      "endMs": 19207,
       "point": {
         "x": 661,
         "y": 496,
@@ -256,7 +256,7 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 18375
+        "glideStartMs": 18357
       },
       "id": 10,
       "durationMs": 415
@@ -264,8 +264,8 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 20352,
-      "endMs": 20789,
+      "startMs": 20363,
+      "endMs": 20776,
       "point": {
         "x": 661,
         "y": 249,
@@ -274,16 +274,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 19947
+        "glideStartMs": 19959
       },
       "id": 11,
-      "durationMs": 437
+      "durationMs": 413
     },
     {
       "kind": "screenshot",
       "label": "solo-ai-depth",
-      "startMs": 28518,
-      "endMs": 28586,
+      "startMs": 28499,
+      "endMs": 28581,
       "data": {
         "slug": "solo-ai-depth",
         "narrative": "1-player Tic-Tac-Toe depth view after trading moves with the computer AI.",
@@ -291,13 +291,13 @@
         "index": 2
       },
       "id": 12,
-      "durationMs": 68
+      "durationMs": 82
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 28586,
-      "endMs": 36026,
+      "startMs": 28581,
+      "endMs": 36021,
       "durationMs": 7440,
       "data": {
         "cueIndex": 4,
@@ -310,31 +310,31 @@
     {
       "kind": "key",
       "label": "d",
-      "startMs": 28586,
-      "endMs": 28894,
+      "startMs": 28581,
+      "endMs": 28890,
       "data": {
         "key": "d"
       },
       "id": 14,
-      "durationMs": 308
+      "durationMs": 309
     },
     {
       "kind": "click",
       "label": "game-btn",
-      "startMs": 29923,
-      "endMs": 30300,
+      "startMs": 29908,
+      "endMs": 30293,
       "point": {
-        "x": 322.6,
+        "x": 175.6,
         "y": 22.6,
-        "normX": 0.224,
+        "normX": 0.1219,
         "normY": 0.0226
       },
       "box": {
-        "x": 284.6,
+        "x": 137.6,
         "y": 8,
         "width": 76,
         "height": 29.2,
-        "normX": 0.1976,
+        "normX": 0.0956,
         "normY": 0.008,
         "normWidth": 0.0528,
         "normHeight": 0.0292
@@ -347,28 +347,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 28899
+        "glideStartMs": 28896
       },
       "id": 15,
-      "durationMs": 377
+      "durationMs": 385
     },
     {
       "kind": "select",
       "label": "mode",
-      "startMs": 30300,
-      "endMs": 31764,
+      "startMs": 30293,
+      "endMs": 31682,
       "point": {
-        "x": 454.6,
+        "x": 307.6,
         "y": 97.1,
-        "normX": 0.3157,
+        "normX": 0.2136,
         "normY": 0.0971
       },
       "box": {
-        "x": 297.6,
+        "x": 150.6,
         "y": 83.6,
         "width": 314,
         "height": 27,
-        "normX": 0.2066,
+        "normX": 0.1046,
         "normY": 0.0836,
         "normWidth": 0.2181,
         "normHeight": 0.027
@@ -382,13 +382,13 @@
         "value": "tictactoe0"
       },
       "id": 16,
-      "durationMs": 1464
+      "durationMs": 1389
     },
     {
       "kind": "screenshot",
       "label": "game-menu-auto",
-      "startMs": 36494,
-      "endMs": 36635,
+      "startMs": 36493,
+      "endMs": 36636,
       "data": {
         "slug": "game-menu-auto",
         "narrative": "0-player Tic-Tac-Toe selected with its Move delay slider.",
@@ -396,13 +396,13 @@
         "index": 3
       },
       "id": 17,
-      "durationMs": 141
+      "durationMs": 143
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 36635,
-      "endMs": 43035,
+      "startMs": 36636,
+      "endMs": 43036,
       "durationMs": 6400,
       "data": {
         "cueIndex": 5,
@@ -415,20 +415,20 @@
     {
       "kind": "range",
       "label": "range",
-      "startMs": 36635,
-      "endMs": 37756,
+      "startMs": 36636,
+      "endMs": 37791,
       "point": {
-        "x": 456.6,
+        "x": 309.6,
         "y": 246.4,
-        "normX": 0.3171,
+        "normX": 0.215,
         "normY": 0.2464
       },
       "box": {
-        "x": 299.6,
+        "x": 152.6,
         "y": 238.4,
         "width": 314,
         "height": 16,
-        "normX": 0.208,
+        "normX": 0.106,
         "normY": 0.2384,
         "normWidth": 0.2181,
         "normHeight": 0.016
@@ -440,25 +440,25 @@
         "value": 0.5
       },
       "id": 19,
-      "durationMs": 1121
+      "durationMs": 1155
     },
     {
       "kind": "click",
       "label": "game-btn",
-      "startMs": 38423,
-      "endMs": 38859,
+      "startMs": 38518,
+      "endMs": 39084,
       "point": {
-        "x": 322.6,
+        "x": 175.6,
         "y": 22.6,
-        "normX": 0.224,
+        "normX": 0.1219,
         "normY": 0.0226
       },
       "box": {
-        "x": 284.6,
+        "x": 137.6,
         "y": 8,
         "width": 76,
         "height": 29.2,
-        "normX": 0.1976,
+        "normX": 0.0956,
         "normY": 0.008,
         "normWidth": 0.0528,
         "normHeight": 0.0292
@@ -471,16 +471,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 37756
+        "glideStartMs": 37791
       },
       "id": 20,
-      "durationMs": 436
+      "durationMs": 566
     },
     {
       "kind": "screenshot",
       "label": "auto-play-stereogram",
-      "startMs": 43505,
-      "endMs": 43659,
+      "startMs": 43506,
+      "endMs": 43630,
       "data": {
         "slug": "auto-play-stereogram",
         "narrative": "0-player auto-play running inside the live stereogram.",
@@ -488,13 +488,13 @@
         "index": 4
       },
       "id": 21,
-      "durationMs": 154
+      "durationMs": 124
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 43659,
-      "endMs": 49979,
+      "startMs": 43631,
+      "endMs": 49951,
       "durationMs": 6320,
       "data": {
         "cueIndex": 6,
@@ -507,30 +507,30 @@
     {
       "kind": "key",
       "label": "d",
-      "startMs": 43659,
-      "endMs": 44086,
+      "startMs": 43631,
+      "endMs": 44059,
       "data": {
         "key": "d"
       },
       "id": 23,
-      "durationMs": 427
+      "durationMs": 428
     },
     {
       "kind": "key",
       "label": "Space",
-      "startMs": 45494,
-      "endMs": 45956,
+      "startMs": 45466,
+      "endMs": 45926,
       "data": {
         "key": "Space"
       },
       "id": 24,
-      "durationMs": 462
+      "durationMs": 460
     },
     {
       "kind": "screenshot",
       "label": "auto-play-paused",
-      "startMs": 50447,
-      "endMs": 50521,
+      "startMs": 50424,
+      "endMs": 50498,
       "data": {
         "slug": "auto-play-paused",
         "narrative": "0-player depth view paused via Space with live tally in the status bar.",
@@ -543,8 +543,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Stereo Arcade · Autostereogram Games",
-      "startMs": 50525,
-      "endMs": 54387,
+      "startMs": 50501,
+      "endMs": 54369,
       "box": {
         "x": 167.2,
         "y": 231.4,
@@ -572,7 +572,7 @@
         }
       },
       "id": 26,
-      "durationMs": 3862
+      "durationMs": 3868
     }
   ]
 }

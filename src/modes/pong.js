@@ -12,7 +12,7 @@ export class PongMode extends Mode {
   static id = 'pong';
   static label = 'Pong';
   static help =
-    'Stereo pong. Move the right-hand paddle with ↑/↓ or the mouse against the computer. ' +
+    'Stereo pong. Move the right-hand paddle with ↑/↓, W/S, touch drag, or mouse against the computer. ' +
     'Net, paddles and ball float at different depths. First to five wins.';
 
   constructor() {
@@ -143,11 +143,11 @@ export class PongMode extends Mode {
   }
 
   onKeyDown(e) {
-    if (e.key === 'ArrowUp') {
+    if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
       this.keys.up = true;
       return true;
     }
-    if (e.key === 'ArrowDown') {
+    if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
       this.keys.down = true;
       return true;
     }
@@ -159,15 +159,29 @@ export class PongMode extends Mode {
   }
 
   onKeyUp(e) {
-    if (e.key === 'ArrowUp') {
+    if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
       this.keys.up = false;
       return true;
     }
-    if (e.key === 'ArrowDown') {
+    if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
       this.keys.down = false;
       return true;
     }
     return false;
+  }
+
+  onClick() {
+    if (this.over) {
+      this.reset();
+      return true;
+    }
+    return false;
+  }
+
+  setTouchDir(dir, active) {
+    if (dir === 'up') this.keys.up = active;
+    else if (dir === 'down') this.keys.down = active;
+    return true;
   }
 
   onMove(x, y) {
@@ -216,8 +230,8 @@ export class PongMode extends Mode {
 
   statusText() {
     if (this.over) {
-      return `${this.winner} win${this.winner === 'You' ? '' : 's'} ${this.scoreL}–${this.scoreR} — Enter or New Game`;
+      return `${this.winner} win${this.winner === 'You' ? '' : 's'} ${this.scoreL}–${this.scoreR} — Enter, tap, or New Game`;
     }
-    return `Computer ${this.scoreL} – ${this.scoreR} You  ·  ↑/↓ or mouse`;
+    return `Computer ${this.scoreL} – ${this.scoreR} You  ·  ↑/↓, W/S, or drag`;
   }
 }

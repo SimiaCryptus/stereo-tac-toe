@@ -3,7 +3,7 @@
   "slug": "01-magic-eye-basics",
   "title": "Episode 1 — Magic Eye Basics & Depth Map",
   "projectName": "Stereo Arcade",
-  "generatedAt": "2026-12-08T15:32:16.928Z",
+  "generatedAt": "2026-12-10T20:14:14.174Z",
   "theme": "dark",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 62.96,
+    "durationSec": 62.84,
     "cueCount": 7
   },
   "timelineRelPath": "timeline.json",
@@ -64,7 +64,7 @@
           "alt": "Board cleared and ready for a fresh game."
         }
       ],
-      "durationMs": 63423
+      "durationMs": 63285
     }
   ]
 }

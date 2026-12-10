@@ -1,0 +1,396 @@
+{
+  "version": 1,
+  "historyId": "d839712d-8655-4954-a552-0fefa360e930",
+  "currentRevision": "3b88e478-f2d5-4fd1-b3bb-ac9bf5ed5dd6",
+  "pendingChanges": false,
+  "files": {
+    "build-composition.mjs": {
+      "hash": "699583cfb3687bae9d2afeab40bdd8f3f49e7940a989393cfee4c73e2b39497f",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/69/699583cfb3687bae9d2afeab40bdd8f3f49e7940a989393cfee4c73e2b39497f"
+    },
+    "compositions/chapter-banner.html": {
+      "hash": "15936e12f477377fd8acc6f484a910614cd1c54258b662af261563a14c76c4fc",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/15/15936e12f477377fd8acc6f484a910614cd1c54258b662af261563a14c76c4fc"
+    },
+    "compositions/fx-overlay.html": {
+      "hash": "d9682a1aa947594fe96a40d7b46c5a3af77db692ef552fca8b9e658c551c6163",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/d9/d9682a1aa947594fe96a40d7b46c5a3af77db692ef552fca8b9e658c551c6163"
+    },
+    "compositions/generated/banner-1.html": {
+      "hash": "5dcdc926628e3cc2b5bb3bbf1c994de86b13899906e5da2a62f7c3cb95df56dc",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/5d/5dcdc926628e3cc2b5bb3bbf1c994de86b13899906e5da2a62f7c3cb95df56dc"
+    },
+    "compositions/generated/banner-2.html": {
+      "hash": "5b73f61e2c41a5b108ddc0efbeaa1b7902ddb7445a8250dca3e4c417e22ac6a5",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/5b/5b73f61e2c41a5b108ddc0efbeaa1b7902ddb7445a8250dca3e4c417e22ac6a5"
+    },
+    "compositions/generated/banner-3.html": {
+      "hash": "649a67e7024d94ed6dc5051cce24a095dc19346c3966607c51438912fcd17411",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/64/649a67e7024d94ed6dc5051cce24a095dc19346c3966607c51438912fcd17411"
+    },
+    "compositions/generated/banner-4.html": {
+      "hash": "6a501de2d2bbffe52d3d6075fa64021bdd969013dfc31becc56b6443a1cf159f",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/6a/6a501de2d2bbffe52d3d6075fa64021bdd969013dfc31becc56b6443a1cf159f"
+    },
+    "compositions/generated/fx-1-1.html": {
+      "hash": "2b6f2d13cb6b6f573179f6d3b4cbd92aeea11499eb05f98c528eec0f65a819b6",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/2b/2b6f2d13cb6b6f573179f6d3b4cbd92aeea11499eb05f98c528eec0f65a819b6"
+    },
+    "compositions/generated/fx-1-2.html": {
+      "hash": "d18619af73fdb2e1a172d2160ce0d4d46beed5982652a25f45889f9a9bdc0815",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/d1/d18619af73fdb2e1a172d2160ce0d4d46beed5982652a25f45889f9a9bdc0815"
+    },
+    "compositions/generated/fx-2-1.html": {
+      "hash": "fb3422fc1c790f902604017756775ff1c1d42eeae5995a3ef362eff2bf360363",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/fb/fb3422fc1c790f902604017756775ff1c1d42eeae5995a3ef362eff2bf360363"
+    },
+    "compositions/generated/fx-2-2.html": {
+      "hash": "067a847c4c6ad72e8e1345dd42a55f8ce79074603abc61c113a5cc36b7fcbf97",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/06/067a847c4c6ad72e8e1345dd42a55f8ce79074603abc61c113a5cc36b7fcbf97"
+    },
+    "compositions/generated/fx-4-1.html": {
+      "hash": "53bf85a1ac447101b5c3420faa46b90b423b926e69e59f16f60d6c165b6d04f0",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/53/53bf85a1ac447101b5c3420faa46b90b423b926e69e59f16f60d6c165b6d04f0"
+    },
+    "compositions/generated/fx-4-2.html": {
+      "hash": "12a7bc624feae16210af9bd1e4240f7af5d8f5d40f0ae05870b87eca0bb958fd",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/12/12a7bc624feae16210af9bd1e4240f7af5d8f5d40f0ae05870b87eca0bb958fd"
+    },
+    "compositions/intro.html": {
+      "hash": "bd061c5215779845a4a2c1d42fc16e53215a3a0b702ccc7bdc46a6c1e9a6c3fc",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/bd/bd061c5215779845a4a2c1d42fc16e53215a3a0b702ccc7bdc46a6c1e9a6c3fc"
+    },
+    "compositions/outro.html": {
+      "hash": "037effe179ba9fa11dcde53ce864914ee06452fefbad68105eb93bf56f87d09f",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/03/037effe179ba9fa11dcde53ce864914ee06452fefbad68105eb93bf56f87d09f"
+    },
+    "index.html": {
+      "hash": "1fab70f2b4a968967dfff97567c1b0cdc15f5d35825b82a392996a92e9e7ad6a",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/1f/1fab70f2b4a968967dfff97567c1b0cdc15f5d35825b82a392996a92e9e7ad6a"
+    },
+    "render.sh": {
+      "hash": "b0129dd8d52831623cb2ff722425c81f5be58c29adf7fe78ed23b074d900ade4",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/b0/b0129dd8d52831623cb2ff722425c81f5be58c29adf7fe78ed23b074d900ade4"
+    },
+    "trailer.config.json": {
+      "hash": "182aa67346c0f795719e66bb943b81a488e9d16b182911e539051afcb46dd5cb",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/18/182aa67346c0f795719e66bb943b81a488e9d16b182911e539051afcb46dd5cb"
+    },
+    "assets/clips/01-magic-eye-basics.mp4": {
+      "hash": "56bfd5909a20fa4c8b43250221be88b100448a864aa03a10cdbb07887bac6d10",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/56/56bfd5909a20fa4c8b43250221be88b100448a864aa03a10cdbb07887bac6d10"
+    },
+    "assets/clips/02-solo-and-auto-modes.mp4": {
+      "hash": "51e6aaf1e26678772c37e82d8e6c5031597eea432dfc13d04c1c777dcb4982a5",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/51/51e6aaf1e26678772c37e82d8e6c5031597eea432dfc13d04c1c777dcb4982a5"
+    },
+    "assets/clips/03-arcade-action-modes.mp4": {
+      "hash": "cc2d19339a0006df636d984bfa8ffe1d2c5d67f6403ed8483c05bed5cee7beba",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/cc/cc2d19339a0006df636d984bfa8ffe1d2c5d67f6403ed8483c05bed5cee7beba"
+    },
+    "assets/clips/04-perception-and-tuning.mp4": {
+      "hash": "09325082726ea041ec9afdc6c73e269da2f9d4f6916e141116c884afdd58be37",
+      "content": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/09/09325082726ea041ec9afdc6c73e269da2f9d4f6916e141116c884afdd58be37"
+    }
+  },
+  "revisions": {
+    "3b88e478-f2d5-4fd1-b3bb-ac9bf5ed5dd6": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796933868337,
+      "endedAt": 1796933868411,
+      "files": {
+        "assets/clips/01-magic-eye-basics.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/3e/3e589eed41d8d48e771bde47b7ba310da17f32776fa885fbbd8214dc030e25d9",
+          "after": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/56/56bfd5909a20fa4c8b43250221be88b100448a864aa03a10cdbb07887bac6d10"
+        },
+        "assets/clips/02-solo-and-auto-modes.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/a7/a788c4682767ba5101614efdeca1e66c1672c936850c7f0e3fbd750b8deec752",
+          "after": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/51/51e6aaf1e26678772c37e82d8e6c5031597eea432dfc13d04c1c777dcb4982a5"
+        },
+        "assets/clips/03-arcade-action-modes.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/52/5219ef14d6f2a4e17d156a5d9d59c98675e6132065a6da111aa2c0ed856952e7",
+          "after": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/cc/cc2d19339a0006df636d984bfa8ffe1d2c5d67f6403ed8483c05bed5cee7beba"
+        },
+        "assets/clips/04-perception-and-tuning.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/ef/ef3d5ef6c091c5c2b79e4f6a054a02d16adaf5e54987857aacbb277ab7b00dd8",
+          "after": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/09/09325082726ea041ec9afdc6c73e269da2f9d4f6916e141116c884afdd58be37"
+        },
+        "compositions/generated/fx-4-1.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/dc/dc3da17cfaf848b076c27576c539e9a701d67ac760ea37e75077cdc8cedaf335",
+          "after": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/53/53bf85a1ac447101b5c3420faa46b90b423b926e69e59f16f60d6c165b6d04f0"
+        },
+        "compositions/generated/fx-4-2.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/1a/1ae72b7e66448add408f9178903a330892e7034219c35bc7cacdfeb81906bd6c",
+          "after": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/12/12a7bc624feae16210af9bd1e4240f7af5d8f5d40f0ae05870b87eca0bb958fd"
+        },
+        "index.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/6f/6ff5565cf821d1f280c790876bb0baa6f68fe9bb165be8cc411e52e77f4d3094",
+          "after": "/home/andrew/.cache/hyperframes/history/d839712d-8655-4954-a552-0fefa360e930/blobs/1f/1fab70f2b4a968967dfff97567c1b0cdc15f5d35825b82a392996a92e9e7ad6a"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "3b88e478-f2d5-4fd1-b3bb-ac9bf5ed5dd6",
+      "id": "dae3f795-e651-4682-8617-b9bf9bc737a3"
+    },
+    "revisions": {
+      "3b88e478-f2d5-4fd1-b3bb-ac9bf5ed5dd6": [
+        {
+          "id": "dae3f795-e651-4682-8617-b9bf9bc737a3",
+          "scope": "project",
+          "report": "/home/andrew/code/cognotik-sites/Games/games/stereo-arcade/demo/main-video/.hyperframes/artifacts/checks/dae3f795-e651-4682-8617-b9bf9bc737a3.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796933876188,
+          "contentHash": "1984bbfe55938331614b8201377b3bc5e88d4a78fd1eea2c261c4195da953adf",
+          "revision": "3b88e478-f2d5-4fd1-b3bb-ac9bf5ed5dd6",
+          "inputFingerprint": "d91644f6368c0d3c8c0c29d61c1079e13ebc1baa67a34644157481b972e0d5d8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "3b17a221-8899-4f31-a575-b939ae4fa010",
+        "scope": "project",
+        "report": "/home/andrew/code/cognotik-sites/Games/games/stereo-arcade/demo/main-video/.hyperframes/artifacts/checks/3b17a221-8899-4f31-a575-b939ae4fa010.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796927484909,
+        "contentHash": "1984bbfe55938331614b8201377b3bc5e88d4a78fd1eea2c261c4195da953adf",
+        "revision": null,
+        "inputFingerprint": "318fd3997f3c8d4b007c2e558a088c37267010a8b84a4f8d17de82985e952a32",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "6459fe1e-eeaf-4868-b4b7-e68462ffc050",
+        "scope": "project",
+        "report": "/home/andrew/code/cognotik-sites/Games/games/stereo-arcade/demo/main-video/.hyperframes/artifacts/checks/6459fe1e-eeaf-4868-b4b7-e68462ffc050.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796927541850,
+        "contentHash": "1984bbfe55938331614b8201377b3bc5e88d4a78fd1eea2c261c4195da953adf",
+        "revision": null,
+        "inputFingerprint": "318fd3997f3c8d4b007c2e558a088c37267010a8b84a4f8d17de82985e952a32",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "d079469d-922f-45ec-9f0a-fd3d4af48b4f-3"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "0c38225a-223e-43a3-afc0-0fb3cdc457fc-0",
+        "image": "/home/andrew/code/cognotik-sites/Games/games/stereo-arcade/demo/main-video/.hyperframes/artifacts/snapshots/2e46de8d-f616-4324-a131-0d9e8473699f/frame-00-at-56s.png",
+        "time": 56,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796927498047,
+        "contentHash": "09506f5ff1d3982484fa4b36a3d62da78ea3d2baf3baaba1f60a23bc8f25b03b",
+        "revision": null,
+        "inputFingerprint": "318fd3997f3c8d4b007c2e558a088c37267010a8b84a4f8d17de82985e952a32",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "0c38225a-223e-43a3-afc0-0fb3cdc457fc-1",
+        "image": "/home/andrew/code/cognotik-sites/Games/games/stereo-arcade/demo/main-video/.hyperframes/artifacts/snapshots/2e46de8d-f616-4324-a131-0d9e8473699f/frame-01-at-57.65s.png",
+        "time": 57.65,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796927498047,
+        "contentHash": "09506f5ff1d3982484fa4b36a3d62da78ea3d2baf3baaba1f60a23bc8f25b03b",
+        "revision": null,
+        "inputFingerprint": "318fd3997f3c8d4b007c2e558a088c37267010a8b84a4f8d17de82985e952a32",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "d079469d-922f-45ec-9f0a-fd3d4af48b4f-0",
+        "image": "/home/andrew/code/cognotik-sites/Games/games/stereo-arcade/demo/main-video/.hyperframes/artifacts/snapshots/1f1efe65-8e8d-47d8-9f04-f440ce7a6fc6/frame-00-at-1.5s.png",
+        "time": 1.5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796927510912,
+        "contentHash": "12c285b31375a22cd15ca117ead97ee39f39184a81b17dff8fcde702809c66cf",
+        "revision": null,
+        "inputFingerprint": "318fd3997f3c8d4b007c2e558a088c37267010a8b84a4f8d17de82985e952a32",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "d079469d-922f-45ec-9f0a-fd3d4af48b4f-1",
+        "image": "/home/andrew/code/cognotik-sites/Games/games/stereo-arcade/demo/main-video/.hyperframes/artifacts/snapshots/1f1efe65-8e8d-47d8-9f04-f440ce7a6fc6/frame-01-at-5s.png",
+        "time": 5,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796927510912,
+        "contentHash": "6750a7a2970169c1e11ec6d6768286ee7310b784b88541632385d525a48906bf",
+        "revision": null,
+        "inputFingerprint": "318fd3997f3c8d4b007c2e558a088c37267010a8b84a4f8d17de82985e952a32",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "d079469d-922f-45ec-9f0a-fd3d4af48b4f-2",
+        "image": "/home/andrew/code/cognotik-sites/Games/games/stereo-arcade/demo/main-video/.hyperframes/artifacts/snapshots/1f1efe65-8e8d-47d8-9f04-f440ce7a6fc6/frame-02-at-56s.png",
+        "time": 56,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796927510912,
+        "contentHash": "09506f5ff1d3982484fa4b36a3d62da78ea3d2baf3baaba1f60a23bc8f25b03b",
+        "revision": null,
+        "inputFingerprint": "318fd3997f3c8d4b007c2e558a088c37267010a8b84a4f8d17de82985e952a32",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "d079469d-922f-45ec-9f0a-fd3d4af48b4f-3",
+        "image": "/home/andrew/code/cognotik-sites/Games/games/stereo-arcade/demo/main-video/.hyperframes/artifacts/snapshots/1f1efe65-8e8d-47d8-9f04-f440ce7a6fc6/frame-03-at-57.65s.png",
+        "time": 57.65,
+        "metadata": {
+          "width": 1920,
+          "height": 1080,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796927510913,
+        "contentHash": "09506f5ff1d3982484fa4b36a3d62da78ea3d2baf3baaba1f60a23bc8f25b03b",
+        "revision": null,
+        "inputFingerprint": "318fd3997f3c8d4b007c2e558a088c37267010a8b84a4f8d17de82985e952a32",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "53bd9627-8e36-44ca-adb5-ad622d084e12",
+      "completedAt": 1796933915514,
+      "output": "/home/andrew/code/cognotik-sites/Games/games/stereo-arcade/demo/demo.mp4",
+      "status": "completed",
+      "revision": "3b88e478-f2d5-4fd1-b3bb-ac9bf5ed5dd6"
+    },
+    "retainedRevisions": [
+      "3b88e478-f2d5-4fd1-b3bb-ac9bf5ed5dd6"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

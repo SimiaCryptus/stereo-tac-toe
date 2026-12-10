@@ -13,6 +13,23 @@
 // fixed frequency (NOISE_REGEN_HZ) and textures may drift/pulse over time.
 
 import { CONFIG, effectivePatternWidth } from './config.js';
+import { createTextureSampler } from './textures.js';
+
+const DEFAULT_PALETTE = {
+  canvas: [10, 13, 20],
+  surface: [21, 24, 32],
+  brand: [37, 186, 242],
+  accent: [246, 131, 142],
+  text: [229, 236, 245],
+};
+
+function parseHex(hex, fallback) {
+  if (typeof hex !== 'string') return fallback;
+  const m = hex.trim().match(/^#([0-9a-f]{6})$/i);
+  if (!m) return fallback;
+  const n = parseInt(m[1], 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
 
 // Small deterministic PRNG (mulberry32) so a seed reproduces a ribbon.
 function makeRng(seed) {
@@ -26,43 +43,15 @@ function makeRng(seed) {
   };
 }
 
-// A cheap value-noise / plasma field, seeded & deterministic.
-function hash2(ix, iy, seed) {
-  let h = (ix * 374761393 + iy * 668265263 + seed * 2246822519) | 0;
-  h = Math.imul(h ^ (h >>> 13), 1274126177);
-  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
-}
-
 function smooth(t) {
   return t * t * (3 - 2 * t);
-}
-
-function valueNoise(x, y, scale, seed) {
-  const gx = x / scale;
-  const gy = y / scale;
-  const x0 = Math.floor(gx);
-  const y0 = Math.floor(gy);
-  const fx = smooth(gx - x0);
-  const fy = smooth(gy - y0);
-  const v00 = hash2(x0, y0, seed);
-  const v10 = hash2(x0 + 1, y0, seed);
-  const v01 = hash2(x0, y0 + 1, seed);
-  const v11 = hash2(x0 + 1, y0 + 1, seed);
-  const a = v00 + (v10 - v00) * fx;
-  const b = v01 + (v11 - v01) * fx;
-  return a + (b - a) * fy;
-}
-
-// Positive modulo for wrapping drifting texture coordinates.
-function wrap(v, m) {
-  return ((v % m) + m) % m;
 }
 
 // Precompute a stable random color pattern (noise ribbon) so the
 // background stays steady frame-to-frame; only depth shifts ripple.
 // Honors CONFIG noise + texture parameters. `seed` drives the base noise,
 // `time` (seconds) drives texture drift / pulse when ANIMATE is on.
-function buildPattern(patternWidth, height, seed, time) {
+function buildPattern(patternWidth, height, seed, time, palette) {
   const pattern = new Uint8Array(patternWidth * height * 3);
   const rng = makeRng(seed);
   const contrast = CONFIG.NOISE_CONTRAST;
@@ -72,8 +61,8 @@ function buildPattern(patternWidth, height, seed, time) {
   const texture = CONFIG.NOISE_TEXTURE || 'none';
   const texScale = Math.max(1, CONFIG.NOISE_TEXTURE_SCALE || 16);
   let texStrength = Math.max(0, Math.min(1, CONFIG.NOISE_TEXTURE_STRENGTH ?? 0));
-  // Plasma uses the base seed (not the regen-bumped one) so the texture
-  // field stays put while the noise underneath regenerates.
+  // Procedural textures use the base seed (not the regen-bumped one) so the
+  // texture field stays put while the noise underneath regenerates.
   const texSeed = CONFIG.NOISE_SEED || 1;
 
   // Time-based texture animation.
@@ -84,68 +73,78 @@ function buildPattern(patternWidth, height, seed, time) {
   const pulse = animate ? CONFIG.TEXTURE_PULSE_HZ || 0 : 0;
   if (pulse > 0) texStrength *= 0.5 + 0.5 * Math.sin(2 * Math.PI * pulse * t);
 
+  const sampler = texStrength > 0 ? createTextureSampler(texture, texScale, texSeed) : null;
+  const invTex = 1 - texStrength;
+
   // Scale a raw 0..1 value around mid-gray by contrast.
   const scale = (v) => {
     const c = 0.5 + (v - 0.5) * contrast;
     return Math.max(0, Math.min(255, (c * 256) | 0));
   };
 
-  // Texture field at (x, y) -> 0..1, or null when texture is 'none'.
-  const texAt = (x, y) => {
-    const tx = x + offX;
-    const ty = y + offY;
-    switch (texture) {
-      case 'stripes':
-        return 0.5 + 0.5 * Math.sin((tx / texScale) * Math.PI * 2);
-      case 'checker': {
-        const cx = Math.floor(tx / texScale);
-        const cy = Math.floor(ty / texScale);
-        return (cx + cy) & 1 ? 1 : 0;
-      }
-      case 'dots': {
-        const cx = wrap(tx, texScale) - texScale / 2;
-        const cy = wrap(ty, texScale) - texScale / 2;
-        const r = Math.sqrt(cx * cx + cy * cy) / (texScale / 2);
-        return r < 0.5 ? 1 : 0;
-      }
-      case 'plasma': {
-        const n =
-          0.5 * valueNoise(tx, ty, texScale, texSeed) +
-          0.5 * valueNoise(tx, ty, texScale * 2, texSeed + 101);
-        return Math.max(0, Math.min(1, n));
-      }
-      default:
-        return null;
-    }
-  };
-
-  // Blend a base 0..1 sample with the texture field.
-  const blend = (base, x, y) => {
-    const tv = texAt(x, y);
-    if (tv === null) return base;
-    return base * (1 - texStrength) + tv * texStrength;
-  };
+  // Theme palette channels for 'theme' mode.
+  const pal = palette || DEFAULT_PALETTE;
+  const [cR, cG, cB] = pal.canvas;
+  const [sR, sG, sB] = pal.surface;
+  const [bR, bG, bB] = pal.brand;
+  const [aR, aG, aB] = pal.accent;
+  const [tR, tG, tB] = pal.text;
 
   for (let y = 0; y < height; y++) {
+    const ty = y + offY;
     for (let x = 0; x < patternWidth; x++) {
       const i = (y * patternWidth + x) * 3;
-      if (mode === 'bw') {
+      const tv = sampler ? sampler(x + offX, ty) : null;
+
+      if (mode === 'theme') {
+        const baseV = rng();
+        const baseM = rng();
+        const v = tv === null ? baseV : baseV * invTex + tv * texStrength;
+        const rawM = tv === null ? baseM : baseM * invTex + tv * texStrength;
+        // Double smoothstep keeps midtones vividly brand or accent instead of gray.
+        const m1 = smooth(rawM);
+        const m = smooth(m1);
+        const c = Math.max(0, Math.min(1, 0.5 + (v - 0.5) * contrast));
+
+        const midR = bR + (aR - bR) * m;
+        const midG = bG + (aG - bG) * m;
+        const midB = bB + (aB - bB) * m;
+
+        if (c < 0.5) {
+          const u = c * 2;
+          const lowR = cR + (sR - cR) * m;
+          const lowG = cG + (sG - cG) * m;
+          const lowB = cB + (sB - cB) * m;
+          pattern[i] = (lowR + (midR - lowR) * u) | 0;
+          pattern[i + 1] = (lowG + (midG - lowG) * u) | 0;
+          pattern[i + 2] = (lowB + (midB - lowB) * u) | 0;
+        } else {
+          const u = (c - 0.5) * 2;
+          pattern[i] = (midR + (tR - midR) * u) | 0;
+          pattern[i + 1] = (midG + (tG - midG) * u) | 0;
+          pattern[i + 2] = (midB + (tB - midB) * u) | 0;
+        }
+      } else if (mode === 'bw') {
         let v = rng() < density ? 1 : 0;
-        v = blend(v, x, y);
+        if (tv !== null) v = v * invTex + tv * texStrength;
         const on = v >= 0.5 ? 255 : 0;
         pattern[i] = on;
         pattern[i + 1] = on;
         pattern[i + 2] = on;
       } else if (mode === 'grayscale') {
-        const g = scale(blend(rng(), x, y));
+        const b = rng();
+        const g = scale(tv === null ? b : b * invTex + tv * texStrength);
         pattern[i] = g;
         pattern[i + 1] = g;
         pattern[i + 2] = g;
       } else {
         // rgb
-        pattern[i] = scale(blend(rng(), x, y));
-        pattern[i + 1] = scale(blend(rng(), x, y));
-        pattern[i + 2] = scale(blend(rng(), x, y));
+        const r = rng();
+        const g = rng();
+        const b = rng();
+        pattern[i] = scale(tv === null ? r : r * invTex + tv * texStrength);
+        pattern[i + 1] = scale(tv === null ? g : g * invTex + tv * texStrength);
+        pattern[i + 2] = scale(tv === null ? b : b * invTex + tv * texStrength);
       }
     }
   }
@@ -160,6 +159,7 @@ export class Stereogram {
     this.seedOffset = 0; // bumped on each timed noise regeneration
     this.texTime = 0; // seconds; drives texture drift / pulse
     this.lastRegenMs = 0;
+    this.palette = { ...DEFAULT_PALETTE };
 
     this.patternWidth = effectivePatternWidth();
     this.pattern = this._build();
@@ -168,12 +168,26 @@ export class Stereogram {
     this.same = new Int32Array(width);
   }
 
+  setPalette(swatches) {
+    if (!swatches) return;
+    this.palette = {
+      canvas: parseHex(swatches.canvas, this.palette.canvas),
+      surface: parseHex(swatches.surface, this.palette.surface),
+      brand: parseHex(swatches.brand, this.palette.brand),
+      accent: parseHex(swatches.accent, this.palette.accent),
+      text: parseHex(swatches.text, this.palette.text),
+    };
+    if (CONFIG.NOISE_MODE === 'theme') {
+      this.rebuildPattern();
+    }
+  }
+
   _seed() {
     return (CONFIG.NOISE_SEED || 1) + this.seedOffset;
   }
 
   _build() {
-    return buildPattern(this.patternWidth, this.height, this._seed(), this.texTime);
+    return buildPattern(this.patternWidth, this.height, this._seed(), this.texTime, this.palette);
   }
 
   // Resize the render target (changes resolution, reallocates buffers).

@@ -13,13 +13,27 @@ const DIRS = [
   [1, 0, 4, 1],
   [0, -1, 8, 2],
 ];
-const KEY_DIR = { ArrowUp: 0, ArrowRight: 1, ArrowDown: 2, ArrowLeft: 3 };
+const KEY_DIR = {
+  ArrowUp: 0,
+  w: 0,
+  W: 0,
+  ArrowRight: 1,
+  d: 1,
+  D: 1,
+  ArrowDown: 2,
+  s: 2,
+  S: 2,
+  ArrowLeft: 3,
+  a: 3,
+  A: 3,
+};
+const SWIPE_DIR = { up: 0, right: 1, down: 2, left: 3 };
 
 export class MazeMode extends Mode {
   static id = 'maze';
   static label = 'Maze';
   static help =
-    'Use the arrow keys to steer the raised disc from the top-left to the ring in the ' +
+    'Use Arrow keys, WASD, or swipe/D-pad to steer the raised disc from top-left to the ring in the ' +
     'bottom-right. Avoid the X hazards — touching one sends you back to the start.';
 
   constructor() {
@@ -113,16 +127,8 @@ export class MazeMode extends Mode {
     return { size, cell, ox: (W - size) / 2, oy: (H - size) / 2 };
   }
 
-  onKeyDown(e) {
-    if (this.solved) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        this.reset();
-        return true;
-      }
-      return false;
-    }
-    const d = KEY_DIR[e.key];
-    if (d === undefined) return false;
+  _stepDir(d) {
+    if (this.solved || d === undefined) return false;
     const [dr, dc, bit] = DIRS[d];
     const n = this.n;
     if (this.open[this.player] & bit) {
@@ -137,8 +143,34 @@ export class MazeMode extends Mode {
         this.solved = true;
       }
     }
-    // Handled even on a bump so the page doesn't scroll.
     return true;
+  }
+
+  onSwipe(dir) {
+    if (this.solved) return false;
+    return this._stepDir(SWIPE_DIR[dir]);
+  }
+
+  onClick() {
+    if (this.solved) {
+      this.reset();
+      return true;
+    }
+    return false;
+  }
+
+  onKeyDown(e) {
+    if (this.solved) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        this.reset();
+        return true;
+      }
+      return false;
+    }
+    const d = KEY_DIR[e.key];
+    if (d === undefined) return false;
+    // Handled even on a bump so the page doesn't scroll.
+    return this._stepDir(d);
   }
 
   render(buf, w, h) {
@@ -229,8 +261,8 @@ export class MazeMode extends Mode {
 
   statusText() {
     if (this.solved) {
-      return `Solved in ${this.moves} moves (${this.hits} hits) — Enter or New Game to replay`;
+      return `Solved in ${this.moves} moves (${this.hits} hits) — Enter, tap, or New Game`;
     }
-    return `Arrow keys to move · Moves ${this.moves} · Hits ${this.hits}`;
+    return `Arrows / WASD / swipe · Moves ${this.moves} · Hits ${this.hits}`;
   }
 }

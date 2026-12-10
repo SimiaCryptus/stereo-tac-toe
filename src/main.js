@@ -1,32 +1,98 @@
-// Bootstrap: wire modules together and own the render loop.
+// Bootstrap: wire modules together and own the render loop, overlays,
+// Classic 2D mode, URL settings sync, touch controls, and accessibility.
 
 import { CONFIG } from './config.js';
 import { Input } from './input.js';
 import { createDepthMap } from './depthMap.js';
 import { Stereogram } from './stereogram.js';
 import { Diagnostics } from './diagnostics.js';
+import { ClassicRenderer } from './classicRenderer.js';
 import { Controls } from './controls.js';
 import { MODES, createMode } from './modes/index.js';
 import { themes, applyTheme, getTheme } from '../themes.js';
 import { createThemeSync } from './color/themeSync.js';
+import { recordResult, formatBest } from './scores.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 
 const statusEl = document.getElementById('status');
 const diagnosticsToggle = document.getElementById('diagnostics');
+const diagnosticsWrap = document.getElementById('diagnostics-wrap');
 const resetBtn = document.getElementById('reset');
+const pauseBtn = document.getElementById('pause-btn');
+const helpBtn = document.getElementById('help-btn');
 const modeSelect = document.getElementById('mode');
 const blurbEl = document.getElementById('blurb');
 const appearanceEl = document.getElementById('appearance-panel');
 const gameSettingsEl = document.getElementById('game-settings');
 
-// --- Auto resolution: 90% of the viewport unless the user overrides it ---
+const classicBadge = document.getElementById('classic-badge');
+const classicModeToggle = document.getElementById('classic-mode-toggle');
+const touchPadToggle = document.getElementById('touch-pad-toggle');
+const touchControlsEl = document.getElementById('touch-controls');
+
+// Overlays
+const welcomeOverlay = document.getElementById('welcome-overlay');
+const welcomeSigBtn = document.getElementById('welcome-sig-btn');
+const welcomeClassicBtn = document.getElementById('welcome-classic-btn');
+const welcomeModeNote = document.getElementById('welcome-mode-note');
+const welcomeModeSelect = document.getElementById('welcome-mode');
+const welcomeGameDesc = document.getElementById('welcome-game-desc');
+const welcomeBest = document.getElementById('welcome-best');
+const welcomePlayBtn = document.getElementById('welcome-play');
+const welcomeHelpBtn = document.getElementById('welcome-help');
+const welcomeAppearanceBtn = document.getElementById('welcome-appearance');
+
+const pauseOverlay = document.getElementById('pause-overlay');
+const pauseSummary = document.getElementById('pause-summary');
+const pauseResumeBtn = document.getElementById('pause-resume');
+const pauseRestartBtn = document.getElementById('pause-restart');
+const pauseToggleClassicBtn = document.getElementById('pause-toggle-classic');
+const pauseHelpBtn = document.getElementById('pause-help');
+const pauseMenuBtn = document.getElementById('pause-menu');
+
+const helpOverlay = document.getElementById('help-overlay');
+const helpModeDesc = document.getElementById('help-mode-desc');
+const helpCloseBtn = document.getElementById('help-close');
+
+// --- Reduced Motion Preference ---
+
+const reducedMotionQuery = window.matchMedia
+  ? window.matchMedia('(prefers-reduced-motion: reduce)')
+  : null;
+
+if (reducedMotionQuery && reducedMotionQuery.matches) {
+  CONFIG.ANIMATE = false;
+}
+
+// --- Initial URL Parameters ---
+
+const initialParams = new URLSearchParams(window.location.search);
+let isClassic =
+  initialParams.get('classic') === '1' ||
+  initialParams.get('classic') === 'true' ||
+  initialParams.get('mode') === 'classic';
+const shouldAutostart =
+  initialParams.get('autostart') === '1' ||
+  initialParams.get('autostart') === 'true' ||
+  initialParams.has('room');
+
+// --- Touch Pad Visibility ---
+
+const coarsePointerQuery = window.matchMedia ? window.matchMedia('(pointer: coarse)') : null;
+let showTouchPad = coarsePointerQuery ? coarsePointerQuery.matches : false;
+if (touchPadToggle) touchPadToggle.checked = showTouchPad;
+
+// --- Auto resolution: fits viewport comfortably unless user overrides ---
 
 function viewportSize() {
+  const padReserve = showTouchPad ? 130 : 82;
+  const availW = Math.max(160, window.innerWidth - 24);
+  const availH = Math.max(160, window.innerHeight - padReserve);
   return {
-    w: Math.max(160, Math.round(window.innerWidth * 0.9)),
-    h: Math.max(120, Math.round(window.innerHeight * 0.9)),
+    w: Math.max(160, Math.round(availW * 0.96)),
+    h: Math.max(140, Math.round(availH * 0.94)),
   };
 }
 
@@ -43,11 +109,20 @@ let autoResolution = true;
 let depthBuffer = createDepthMap(CONFIG.WIDTH, CONFIG.HEIGHT);
 const stereogram = new Stereogram(CONFIG.WIDTH, CONFIG.HEIGHT);
 const diagnostics = new Diagnostics(CONFIG.WIDTH, CONFIG.HEIGHT);
+const classicRenderer = new ClassicRenderer(CONFIG.WIDTH, CONFIG.HEIGHT);
 
 let dirty = true;
+let paused = false;
+let roundRecorded = false;
+let lastOutlierScore = 0;
+let lastFocusedEl = null;
 
 function markDirty() {
   dirty = true;
+}
+
+function isBlockingOverlayOpen() {
+  return !welcomeOverlay.hidden || !pauseOverlay.hidden || !helpOverlay.hidden;
 }
 
 // Reallocate everything that depends on canvas resolution.
@@ -62,6 +137,7 @@ function applyResolution(w, h) {
   depthBuffer = createDepthMap(w, h);
   stereogram.resize(w, h);
   diagnostics.resize(w, h);
+  classicRenderer.resize(w, h);
   markDirty();
 }
 
@@ -74,16 +150,22 @@ window.addEventListener('resize', () => {
 // --- Mode list ---
 
 let mode = null;
+let currentModeId = MODES[0].id;
 
 for (const M of MODES) {
   const opt = document.createElement('option');
   opt.value = M.id;
   opt.textContent = M.label;
   modeSelect.appendChild(opt);
+
+  const wOpt = document.createElement('option');
+  wOpt.value = M.id;
+  wOpt.textContent = M.label;
+  welcomeModeSelect.appendChild(wOpt);
 }
 
 // Pointer + keyboard routing to whichever mode is active.
-const input = new Input(canvas, () => mode, markDirty);
+const input = new Input(canvas, () => mode, markDirty, () => paused || isBlockingOverlayOpen());
 
 // Appearance menu: stereogram / noise / depth / drawing / animation knobs.
 // Game menu: mode picker plus only the active mode's settings.
@@ -110,6 +192,21 @@ const controls = new Controls({
   },
 });
 
+if (reducedMotionQuery) {
+  const onMotionChange = (ev) => {
+    if (ev.matches) {
+      CONFIG.ANIMATE = false;
+      controls.syncFromConfig();
+      markDirty();
+    }
+  };
+  if (reducedMotionQuery.addEventListener) {
+    reducedMotionQuery.addEventListener('change', onMotionChange);
+  } else if (reducedMotionQuery.addListener) {
+    reducedMotionQuery.addListener(onMotionChange);
+  }
+}
+
 themeSync = createThemeSync({
   gameId: 'stereo-arcade',
   themes,
@@ -118,20 +215,242 @@ themeSync = createThemeSync({
     controls.setActiveTheme(info.choice, themeId);
     if (theme && theme.swatches) {
       diagnostics.setPalette(theme.swatches);
+      stereogram.setPalette(theme.swatches);
+      classicRenderer.setPalette(theme.swatches);
     }
     markDirty();
   },
 });
 
-function setMode(id) {
+// --- Bidirectional URL Settings Sync ---
+
+function syncUrl() {
+  const url = new URL(window.location.href);
+  if (isClassic) {
+    url.searchParams.set('classic', '1');
+  } else {
+    url.searchParams.delete('classic');
+    if (url.searchParams.get('mode') === 'classic') {
+      url.searchParams.delete('mode');
+    }
+  }
+  url.hash = `#${currentModeId}`;
+  const next = `${url.pathname}${url.search}${url.hash}`;
+  const cur = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (next !== cur) {
+    history.replaceState(null, '', next);
+  }
+}
+
+function updateWelcomeMeta() {
+  const M = MODES.find((m) => m.id === currentModeId) || MODES[0];
+  welcomeModeSelect.value = M.id;
+  welcomeGameDesc.textContent = M.help;
+  welcomeBest.textContent = formatBest(M.id, isClassic);
+  if (helpModeDesc) {
+    helpModeDesc.textContent = `${M.label}: ${M.help}`;
+  }
+}
+
+function setClassicMode(next, { sync = true } = {}) {
+  isClassic = !!next;
+  document.documentElement.dataset.classicMode = isClassic ? '1' : '0';
+  if (classicBadge) classicBadge.hidden = !isClassic;
+  if (classicModeToggle) classicModeToggle.checked = isClassic;
+  if (diagnosticsToggle) diagnosticsToggle.disabled = isClassic;
+  if (diagnosticsWrap) diagnosticsWrap.classList.toggle('is-disabled', isClassic);
+
+  if (welcomeSigBtn) welcomeSigBtn.setAttribute('aria-pressed', String(!isClassic));
+  if (welcomeClassicBtn) welcomeClassicBtn.setAttribute('aria-pressed', String(isClassic));
+  if (welcomeModeNote) {
+    welcomeModeNote.textContent = isClassic
+      ? 'High-contrast 2D arcade rendering with stereogram static turned off.'
+      : 'Autostereogram depth illusion — relax your eyes to fuse the 3D layers.';
+  }
+  if (pauseToggleClassicBtn) {
+    pauseToggleClassicBtn.textContent = isClassic
+      ? 'Switch to Signature 3D'
+      : 'Switch to Classic 2D';
+  }
+  updateWelcomeMeta();
+  if (sync) syncUrl();
+  markDirty();
+}
+
+// --- On-Screen Touch Control Bar ---
+
+let repeatTimer = null;
+let repeatInterval = null;
+
+function stopRepeat() {
+  if (repeatTimer) {
+    clearTimeout(repeatTimer);
+    repeatTimer = null;
+  }
+  if (repeatInterval) {
+    clearInterval(repeatInterval);
+    repeatInterval = null;
+  }
+}
+
+function makeHoldButton(label, ariaLabel, onDown, onUp, extraClass = '') {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = `touch-btn ${extraClass}`.trim();
+  btn.textContent = label;
+  btn.setAttribute('aria-label', ariaLabel);
+
+  const release = () => {
+    btn.classList.remove('is-pressed');
+    if (onUp) onUp();
+  };
+
+  btn.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    try {
+      btn.setPointerCapture(e.pointerId);
+    } catch {
+      /* ignore */
+    }
+    btn.classList.add('is-pressed');
+    onDown();
+  });
+  btn.addEventListener('pointerup', release);
+  btn.addEventListener('pointercancel', release);
+  return btn;
+}
+
+function rebuildTouchControls() {
+  stopRepeat();
+  if (!touchControlsEl) return;
+  touchControlsEl.textContent = '';
+
+  if (!showTouchPad) {
+    touchControlsEl.hidden = true;
+    return;
+  }
+
+  touchControlsEl.hidden = false;
+
+  if (currentModeId === 'pong') {
+    const upBtn = makeHoldButton(
+      '▲ Up',
+      'Move paddle up',
+      () => {
+        if (mode && mode.setTouchDir) mode.setTouchDir('up', true);
+      },
+      () => {
+        if (mode && mode.setTouchDir) mode.setTouchDir('up', false);
+      }
+    );
+    const downBtn = makeHoldButton(
+      '▼ Down',
+      'Move paddle down',
+      () => {
+        if (mode && mode.setTouchDir) mode.setTouchDir('down', true);
+      },
+      () => {
+        if (mode && mode.setTouchDir) mode.setTouchDir('down', false);
+      }
+    );
+    touchControlsEl.appendChild(upBtn);
+    touchControlsEl.appendChild(downBtn);
+  } else if (currentModeId === 'maze') {
+    const dpad = document.createElement('div');
+    dpad.className = 'touch-dpad';
+    const dirs = [
+      ['▲', 'Move up', 'up', 'touch-up'],
+      ['◀', 'Move left', 'left', 'touch-left'],
+      ['▼', 'Move down', 'down', 'touch-down'],
+      ['▶', 'Move right', 'right', 'touch-right'],
+    ];
+    for (const [glyph, aria, dir, cls] of dirs) {
+      const step = () => {
+        if (paused || isBlockingOverlayOpen()) return;
+        if (mode && mode.onSwipe && mode.onSwipe(dir)) markDirty();
+      };
+      const btn = makeHoldButton(
+        glyph,
+        aria,
+        () => {
+          stopRepeat();
+          step();
+          repeatTimer = setTimeout(() => {
+            repeatInterval = setInterval(step, 110);
+          }, 220);
+        },
+        stopRepeat,
+        cls
+      );
+      dpad.appendChild(btn);
+    }
+    touchControlsEl.appendChild(dpad);
+  } else if (currentModeId === 'tictactoe0') {
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.className = 'touch-btn';
+    toggleBtn.textContent = '❚❚ Pause / Resume';
+    toggleBtn.addEventListener('click', () => {
+      if (mode && mode.onClick()) markDirty();
+    });
+    touchControlsEl.appendChild(toggleBtn);
+  } else if (currentModeId === 'wordsearch') {
+    const cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button';
+    cancelBtn.className = 'touch-btn';
+    cancelBtn.textContent = '✕ Cancel Selection';
+    cancelBtn.addEventListener('click', () => {
+      if (mode && mode.sel !== null) {
+        mode.sel = null;
+        markDirty();
+      }
+    });
+    const hint = document.createElement('span');
+    hint.className = 'touch-hint';
+    hint.textContent = 'Tap first & last letter of each word';
+    touchControlsEl.appendChild(cancelBtn);
+    touchControlsEl.appendChild(hint);
+  } else {
+    const hint = document.createElement('span');
+    hint.className = 'touch-hint';
+    hint.textContent = 'Tap directly on the board to play';
+    touchControlsEl.appendChild(hint);
+  }
+}
+
+if (touchPadToggle) {
+  touchPadToggle.addEventListener('change', () => {
+    showTouchPad = touchPadToggle.checked;
+    rebuildTouchControls();
+    if (autoResolution) {
+      const { w, h } = viewportSize();
+      applyResolution(w, h);
+    }
+  });
+}
+
+// --- Mode Switching & Reset ---
+
+function resetMode() {
+  if (!mode) return;
+  mode.reset();
+  roundRecorded = false;
+  lastOutlierScore = 0;
+  markDirty();
+}
+
+function setMode(id, { sync = true } = {}) {
   const M = MODES.find((m) => m.id === id) || MODES[0];
+  currentModeId = M.id;
   mode = createMode(M.id);
+  roundRecorded = false;
+  lastOutlierScore = 0;
   modeSelect.value = M.id;
   if (blurbEl) blurbEl.textContent = M.help;
   controls.setMode(M.id);
-  if (location.hash.slice(1) !== M.id) {
-    history.replaceState(null, '', `#${M.id}`);
-  }
+  updateWelcomeMeta();
+  rebuildTouchControls();
+  if (sync) syncUrl();
   markDirty();
 }
 
@@ -141,12 +460,14 @@ modeSelect.addEventListener('change', () => {
   modeSelect.blur();
 });
 
-window.addEventListener('hashchange', () => {
-  const id = location.hash.slice(1);
-  if (id && id !== mode.constructor.id) setMode(id);
+welcomeModeSelect.addEventListener('change', () => {
+  setMode(welcomeModeSelect.value);
 });
 
-setMode(location.hash.slice(1) || MODES[0].id);
+window.addEventListener('hashchange', () => {
+  const id = location.hash.slice(1);
+  if (id && id !== currentModeId) setMode(id, { sync: false });
+});
 
 // --- Dropdown menus ---
 
@@ -166,6 +487,10 @@ function closeMenus(except) {
   }
 }
 
+function anyMenuOpen() {
+  return menus.some((m) => !m.panel.hidden);
+}
+
 for (const m of menus) {
   m.btn.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -180,56 +505,267 @@ for (const m of menus) {
 
 document.addEventListener('click', () => closeMenus(null));
 
-// Render loop. Modes and the ribbon animator report whether anything
-// changed; we only redraw when needed so a fused image stays steady.
+// --- Overlays: Welcome, Pause, Help ---
+
+function openWelcome() {
+  closeMenus(null);
+  pauseOverlay.hidden = true;
+  helpOverlay.hidden = true;
+  paused = false;
+  updateWelcomeMeta();
+  welcomeOverlay.hidden = false;
+  welcomePlayBtn.focus();
+}
+
+function startPlay() {
+  welcomeOverlay.hidden = true;
+  paused = false;
+  markDirty();
+}
+
+function setPaused(next) {
+  if (!welcomeOverlay.hidden) return;
+  paused = !!next;
+  if (paused) {
+    lastFocusedEl = document.activeElement;
+    closeMenus(null);
+    helpOverlay.hidden = true;
+    const M = MODES.find((m) => m.id === currentModeId) || MODES[0];
+    pauseSummary.textContent = `${M.label} · ${isClassic ? 'Classic 2D' : 'Signature 3D'}`;
+    pauseOverlay.hidden = false;
+    pauseResumeBtn.focus();
+  } else {
+    pauseOverlay.hidden = true;
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
+    markDirty();
+  }
+}
+
+function openHelp() {
+  lastFocusedEl = document.activeElement;
+  closeMenus(null);
+  updateWelcomeMeta();
+  helpOverlay.hidden = false;
+  helpCloseBtn.focus();
+}
+
+function closeHelp() {
+  helpOverlay.hidden = true;
+  if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+    lastFocusedEl.focus();
+    lastFocusedEl = null;
+  }
+}
+
+welcomeSigBtn.addEventListener('click', () => setClassicMode(false));
+welcomeClassicBtn.addEventListener('click', () => setClassicMode(true));
+welcomePlayBtn.addEventListener('click', startPlay);
+welcomeHelpBtn.addEventListener('click', openHelp);
+welcomeAppearanceBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  startPlay();
+  menus[0].panel.hidden = false;
+  menus[0].btn.setAttribute('aria-expanded', 'true');
+});
+
+pauseBtn.addEventListener('click', () => setPaused(!paused));
+pauseResumeBtn.addEventListener('click', () => setPaused(false));
+pauseRestartBtn.addEventListener('click', () => {
+  resetMode();
+  setPaused(false);
+});
+pauseToggleClassicBtn.addEventListener('click', () => {
+  setClassicMode(!isClassic);
+  const M = MODES.find((m) => m.id === currentModeId) || MODES[0];
+  pauseSummary.textContent = `${M.label} · ${isClassic ? 'Classic 2D' : 'Signature 3D'}`;
+});
+pauseHelpBtn.addEventListener('click', openHelp);
+pauseMenuBtn.addEventListener('click', openWelcome);
+
+helpBtn.addEventListener('click', () => {
+  if (helpOverlay.hidden) openHelp();
+  else closeHelp();
+});
+helpCloseBtn.addEventListener('click', closeHelp);
+
+pauseOverlay.addEventListener('click', (e) => {
+  if (e.target === pauseOverlay) setPaused(false);
+});
+helpOverlay.addEventListener('click', (e) => {
+  if (e.target === helpOverlay) closeHelp();
+});
+
+if (classicModeToggle) {
+  classicModeToggle.addEventListener('change', () => {
+    setClassicMode(classicModeToggle.checked);
+  });
+}
+
+// Auto-pause when tab is hidden so real-time games (Pong, Memory) don't run unattended.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && !paused && !isBlockingOverlayOpen()) {
+    setPaused(true);
+  }
+});
+
+// --- Score Tracking Hook ---
+
+function checkRoundRecording() {
+  if (!mode) return;
+  if (currentModeId === 'outlier') {
+    if (mode.score > lastOutlierScore) {
+      lastOutlierScore = mode.score;
+      recordResult(currentModeId, isClassic, mode);
+    }
+    return;
+  }
+  if (roundRecorded) return;
+  const finished =
+    (currentModeId === 'pong' && mode.over) ||
+    (currentModeId === 'maze' && mode.solved) ||
+    (currentModeId === 'memory' && mode.phase === 'done') ||
+    (currentModeId === 'wordsearch' && mode._done && mode._done()) ||
+    (currentModeId === 'tictactoe1' && !!mode.game?.winner);
+  if (finished) {
+    roundRecorded = true;
+    recordResult(currentModeId, isClassic, mode);
+  }
+}
+
+// --- Boot Initial State ---
+
+const initialModeId = initialParams.get('game') || location.hash.slice(1) || MODES[0].id;
+setMode(initialModeId, { sync: false });
+setClassicMode(isClassic, { sync: true });
+
+if (!shouldAutostart) {
+  openWelcome();
+} else {
+  welcomeOverlay.hidden = true;
+}
+
+// --- Render loop ---
+// Modes and the ribbon animator report whether anything changed;
+// we only redraw when needed so a fused image stays steady.
+
 let lastTime = performance.now();
 
 function frame(now) {
-  const dt = Math.min(0.1, Math.max(0, (now - lastTime) / 1000));
+  const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
   lastTime = now;
 
-  if (mode.update(dt, now / 1000)) dirty = true;
-  if (!diagnosticsToggle.checked && stereogram.update(now)) dirty = true;
+  if (!paused && !isBlockingOverlayOpen()) {
+    if (mode.update(dt, now / 1000)) dirty = true;
+    if (!isClassic && !diagnosticsToggle.checked && stereogram.update(now)) dirty = true;
+  }
 
   if (dirty) {
     mode.render(depthBuffer, CONFIG.WIDTH, CONFIG.HEIGHT);
 
-    if (diagnosticsToggle.checked) {
+    if (isClassic) {
+      classicRenderer.renderClassic(ctx, depthBuffer);
+    } else if (diagnosticsToggle.checked) {
       diagnostics.drawDepth(ctx, depthBuffer);
     } else {
       stereogram.renderStereogram(ctx, depthBuffer);
     }
 
+    checkRoundRecording();
     statusEl.textContent = mode.statusText();
     dirty = false;
   }
   requestAnimationFrame(frame);
 }
 
-// --- Global controls ---
+// --- Global controls & Keyboard Hygiene ---
 
 resetBtn.addEventListener('click', () => {
-  mode.reset();
+  resetMode();
   resetBtn.blur();
-  markDirty();
 });
 
 diagnosticsToggle.addEventListener('change', markDirty);
 
 function inFormField(e) {
   const t = e.target;
-  return t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA');
+  if (!t) return false;
+  if (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA') return true;
+  if (t.isContentEditable) return true;
+  return false;
 }
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeMenus(null);
+  if (e.key === 'Escape') {
+    if (!helpOverlay.hidden) {
+      e.preventDefault();
+      closeHelp();
+      return;
+    }
+    if (!pauseOverlay.hidden) {
+      e.preventDefault();
+      setPaused(false);
+      return;
+    }
+    if (!welcomeOverlay.hidden) {
+      e.preventDefault();
+      startPlay();
+      return;
+    }
+    if (anyMenuOpen()) {
+      e.preventDefault();
+      closeMenus(null);
+      return;
+    }
+    if (currentModeId === 'wordsearch' && mode && mode.sel !== null) {
+      e.preventDefault();
+      mode.sel = null;
+      markDirty();
+      return;
+    }
+    e.preventDefault();
+    setPaused(true);
+    return;
+  }
+
   if (inFormField(e)) return;
-  if (e.key === 'd' || e.key === 'D') {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+  if (e.key === '?' || e.key === 'F1') {
+    e.preventDefault();
+    if (helpOverlay.hidden) openHelp();
+    else closeHelp();
+    return;
+  }
+
+  if (!welcomeOverlay.hidden) {
+    if (
+      (e.key === 'Enter' || e.key === ' ') &&
+      document.activeElement &&
+      document.activeElement.tagName !== 'BUTTON'
+    ) {
+      e.preventDefault();
+      startPlay();
+    }
+    return;
+  }
+
+  if (!helpOverlay.hidden) return;
+  if (e.defaultPrevented) return;
+
+  if (e.key === 'p' || e.key === 'P') {
+    e.preventDefault();
+    setPaused(!paused);
+  } else if (!paused && (e.key === 'c' || e.key === 'C')) {
+    e.preventDefault();
+    setClassicMode(!isClassic);
+  } else if (!paused && !isClassic && (e.key === 'd' || e.key === 'D')) {
     diagnosticsToggle.checked = !diagnosticsToggle.checked;
     markDirty();
-  } else if (e.key === 'r' || e.key === 'R') {
-    mode.reset();
-    markDirty();
+  } else if (!paused && (e.key === 'r' || e.key === 'R')) {
+    resetMode();
   }
 });
 
