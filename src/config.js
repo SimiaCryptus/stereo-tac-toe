@@ -9,9 +9,9 @@ export const DEFAULTS = Object.freeze({
 
   // Autostereogram tuning.
   EYE_SEPARATION_PX: 280,
-  PATTERN_WIDTH: 96,
+  PATTERN_WIDTH: 140,
   // Max horizontal shift a near depth introduces. Smaller = subtler.
-  MU: 1 / 3, // depth of field factor (fraction of eye separation)
+  MU: 0.36, // depth of field factor (fraction of eye separation)
 
   // Noise / pattern tuning.
   NOISE_MODE: 'theme', // 'theme' | 'rgb' | 'grayscale' | 'bw'
@@ -19,32 +19,32 @@ export const DEFAULTS = Object.freeze({
   NOISE_CONTRAST: 1.0, // 0..1 scales dot brightness spread around mid
   NOISE_SEED: 1, // reseed to regenerate the ribbon
   // Procedural texture applied on top of the base noise (see src/textures.js).
-  NOISE_TEXTURE: 'none',
+  NOISE_TEXTURE: 'voronoi',
   NOISE_TEXTURE_SCALE: 16, // feature size (px) for textures
   NOISE_TEXTURE_STRENGTH: 0.6, // 0..1 blend of texture over base noise
   // When true, PATTERN_WIDTH is derived from eye separation & depth.
   AUTO_PATTERN_WIDTH: true,
   // Animation. ANIMATE gates every time-based change to the ribbon.
   ANIMATE: true,
-  NOISE_REGEN_HZ: 0, // times per second the base noise is regenerated (0 = never)
-  TEXTURE_DRIFT_X: 0, // texture scroll speed in px/s
-  TEXTURE_DRIFT_Y: 0,
+  NOISE_REGEN_HZ: 12, // times per second the base noise is regenerated (0 = never)
+  TEXTURE_DRIFT_X: -18, // texture scroll speed in px/s
+  TEXTURE_DRIFT_Y: -22,
   TEXTURE_PULSE_HZ: 0, // oscillate texture strength (0 = steady)
 
   // Named depth levels (0 = far background, 1 = near foreground).
   // These are derived from a base + contrast so they can be scaled live.
   DEPTH_BACKGROUND: 0.0,
-  DEPTH_GRID: 0.35,
-  DEPTH_MARK: 0.65,
-  DEPTH_CURSOR: 0.85,
+  DEPTH_GRID: 0.51,
+  DEPTH_MARK: 0.54,
+  DEPTH_CURSOR: 0.53,
   DEPTH_CONTRAST: 1.0, // multiplies all non-background depths
 
   // Board layout metrics (in pixels, within the canvas).
   GRID_MARGIN: 80, // margin around the 3x3 board
   CELL_GAP: 8, // gap between cells (drawn as grid lines)
-   LINE_THICKNESS: 12, // grid line thickness in px
-   MARK_THICKNESS: 18, // stroke thickness for X / O
-   MARK_INSET: 28, // inset of a mark from its cell edge
+  LINE_THICKNESS: 24, // grid line thickness in px
+  MARK_THICKNESS: 30, // stroke thickness for X / O
+  MARK_INSET: 44, // inset of a mark from its cell edge
   // Game-mode tuning.
   MEMORY_REVEAL_SEC: 5, // how long memory shapes stay visible
   OUTLIER_DIFFICULTY: 2, // 1 (obvious) .. 5 (subtle)

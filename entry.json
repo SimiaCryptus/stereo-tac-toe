@@ -6,6 +6,15 @@
     "readme": "README.md",
     "video": "demo/demo.mp4",
     "thumbnail": "logo.svg",
+    "screenshots": [
+        "demo/series/01-magic-eye-basics/screenshots/04-stereogram-midgame.png",
+        "demo/series/01-magic-eye-basics/screenshots/03-depth-map-midgame.png",
+        "demo/series/03-arcade-action-modes/screenshots/02-pong-stereogram.png",
+        "demo/series/03-arcade-action-modes/screenshots/01-pong-depth-rally.png",
+        "demo/series/03-arcade-action-modes/screenshots/04-maze-depth-progress.png",
+        "demo/series/03-arcade-action-modes/screenshots/05-maze-resized-10x10.png"
+    ],
+    "display": "catalog-display.js",
     "order": 12,
     "section": "games",
     "icon": "ST",
