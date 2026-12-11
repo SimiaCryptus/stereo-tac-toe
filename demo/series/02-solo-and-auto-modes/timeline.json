@@ -65,12 +65,7 @@
         "badge": "Episode 2",
         "title": "Solo AI & Fusion Trainer",
         "subtitle": "Challenge the built-in AI or sit back and practice fusing eyes with 0-player auto-play.",
-        "commands": [
-          "Game Menu",
-          "1-Player AI",
-          "0-Player Auto",
-          "Space Pause"
-        ],
+        "commands": ["Game Menu", "1-Player AI", "0-Player Auto", "Space Pause"],
         "theme": "system"
       },
       "id": 1,

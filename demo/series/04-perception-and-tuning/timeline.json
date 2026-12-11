@@ -65,12 +65,7 @@
         "badge": "Episode 4",
         "title": "Perception Puzzles & Tuning",
         "subtitle": "Explore Memory, Spot the Outlier, Word Search, and the live stereogram Appearance controls.",
-        "commands": [
-          "Memory",
-          "Outlier",
-          "Word Search",
-          "Appearance Knobs"
-        ],
+        "commands": ["Memory", "Outlier", "Word Search", "Appearance Knobs"],
         "theme": "system"
       },
       "id": 1,

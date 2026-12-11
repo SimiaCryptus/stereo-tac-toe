@@ -65,12 +65,7 @@
         "badge": "Episode 3",
         "title": "Stereo Pong & Depth Maze",
         "subtitle": "Real-time paddle rallies and procedurally generated labyrinths rendered in a live depth field.",
-        "commands": [
-          "Pong",
-          "Mouse / ↑↓",
-          "Maze",
-          "Arrow Keys"
-        ],
+        "commands": ["Pong", "Mouse / ↑↓", "Maze", "Arrow Keys"],
         "theme": "system"
       },
       "id": 1,

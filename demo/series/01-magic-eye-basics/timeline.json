@@ -65,12 +65,7 @@
         "badge": "Episode 1",
         "title": "Magic Eye Basics & Depth Map",
         "subtitle": "Play tic-tac-toe hidden inside an autostereogram and peek at the live grayscale depth buffer.",
-        "commands": [
-          "Stereogram",
-          "Depth Peek (D)",
-          "Play & Win",
-          "Reset (R)"
-        ],
+        "commands": ["Stereogram", "Depth Peek (D)", "Play & Win", "Reset (R)"],
         "theme": "system"
       },
       "id": 1,
