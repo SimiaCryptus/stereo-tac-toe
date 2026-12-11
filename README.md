@@ -1,103 +1,85 @@
 # Stereo Arcade
 
-**Play eight classic arcade and puzzle games hidden inside a live Magic
-Eye–style 3D illusion.**
+[![CI](https://github.com/Simiacryptus/stereo-tac-toe/actions/workflows/ci.yml/badge.svg)](https://github.com/Simiacryptus/stereo-tac-toe/actions/workflows/ci.yml)
+[![Play on GitHub Pages](https://img.shields.io/badge/Play-GitHub%20Pages-brightgreen)](https://Simiacryptus.github.io/stereo-tac-toe/)
+[![Cognotik Games](https://img.shields.io/badge/Arcade-Cognotik%20Games-blue)](https://games.cognotik.com/games/stereo-arcade/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-## What is this?
+> **Play eight classic arcade and puzzle games—Tic-Tac-Toe, Pong, Maze, Memory, Spot the Outlier, and Word Search—hidden live inside a Magic Eye–style 3D autostereogram.**
 
-Open the page and you see what looks like a rectangle of colored static —
-nothing obviously game-like about it. Soften your gaze the way you would for a
-Magic Eye poster, and the static snaps into crisp layers of 3D depth: a playing
-field floats up out of the background, your cursor hovers closest to you, and
-pieces, paddles, walls, or letters rise at their own distinct heights.
+![Stereo Arcade screenshot](demo/series/01-magic-eye-basics/screenshots/04-stereogram-midgame.png)
 
-Stereo Arcade bundles eight playable modes inside that single hidden 3D surface:
+## Play Online
 
-- **Tic-Tac-Toe** — two players take turns placing X and O on a floating 3×3
-  grid, aiming to get three in a row.
-- **Tic-Tac-Toe (1-player)** — take on a computer opponent as either X or O.
-- **Tic-Tac-Toe (0-player)** — a relaxed practice mode that plays itself so you
-  can get comfortable holding the 3D view without worrying about making moves.
-- **Memory** — spot and match hidden pairs of shapes before they sink back into
-  the static.
-- **Spot the Outlier** — scan a grid of floating shapes at adjustable difficulty
-  and click the odd one out.
-- **Maze** — guide your marker through a 3D-carved labyrinth from start to
-  finish.
-- **Pong** — move your paddle in real time to bounce a fast-moving ball past
-  your opponent.
-- **Word Search** — hunt for hidden words sculpted out of raised letters.
+- **Play this repo (GitHub Pages):** https://Simiacryptus.github.io/stereo-tac-toe/
+- **Play in the arcade:** https://games.cognotik.com/games/stereo-arcade/
+- **Player guide & game overview:** See [`COGNOTIK.md`](COGNOTIK.md).
 
-## The idea in brief
+## Quick Start (Local Development)
 
-Magic Eye pictures became a 1990s favorite thanks to a clever visual trick: a
-single flat image can hold 3D depth if a vertical pattern repeats across the
-screen and shifts slightly sideways wherever something should sit closer. When
-you relax your eyes, each eye locks onto a neighboring copy of the pattern, your
-brain reads the tiny sideways shift as distance, and a hidden 3D scene rises out
-of what looked like flat static.
+Requires **Node.js 20+** ([download here](https://nodejs.org/)).
 
-Stereo Arcade turns that trick into a live game screen. Underneath the static
-sits a simple height map where the background is far away, grids and walls sit
-closer, active pieces sit closer still, and your cursor floats nearest of all.
-The game draws *height* rather than flat pictures, and translates that height
-into the live 3D illusion in front of you. Whenever you want to peek behind the
-curtain, press <kbd>D</kbd> to see the plain black-and-white height view.
+```bash
+git clone https://github.com/Simiacryptus/stereo-tac-toe.git
+cd stereo-tac-toe
+./setup
+./serve
+```
 
-## Why it's interesting
+Open **http://localhost:8080** in your browser.
+_(On Windows PowerShell/CMD, run `npm run setup` and `npm run serve`.)_
 
-- **The illusion is the screen.** Most games draw a picture and ask you to look
-  at it. Stereo Arcade hides the whole game in depth and asks you to look *into*
-  it, turning familiar classics into a quiet, playful trick of the eyes.
-- **One hidden height map powers everything.** Every board, cursor, ball, maze
-  wall, and letter is simply a height floating above the background. You can
-  play inside the live 3D static or press <kbd>D</kbd> to toggle the plain
-  black-and-white height view at any time.
-- **Built to stay easy on the eyes.** For a hidden 3D image to stay comfortable
-  while things move, the background static has to hold steady while only the
-  moving pieces ripple locally. Keeping that steadiness intact — so moving your
-  cursor or rallying a Pong ball doesn't break your lock — is what makes live
-  play feel natural.
-- **Tunable to how your eyes see.** Everyone's eyes lock onto 3D illusions a
-  little differently. The **Appearance** menu lets you adjust eye spacing,
-  pattern width, depth strength, static style (theme-colored, RGB, grayscale, or
-  black & white), procedural noise-field textures (stripes, waves, checkerboard,
-  polka dots, rings, bricks, honeycomb, plasma, marble, wood grain, Voronoi
-  cells, and Truchet arcs) with optional drift and pulse animation, contrast,
-  and visual theme live while playing.
+## Fork & Make It Yours
 
-## Who might enjoy this
+This repo is designed to be forked, customized, and self-hosted for free on GitHub Pages:
 
-- **Curious eyes**, who enjoy optical illusions, Magic Eye posters, and the
-  thrill of watching a hidden 3D scene suddenly pop into focus.
-- **Fans of quick arcade and puzzle rounds**, looking for a genuinely surprising
-  twist on Tic-Tac-Toe, Memory, Mazes, Pong, and Word Search.
-- **Tinkerers, teachers, and students**, looking for a hands-on way to see how
-  hidden 3D pictures work — the live tuning sliders, self-playing trainer mode,
-  and instant height-view peek make the whole trick tangible.
+1. Click **Fork** at the top right of this repository.
+2. In your fork, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Push any change to `main` — your live playable version will automatically deploy to `https://<your-username>.github.io/stereo-tac-toe/`!
 
-## Playing a game
+### Easy First Tweaks (5-Minute Experiments)
 
-If Magic Eye pictures are new to you, let your eyes relax as though you are
-looking *through* the screen at something behind it rather than focusing on the
-glass. Give it a few seconds and the floating layers will drift forward and
-settle.
+- **Tune stereogram depth & defaults:** Adjust `EYE_SEPARATION_PX`, `MU`, `NOISE_TEXTURE`, or mode defaults like `PONG_SPEED` and `MAZE_SIZE` in `src/config.js`.
+- **Add a procedural noise texture:** Create a new `(x, y) => 0..1` sampler in `src/textures.js` and add it to the `TEXTURES` list.
+- **Create a new hidden-3D mini-game:** Extend the `Mode` base class in `src/modes/mode.js`, draw depth shapes using `src/depthMap.js`, and register it in `src/modes/index.js`.
+- **Change the color themes:** Edit `theme.themecad.js` and run `npm run solve:theme` to regenerate `tokens.css` and `themes.js`.
 
-Once the scene locks in, play with your mouse, touch screen, or keyboard
-depending on the active mode. Open the **Game** menu to switch between all eight
-modes and adjust settings like difficulty, computer side, maze or grid size,
-reveal time, ball speed, and move delay. Open **Appearance** to fine-tune
-viewing comfort, sharpness, fullscreen mode, and color themes. Press <kbd>D</kbd>
-to peek at the height view, <kbd>R</kbd> (or **New Game**) to restart, and share
-or bookmark the page URL (such as `#pong` or `#maze`) to jump straight back to a
-specific mode. Everything runs right in your browser with no installs and no
-accounts.
+## Project Map
 
-## Have an idea? Make it real on GitHub
+```text
+├── index.html          # Main entry page, menus, and canvas shell
+├── styles.css          # Layout and UI controls styling
+├── src/
+│   ├── config.js       # Live stereogram & game-mode defaults
+│   ├── stereogram.js   # Center-out SIRDS autostereogram renderer
+│   ├── depthMap.js     # Float32Array depth buffer & software rasterizer
+│   ├── textures.js     # 12 procedural noise-field texture generators
+│   ├── game.js / ai.js # Pure Tic-Tac-Toe state machine & AI
+│   ├── modes/          # 8 playable mini-games (Pong, Maze, Memory, etc.)
+│   ├── classicRenderer.js # Classic 2D visible fallback renderer
+│   ├── color/          # ThemeCAD theme synchronization
+│   └── main.js         # Entrypoint wiring canvas, controls, and URL hash
+├── tests/              # Fast unit tests (run with ./test)
+├── e2e/                # Playwright browser tests & narrated demo scripts
+├── theme.themecad.js   # ThemeCAD perceptual color palette definitions
+├── COGNOTIK.md         # Player-facing arcade description
+├── scripts/build.mjs   # Zero-dependency static build script
+├── setup / serve / build / test / check  # Standard lifecycle scripts
+└── .github/workflows/  # CI validation & GitHub Pages auto-deploy
+```
 
-Stereo Arcade is open source on
-[GitHub](https://github.com/Simiacryptus/stereo-tac-toe). Whether you spotted a
-bug, want to share feedback, have an idea for a new hidden-3D game mode or
-twist, or want to fork the repo and bring your own idea to life, you're warmly
-invited to jump in — opening an issue with a rough idea from a non-coder is just
-as welcome as a pull request.
+## Scripts
+
+| Command   | Windows / npm   | What it does                                            |
+| :-------- | :-------------- | :------------------------------------------------------ |
+| `./setup` | `npm run setup` | Checks Node version and installs dev dependencies       |
+| `./serve` | `npm run serve` | Starts local dev server at `http://localhost:8080`      |
+| `./test`  | `npm test`      | Runs fast unit tests (`./test --coverage` for coverage) |
+| `./build` | `npm run build` | Builds standalone static bundle in `dist/`              |
+| `./check` | `npm run check` | Runs format, lint, theme checks, tests, and build       |
+
+## Contributing & License
+
+Ideas, bug reports, new hidden-3D mini-games, and pull requests are all welcome! See [`CONTRIBUTING.md`](CONTRIBUTING.md) for a beginner-friendly walkthrough.
+
+Licensed under the [Apache License 2.0](LICENSE).

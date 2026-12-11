@@ -11,7 +11,7 @@ import { WordSearchMode } from './wordsearch.js';
 
 export const MODES = [
   TicTacToeMode,
-   SoloTicTacToeMode,
+  SoloTicTacToeMode,
   AutoTicTacToeMode,
   MemoryMode,
   OutlierMode,

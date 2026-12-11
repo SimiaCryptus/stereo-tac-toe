@@ -1,23 +1,23 @@
 {
-    "id": "stereo-arcade",
-    "title": "Stereo Arcade",
-    "category": "game",
-    "href": "index.html",
-    "readme": "README.md",
-    "video": "demo/demo.mp4",
-    "thumbnail": "logo.svg",
-    "screenshots": [
-        "demo/series/01-magic-eye-basics/screenshots/04-stereogram-midgame.png",
-        "demo/series/01-magic-eye-basics/screenshots/03-depth-map-midgame.png",
-        "demo/series/03-arcade-action-modes/screenshots/02-pong-stereogram.png",
-        "demo/series/03-arcade-action-modes/screenshots/01-pong-depth-rally.png",
-        "demo/series/03-arcade-action-modes/screenshots/04-maze-depth-progress.png",
-        "demo/series/03-arcade-action-modes/screenshots/05-maze-resized-10x10.png"
-    ],
-    "display": "catalog-display.js",
-    "order": 12,
-    "section": "games",
-    "icon": "ST",
-    "launchLabel": "Open Stereo Arcade",
-    "pitch": "Relax your eyes to see hidden 3D boards pop out of Magic Eye–style static, then play eight live classics—bounce paddles in Pong, navigate mazes, match shapes, hunt hidden words, and play Tic-Tac-Toe."
+  "id": "stereo-arcade",
+  "title": "Stereo Arcade",
+  "category": "game",
+  "href": "index.html",
+  "readme": "COGNOTIK.md",
+  "video": "demo/demo.mp4",
+  "thumbnail": "logo.svg",
+  "screenshots": [
+    "demo/series/01-magic-eye-basics/screenshots/04-stereogram-midgame.png",
+    "demo/series/01-magic-eye-basics/screenshots/03-depth-map-midgame.png",
+    "demo/series/03-arcade-action-modes/screenshots/02-pong-stereogram.png",
+    "demo/series/03-arcade-action-modes/screenshots/01-pong-depth-rally.png",
+    "demo/series/03-arcade-action-modes/screenshots/04-maze-depth-progress.png",
+    "demo/series/03-arcade-action-modes/screenshots/05-maze-resized-10x10.png"
+  ],
+  "display": "catalog-display.js",
+  "order": 12,
+  "section": "games",
+  "icon": "ST",
+  "launchLabel": "Open Stereo Arcade",
+  "pitch": "Relax your eyes to see hidden 3D boards pop out of Magic Eye–style static, then play eight live classics—bounce paddles in Pong, navigate mazes, match shapes, hunt hidden words, and play Tic-Tac-Toe."
 }

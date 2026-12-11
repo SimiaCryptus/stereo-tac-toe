@@ -123,7 +123,7 @@ export class ClassicRenderer {
           // luminance shifts so every puzzle remains 100% solvable in 2D.
           const delta = z - zMark;
           if (delta < -0.025) {
-            const t = Math.min(1, (-delta) / 0.25);
+            const t = Math.min(1, -delta / 0.25);
             col = mixRgb(markCol, markLowCol, 0.45 + 0.55 * t);
           } else if (delta > 0.025) {
             const t = Math.min(1, delta / 0.25);

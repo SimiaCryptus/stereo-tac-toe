@@ -48,11 +48,11 @@ export const DEFAULTS = Object.freeze({
   // Game-mode tuning.
   MEMORY_REVEAL_SEC: 5, // how long memory shapes stay visible
   OUTLIER_DIFFICULTY: 2, // 1 (obvious) .. 5 (subtle)
-   MAZE_SIZE: 6, // maze cells per side (applied on New Game)
+  MAZE_SIZE: 6, // maze cells per side (applied on New Game)
   PONG_SPEED: 220, // initial ball speed, px/s
-   WORDSEARCH_SIZE: 5, // word-search letters per side (applied on New Game)
+  WORDSEARCH_SIZE: 5, // word-search letters per side (applied on New Game)
   AUTO_MOVE_SEC: 1.2, // seconds between moves in 0-player tic-tac-toe
-   SOLO_AI_SIDE: 'O', // side the computer plays in 1-player tic-tac-toe
+  SOLO_AI_SIDE: 'O', // side the computer plays in 1-player tic-tac-toe
 });
 
 // Live, mutable config. Start as a shallow copy of DEFAULTS.

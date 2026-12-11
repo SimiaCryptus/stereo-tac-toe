@@ -134,9 +134,7 @@ export function createTextureSampler(texture, scale, seed) {
     case 'plasma': {
       const invS2 = invS * 0.5;
       return (x, y) =>
-        clamp01(
-          0.5 * valueNoise(x, y, invS, seed) + 0.5 * valueNoise(x, y, invS2, seed + 101)
-        );
+        clamp01(0.5 * valueNoise(x, y, invS, seed) + 0.5 * valueNoise(x, y, invS2, seed + 101));
     }
 
     case 'marble': {

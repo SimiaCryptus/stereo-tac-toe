@@ -26,7 +26,8 @@ export class Game {
 
   move(cellIndex) {
     if (this.winner) return false;
-    if (cellIndex == null || cellIndex < 0 || cellIndex > 8) return false;
+    if (cellIndex === null || cellIndex === undefined || cellIndex < 0 || cellIndex > 8)
+      return false;
     if (this.board[cellIndex] !== null) return false;
 
     this.board[cellIndex] = this.turn;

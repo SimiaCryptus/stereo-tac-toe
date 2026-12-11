@@ -29,11 +29,8 @@ body {
     sans-serif;
   background: var(--color-canvas);
   color: var(--color-text);
-  padding:
-    max(0.5rem, env(safe-area-inset-top, 0px))
-    max(0.75rem, env(safe-area-inset-right, 0px))
-    max(1rem, env(safe-area-inset-bottom, 0px))
-    max(0.75rem, env(safe-area-inset-left, 0px));
+  padding: max(0.5rem, env(safe-area-inset-top, 0px)) max(0.75rem, env(safe-area-inset-right, 0px))
+    max(1rem, env(safe-area-inset-bottom, 0px)) max(0.75rem, env(safe-area-inset-left, 0px));
   min-height: calc(100vh - var(--cognotik-bar-height, 0px));
   min-height: calc(100dvh - var(--cognotik-bar-height, 0px));
 }
@@ -114,7 +111,10 @@ button {
   -webkit-touch-callout: none;
   user-select: none;
   -webkit-user-select: none;
-  transition: background-color 120ms ease, border-color 120ms ease, transform 90ms ease;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    transform 90ms ease;
 }
 
 @media (hover: hover) {
@@ -485,11 +485,8 @@ canvas {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding:
-    max(1rem, env(safe-area-inset-top, 0px))
-    max(1rem, env(safe-area-inset-right, 0px))
-    max(1rem, env(safe-area-inset-bottom, 0px))
-    max(1rem, env(safe-area-inset-left, 0px));
+  padding: max(1rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px))
+    max(1rem, env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
   background: color-mix(in oklab, var(--color-canvas) 74%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -700,10 +697,8 @@ canvas {
 
 @media (max-width: 640px) {
   body {
-    padding:
-      max(0.35rem, env(safe-area-inset-top, 0px))
-      max(0.45rem, env(safe-area-inset-right, 0px))
-      max(0.6rem, env(safe-area-inset-bottom, 0px))
+    padding: max(0.35rem, env(safe-area-inset-top, 0px))
+      max(0.45rem, env(safe-area-inset-right, 0px)) max(0.6rem, env(safe-area-inset-bottom, 0px))
       max(0.45rem, env(safe-area-inset-left, 0px));
   }
 

@@ -165,7 +165,12 @@ for (const M of MODES) {
 }
 
 // Pointer + keyboard routing to whichever mode is active.
-const input = new Input(canvas, () => mode, markDirty, () => paused || isBlockingOverlayOpen());
+const input = new Input(
+  canvas,
+  () => mode,
+  markDirty,
+  () => paused || isBlockingOverlayOpen()
+);
 
 // Appearance menu: stereogram / noise / depth / drawing / animation knobs.
 // Game menu: mode picker plus only the active mode's settings.
