@@ -36,16 +36,35 @@ export class MemoryMode extends Mode {
 
   _geometry() {
     const { WIDTH: W, HEIGHT: H, GRID_MARGIN } = CONFIG;
-    const m = Math.max(12, GRID_MARGIN * 0.5);
+    const m = Math.max(10, GRID_MARGIN * 0.3);
+    const availW = W - 2 * m;
     const availH = H - 2 * m;
-    const boardSize = Math.max(30, Math.min(W - 2 * m, availH * 0.74));
+    // On wide/landscape screens, place the prompt shape to the left of the
+    // board so the 3x3 grid can use the full viewport height.
+    if (W > H * 1.15) {
+      const boardSize = Math.max(60, Math.min(availH, availW * 0.72));
+      const bandW = availW - boardSize;
+      const gap = Math.min(24, bandW * 0.15);
+      const totalW = boardSize + Math.min(bandW, boardSize * 0.42);
+      const leftX = (W - totalW) / 2;
+      const promptW = totalW - boardSize - gap;
+      const originX = leftX + promptW + gap;
+      const originY = (H - boardSize) / 2;
+      const cellSize = boardSize / N;
+      const promptCx = leftX + promptW / 2;
+      const promptCy = H / 2;
+      const promptSize = Math.max(18, Math.min(cellSize * 0.42, promptW * 0.42));
+      return { boardSize, originX, originY, cellSize, promptCx, promptCy, promptSize };
+    }
+    const boardSize = Math.max(60, Math.min(availW, availH * 0.74));
     const originX = (W - boardSize) / 2;
     const originY = H - m - boardSize;
     const cellSize = boardSize / N;
     const bandH = originY - m;
+    const promptCx = W / 2;
     const promptCy = m + bandH / 2;
-    const promptSize = Math.max(6, Math.min(cellSize * 0.3, bandH * 0.4));
-    return { boardSize, originX, originY, cellSize, promptCy, promptSize };
+    const promptSize = Math.max(18, Math.min(cellSize * 0.42, bandH * 0.42));
+    return { boardSize, originX, originY, cellSize, promptCx, promptCy, promptSize };
   }
 
   _pixelToCell(x, y) {
@@ -61,6 +80,7 @@ export class MemoryMode extends Mode {
       this.phase = 'done';
       this.target = null;
       this.picked = null;
+      this.emitAudio(this.correct >= 6 ? 'victory' : 'draw');
       return;
     }
     this.target = this.queue.pop();
@@ -120,7 +140,13 @@ export class MemoryMode extends Mode {
     if (c === null) return false;
     this.picked = c;
     this.asked++;
-    if (c === this.target) this.correct++;
+    const xNorm = ((c % N) + 0.5) / N;
+    if (c === this.target) {
+      this.correct++;
+      this.emitAudio('correct', { streak: this.correct, xNorm });
+    } else {
+      this.emitAudio('wrong', { xNorm });
+    }
     this.phase = 'feedback';
     this.timer = 1.0;
     return true;
@@ -137,7 +163,8 @@ export class MemoryMode extends Mode {
   render(buf, w, h) {
     const D = CONFIG.DEPTH_LEVELS;
     const { LINE_THICKNESS, MARK_THICKNESS, MARK_INSET } = CONFIG;
-    const { originX, originY, cellSize, boardSize, promptCy, promptSize } = this._geometry();
+    const { originX, originY, cellSize, boardSize, promptCx, promptCy, promptSize } =
+      this._geometry();
 
     buf.fill(D.BACKGROUND);
 
@@ -185,8 +212,8 @@ export class MemoryMode extends Mode {
     }
 
     // Cell shapes: all during reveal/done, only the answer during feedback.
-    const size = cellSize * 0.32;
-    const thick = Math.min(MARK_THICKNESS, size * 0.4);
+    const size = cellSize * 0.37;
+    const thick = Math.max(12, Math.min(MARK_THICKNESS, size * 0.62));
     for (let i = 0; i < N * N; i++) {
       const show =
         this.phase === 'reveal' ||
@@ -205,17 +232,17 @@ export class MemoryMode extends Mode {
       drawRing(buf, w, h, cx, cy, cellSize * 0.42, LINE_THICKNESS, D.CURSOR);
     }
 
-    // Prompt shape in the band above the board.
+    // Prompt shape beside or above the board.
     if ((this.phase === 'ask' || this.phase === 'feedback') && this.target !== null) {
       drawShape(
         buf,
         w,
         h,
         this.cells[this.target],
-        w / 2,
+        promptCx,
         promptCy,
         promptSize,
-        Math.min(MARK_THICKNESS, promptSize * 0.4),
+        Math.max(14, Math.min(MARK_THICKNESS, promptSize * 0.62)),
         D.CURSOR
       );
     }

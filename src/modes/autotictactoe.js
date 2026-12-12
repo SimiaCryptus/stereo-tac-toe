@@ -48,7 +48,9 @@ export class AutoTicTacToeMode extends TicTacToeMode {
     }
 
     const cell = chooseMove(g.board, g.turn);
-    if (cell !== null) g.move(cell);
+    if (cell !== null && g.move(cell)) {
+      this._emitMoveAudio(cell);
+    }
     // Linger a little longer on a finished board so the result can be seen.
     this.timer = g.winner ? this._delay() * 2.5 : this._delay();
     return true;

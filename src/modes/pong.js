@@ -36,16 +36,16 @@ export class PongMode extends Mode {
   _dims() {
     const W = CONFIG.WIDTH;
     const H = CONFIG.HEIGHT;
-    const basePh = Math.max(30, H * 0.2);
+    const basePh = Math.max(80, H * 0.28);
     const scale = clamp(CONFIG.PONG_PADDLE_SCALE || 1.0, 0.5, 1.8);
     return {
       W,
       H,
-      pw: Math.max(6, W * 0.02),
-      ph: Math.max(24, Math.min(H * 0.45, basePh * scale)),
+      pw: Math.max(28, Math.round(W * 0.045), Math.round(CONFIG.LINE_THICKNESS * 0.9)),
+      ph: Math.max(48, Math.min(H * 0.52, basePh * scale)),
       aiPh: basePh,
-      margin: W * 0.06,
-      r: Math.max(5, Math.min(W, H) * 0.02),
+      margin: Math.max(20, W * 0.05),
+      r: Math.max(22, Math.round(Math.min(W, H) * 0.06)),
     };
   }
 
@@ -110,9 +110,11 @@ export class PongMode extends Mode {
     if (this.by < r) {
       this.by = r;
       this.vy = Math.abs(this.vy);
+      this.emitAudio('wall', { xNorm: this.bx / W });
     } else if (this.by > H - r) {
       this.by = H - r;
       this.vy = -Math.abs(this.vy);
+      this.emitAudio('wall', { xNorm: this.bx / W });
     }
 
     // Paddles (swept test on the inner faces so fast balls can't tunnel).
@@ -126,6 +128,7 @@ export class PongMode extends Mode {
     ) {
       this.bx = lx + r;
       this._bounce(this.ay, aiPh, 1);
+      this.emitAudio('paddle', { yNorm: this.by / H, speedMul: this.speedMul, isPlayer: false });
     } else if (
       this.vx > 0 &&
       prevX + r < rx &&
@@ -134,15 +137,26 @@ export class PongMode extends Mode {
     ) {
       this.bx = rx - r;
       this._bounce(this.py, ph, -1);
+      this.emitAudio('paddle', { yNorm: this.by / H, speedMul: this.speedMul, isPlayer: true });
     }
 
     // Scoring.
     if (this.bx < -r) {
       this.scoreR++;
       this._afterPoint(1);
+      if (this.over && this.winner === 'You') {
+        this.emitAudio('victory');
+      } else {
+        this.emitAudio('correct', { streak: this.scoreR, xNorm: 0.75 });
+      }
     } else if (this.bx > W + r) {
       this.scoreL++;
       this._afterPoint(-1);
+      if (this.over && this.winner === 'Computer') {
+        this.emitAudio('gameover');
+      } else {
+        this.emitAudio('wrong', { xNorm: 0.25 });
+      }
     }
     return true;
   }
@@ -207,21 +221,21 @@ export class PongMode extends Mode {
     buf.fill(D.BACKGROUND);
 
     // Dashed net.
-    const dash = Math.max(6, H * 0.04);
-    const nt = Math.max(2, LINE_THICKNESS / 2);
+    const dash = Math.max(24, H * 0.075);
+    const nt = Math.max(14, LINE_THICKNESS * 0.65);
     for (let y = dash / 2; y < H; y += dash * 2) {
       fillRect(buf, w, h, W / 2 - nt / 2, y, W / 2 + nt / 2, y + dash, D.GRID);
     }
 
     // Score tallies along the top: left score left of the net, right score right.
-    const s = Math.max(6, W * 0.015);
-    const ty = Math.max(8, H * 0.05);
+    const s = Math.max(20, Math.min(W, H) * 0.045);
+    const ty = Math.max(16, H * 0.04);
     for (let i = 0; i < this.scoreL; i++) {
-      const x1 = W / 2 - s * 2 - i * (s + s * 0.6);
+      const x1 = W / 2 - s * 1.6 - i * (s * 1.5);
       fillRect(buf, w, h, x1 - s, ty, x1, ty + s, D.MARK);
     }
     for (let i = 0; i < this.scoreR; i++) {
-      const x0 = W / 2 + s * 2 + i * (s + s * 0.6);
+      const x0 = W / 2 + s * 1.6 + i * (s * 1.5);
       fillRect(buf, w, h, x0, ty, x0 + s, ty + s, D.MARK);
     }
 

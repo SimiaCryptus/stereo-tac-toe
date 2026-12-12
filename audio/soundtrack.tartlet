@@ -1,0 +1,76 @@
+// Stereo Arcade — Adaptive Stereogram Synthwave / Arcade Soundtrack
+// Key: D minor, 118 BPM (4/4).
+// Live parameters steered by AudioManager.update():
+//   cutoff  — opens with streaks, rally speed & active focus; closes on pause / depth peek
+//   space   — expands in Signature 3D stereogram mode (optical depth shimmer); tighter in Classic 2D
+//   energy  — drives the stereo-panning arcade arpeggio layer during action & streaks
+//   tension — raises the upper-register pulse during match point, countdowns & hazard hits
+
+setcpm(118 / 4);
+
+const filterHz = param('cutoff', 1200, 350, 4200);
+const spaceAmt = param('space', 0.34, 0.05, 0.72);
+const energyLvl = param('energy', 0.42, 0.15, 0.95);
+const tensionLvl = param('tension', 0.18, 0.08, 0.9);
+
+// --- Backing bed (orbit 0) ---
+drums: s('bd(3,8), [~ sd]*2, [hh*8]')
+  .orbit(0)
+  .gain(0.54)
+  .room(0.14);
+
+bass: note('<d2 d2 f2 c2 bb1 bb1 a1 a1>')
+  .s('sawtooth')
+  .orbit(0)
+  .lpf(filterHz)
+  .lpq(3)
+  .attack(0.01)
+  .decay(0.22)
+  .sustain(0.42)
+  .release(0.18)
+  .gain(0.4);
+
+// Warm glassy stereogram pad that breathes with `space`
+chords: note('<[d3,f3,a3,c4] [f3,a3,c4,e4] [g3,bb3,d4,f4] [a3,c4,e4,g4]>')
+  .s('triangle')
+  .timbre('soft')
+  .orbit(0)
+  .lpf(1850)
+  .attack(0.09)
+  .release(0.6)
+  .room(spaceAmt)
+  .size(0.65)
+  .gain(0.22)
+  .slow(2);
+
+// Upper-mid pulsing tension motif (rises with match point, countdowns, hazards)
+tension: n('<7 5 7 8>*2')
+  .scale('D:minor')
+  .s('triangle')
+  .orbit(0)
+  .lpf(filterHz)
+  .room(spaceAmt)
+  .attack(0.02)
+  .release(0.18)
+  .gain(tensionLvl)
+  .slow(2);
+
+// --- Stereo-panning arcade arpeggio / optical sparkle layer (orbit 1) ---
+arp: n('<0 2 4 7 6 4 2 1>*2')
+  .scale('D4:minor')
+  .s('sine')
+  .fm(1.15)
+  .fmh(3)
+  .orbit(1)
+  .lpf(filterHz)
+  .delay(0.28)
+  .delaytime(0.25)
+  .delayfeedback(0.34)
+  .pan(sine.range(0.18, 0.82).slow(6))
+  .attack(0.005)
+  .decay(0.12)
+  .sustain(0.05)
+  .release(0.15)
+  .gain(energyLvl)
+  .velocity(0.42)
+  .every(4, (p) => p.rev());

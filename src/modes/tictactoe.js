@@ -50,9 +50,25 @@ export class TicTacToeMode extends Mode {
     return false;
   }
 
+  _emitMoveAudio(cell, aiSide = null) {
+    const filled = this.game.board.filter(Boolean).length;
+    this.emitAudio('move', { xNorm: ((cell % 3) + 0.5) / 3, step: filled });
+    if (this.game.winner === 'draw') {
+      this.emitAudio('draw');
+    } else if (this.game.winner) {
+      if (aiSide && this.game.winner === aiSide) {
+        this.emitAudio('gameover');
+      } else {
+        this.emitAudio('victory');
+      }
+    }
+  }
+
   onClick(x, y) {
     const cell = this.pixelToCell(x, y);
-    return cell !== null && this.game.move(cell);
+    if (cell === null || !this.game.move(cell)) return false;
+    this._emitMoveAudio(cell);
+    return true;
   }
 
   statusText() {

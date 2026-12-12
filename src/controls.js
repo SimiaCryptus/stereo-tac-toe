@@ -13,10 +13,21 @@ const APPEARANCE = [
     group: 'Stereogram',
     items: [
       {
+        key: 'STEREO_MODE',
+        label: 'Stereogram mode',
+        type: 'select',
+        pattern: true,
+        options: [
+          ['sirds', 'Classic SIRDS'],
+          ['ribbon', 'Textured Ribbon'],
+        ],
+      },
+      { key: 'GUIDE_DOTS', label: 'Fusion guide dots', type: 'checkbox' },
+      {
         key: 'EYE_SEPARATION_PX',
         label: 'Eye separation',
         min: 120,
-        max: 400,
+        max: 500,
         step: 1,
         pattern: true,
       },
@@ -34,10 +45,10 @@ const APPEARANCE = [
         type: 'select',
         pattern: true,
         options: [
-          ['theme', 'Theme'],
-          ['rgb', 'RGB'],
-          ['grayscale', 'Grayscale'],
           ['bw', 'Black & White'],
+          ['grayscale', 'Grayscale'],
+          ['rgb', 'RGB'],
+          ['theme', 'Theme'],
         ],
       },
       {
@@ -99,10 +110,10 @@ const APPEARANCE = [
   {
     group: 'Drawing',
     items: [
-      { key: 'GRID_MARGIN', label: 'Board margin', min: 20, max: 160, step: 1 },
-      { key: 'LINE_THICKNESS', label: 'Grid line width', min: 1, max: 30, step: 1 },
-      { key: 'MARK_THICKNESS', label: 'Mark stroke width', min: 2, max: 40, step: 1 },
-      { key: 'MARK_INSET', label: 'Mark inset', min: 0, max: 60, step: 1 },
+      { key: 'GRID_MARGIN', label: 'Board margin', min: 0, max: 160, step: 1 },
+      { key: 'LINE_THICKNESS', label: 'Grid line width', min: 4, max: 80, step: 1 },
+      { key: 'MARK_THICKNESS', label: 'Mark stroke width', min: 4, max: 96, step: 1 },
+      { key: 'MARK_INSET', label: 'Mark inset', min: 0, max: 80, step: 1 },
     ],
   },
   {
@@ -134,9 +145,9 @@ const GAME_SETTINGS = {
   tictactoe0: [{ key: 'AUTO_MOVE_SEC', label: 'Move delay (s)', min: 0.2, max: 5, step: 0.1 }],
   memory: [{ key: 'MEMORY_REVEAL_SEC', label: 'Reveal time (s)', min: 1, max: 20, step: 0.5 }],
   outlier: [{ key: 'OUTLIER_DIFFICULTY', label: 'Outlier subtlety', min: 1, max: 5, step: 1 }],
-  maze: [{ key: 'MAZE_SIZE', label: 'Maze size (New Game)', min: 4, max: 25, step: 1 }],
-  pong: [{ key: 'PONG_SPEED', label: 'Ball speed', min: 60, max: 600, step: 10 }],
-  wordsearch: [{ key: 'WORDSEARCH_SIZE', label: 'Grid size (New Game)', min: 4, max: 10, step: 1 }],
+  maze: [{ key: 'MAZE_SIZE', label: 'Maze size (New Game)', min: 3, max: 10, step: 1 }],
+  pong: [{ key: 'PONG_SPEED', label: 'Ball speed', min: 60, max: 500, step: 10 }],
+  wordsearch: [{ key: 'WORDSEARCH_SIZE', label: 'Grid size (New Game)', min: 3, max: 8, step: 1 }],
 };
 
 export class Controls {
@@ -393,6 +404,8 @@ export class Controls {
       valueOut.textContent = this._fmt(CONFIG[item.key]);
     }
 
+    input.dataset.configKey = item.key;
+
     input.addEventListener('input', () => {
       let v;
       if (item.type === 'select') v = input.value;
@@ -401,6 +414,7 @@ export class Controls {
       CONFIG[item.key] = v;
       if (valueOut) valueOut.textContent = this._fmt(v);
       if (
+        item.key === 'STEREO_MODE' ||
         item.key === 'AUTO_PATTERN_WIDTH' ||
         item.key === 'NOISE_MODE' ||
         item.key === 'NOISE_TEXTURE' ||
@@ -425,11 +439,18 @@ export class Controls {
   // Disable controls whose parent toggle/mode makes them inactive, and keep
   // derived readouts (like auto ribbon width) current.
   _reflectAutoPattern() {
+    const isSirds = CONFIG.STEREO_MODE !== 'ribbon';
+
+    const autoEntry = this.inputs.get('AUTO_PATTERN_WIDTH');
+    if (autoEntry) autoEntry.input.disabled = isSirds;
+
     const pw = this.inputs.get('PATTERN_WIDTH');
     const auto = !!CONFIG.AUTO_PATTERN_WIDTH;
     if (pw) {
-      pw.input.disabled = auto;
-      if (auto) {
+      pw.input.disabled = isSirds || auto;
+      if (isSirds) {
+        if (pw.valueOut) pw.valueOut.textContent = 'full (SIRDS)';
+      } else if (auto) {
         const eff = effectivePatternWidth();
         if (pw.valueOut) pw.valueOut.textContent = `${eff} (auto)`;
       } else if (pw.valueOut) {
@@ -440,11 +461,17 @@ export class Controls {
     const density = this.inputs.get('NOISE_DENSITY');
     if (density) density.input.disabled = CONFIG.NOISE_MODE !== 'bw';
 
-    const hasTexture = (CONFIG.NOISE_TEXTURE || 'none') !== 'none';
+    const texSelect = this.inputs.get('NOISE_TEXTURE');
+    if (texSelect) texSelect.input.disabled = isSirds;
+
+    const hasTexture = !isSirds && (CONFIG.NOISE_TEXTURE || 'none') !== 'none';
     for (const key of ['NOISE_TEXTURE_SCALE', 'NOISE_TEXTURE_STRENGTH']) {
       const entry = this.inputs.get(key);
       if (entry) entry.input.disabled = !hasTexture;
     }
+
+    const regen = this.inputs.get('NOISE_REGEN_HZ');
+    if (regen) regen.input.disabled = !CONFIG.ANIMATE;
 
     const animTex = hasTexture && !!CONFIG.ANIMATE;
     for (const key of ['TEXTURE_DRIFT_X', 'TEXTURE_DRIFT_Y', 'TEXTURE_PULSE_HZ']) {

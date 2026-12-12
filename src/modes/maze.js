@@ -42,7 +42,7 @@ export class MazeMode extends Mode {
   }
 
   reset() {
-    this.n = clamp(Math.round(CONFIG.MAZE_SIZE || 9), 4, 25);
+    this.n = clamp(Math.round(CONFIG.MAZE_SIZE || 4), 3, 12);
     this._generate(this.n);
     this.player = 0;
     this.exit = this.n * this.n - 1;
@@ -123,7 +123,7 @@ export class MazeMode extends Mode {
 
   _geometry() {
     const { WIDTH: W, HEIGHT: H, GRID_MARGIN } = CONFIG;
-    const m = Math.max(12, GRID_MARGIN * 0.5);
+    const m = Math.max(10, GRID_MARGIN * 0.35);
     const size = Math.max(40, Math.min(W, H) - 2 * m);
     const cell = size / this.n;
     return { size, cell, ox: (W - size) / 2, oy: (H - size) / 2 };
@@ -138,12 +138,19 @@ export class MazeMode extends Mode {
       const c = (this.player % n) + dc;
       this.player = r * n + c;
       this.moves++;
+      const xNorm = (c + 0.5) / n;
       if (this.hazards[this.player]) {
         this.hits++;
         this.player = 0;
+        this.emitAudio('wrong', { xNorm });
       } else if (this.player === this.exit) {
         this.solved = true;
+        this.emitAudio('victory');
+      } else {
+        this.emitAudio('move', { xNorm, step: this.moves });
       }
+    } else {
+      this.emitAudio('wall', { xNorm: ((this.player % n) + 0.5) / n });
     }
     return true;
   }
@@ -180,7 +187,7 @@ export class MazeMode extends Mode {
     const { LINE_THICKNESS, MARK_THICKNESS } = CONFIG;
     const { size, cell, ox, oy } = this._geometry();
     const n = this.n;
-    const t = Math.max(1, Math.min(LINE_THICKNESS, cell * 0.25));
+    const t = Math.max(10, Math.min(LINE_THICKNESS, cell * 0.26));
 
     buf.fill(D.BACKGROUND);
 
@@ -222,21 +229,12 @@ export class MazeMode extends Mode {
     ];
 
     // Hazards.
-    const hz = cell * 0.22;
+    const hz = cell * 0.28;
+    const hzThick = Math.max(10, Math.min(MARK_THICKNESS, cell * 0.2));
     for (let i = 0; i < n * n; i++) {
       if (!this.hazards[i]) continue;
       const [cx, cy] = center(i);
-      drawShape(
-        buf,
-        w,
-        h,
-        'cross',
-        cx,
-        cy,
-        hz,
-        Math.max(1, Math.min(MARK_THICKNESS * 0.6, cell * 0.1)),
-        D.MARK
-      );
+      drawShape(buf, w, h, 'cross', cx, cy, hz, hzThick, D.MARK);
     }
 
     // Exit ring.
@@ -248,8 +246,8 @@ export class MazeMode extends Mode {
         h,
         cx,
         cy,
-        cell * 0.3,
-        Math.max(1, Math.min(MARK_THICKNESS, cell * 0.12)),
+        cell * 0.28,
+        Math.max(12, Math.min(MARK_THICKNESS, cell * 0.22)),
         D.MARK
       );
     }
@@ -257,7 +255,7 @@ export class MazeMode extends Mode {
     // Player.
     {
       const [cx, cy] = center(this.player);
-      fillCircle(buf, w, h, cx, cy, cell * 0.28, D.CURSOR);
+      fillCircle(buf, w, h, cx, cy, cell * 0.3, D.CURSOR);
     }
   }
 

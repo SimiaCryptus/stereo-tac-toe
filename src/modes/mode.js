@@ -10,6 +10,16 @@ export class Mode {
   static label = 'Mode';
   static help = '';
 
+  constructor() {
+    this.onAudio = null;
+  }
+
+  emitAudio(type, data = {}) {
+    if (typeof this.onAudio === 'function') {
+      this.onAudio(type, data);
+    }
+  }
+
   reset() {}
 
   // dt: seconds since last frame, now: seconds. Return true if dirty.

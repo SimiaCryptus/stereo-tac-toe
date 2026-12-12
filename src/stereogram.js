@@ -1,19 +1,31 @@
-// Single Image Random Dot Stereogram renderer.
-// Uses a center-out constraint-propagation pass so a localized depth
-// change only ripples toward the nearest edge (smaller delta volume,
-// steadier fused image).
+// Single Image Random Dot Stereogram (SIRDS) & Textured Ribbon renderer.
 //
-// Pixels are linked with a small union-find; the classic
-// Thimbleby/Inglis/Witten hidden-surface test skips constraints for
-// surface points one eye can't see. Colors are assigned by sampling the
-// noise ribbon at each pixel's anchor column, so the output never depends
-// on the order pixels are visited in.
+// Two stereogram algorithms are supported via CONFIG.STEREO_MODE:
+//   * 'sirds'  (default) — Classic SIRDS (Thimbleby, Inglis & Witten 1994):
+//     Every independent equivalence class receives its own independent random
+//     dot from a full-width (width × height) random dot field — no repeating
+//     ribbon modulo aliasing and no procedural texture overlay. Sampling by
+//     anchor column keeps unconstrained regions rock-steady frame-to-frame
+//     during live interactive gameplay.
+//   * 'ribbon' — Repeating-ribbon autostereogram (Magic Eye / SIS):
+//     Samples a repeating pattern strip of width `effectivePatternWidth()`
+//     with optional procedural textures (Voronoi, plasma, stripes, etc.) and
+//     drift/pulse animation.
 //
-// The noise ribbon can be animated: the base noise may be regenerated at a
-// fixed frequency (NOISE_REGEN_HZ) and textures may drift/pulse over time.
+// Both modes use center-out union-find constraint propagation so a localized
+// depth change only ripples toward the nearest edge, plus the classic
+// Thimbleby/Inglis/Witten hidden-surface test to prevent background-behind-
+// foreground ghosting.
 
 import { CONFIG, effectivePatternWidth } from './config.js';
 import { createTextureSampler } from './textures.js';
+
+function createImageData(width, height) {
+  if (typeof ImageData !== 'undefined') {
+    return new ImageData(width, height);
+  }
+  return { width, height, data: new Uint8ClampedArray(width * height * 4) };
+}
 
 const DEFAULT_PALETTE = {
   canvas: [10, 13, 20],
@@ -47,26 +59,27 @@ function smooth(t) {
   return t * t * (3 - 2 * t);
 }
 
-// Precompute a stable random color pattern (noise ribbon) so the
+// Precompute a stable random dot field or textured pattern ribbon so the
 // background stays steady frame-to-frame; only depth shifts ripple.
-// Honors CONFIG noise + texture parameters. `seed` drives the base noise,
-// `time` (seconds) drives texture drift / pulse when ANIMATE is on.
-function buildPattern(patternWidth, height, seed, time, palette) {
+// In Classic SIRDS mode (`useTexture = false`), `patternWidth === width` so
+// every equivalence-class anchor column gets an independent random dot with
+// zero repeating-ribbon modulo aliasing or procedural texture overlay.
+function buildPattern(patternWidth, height, seed, time, palette, useTexture) {
   const pattern = new Uint8Array(patternWidth * height * 3);
   const rng = makeRng(seed);
   const contrast = CONFIG.NOISE_CONTRAST;
   const mode = CONFIG.NOISE_MODE;
   const density = CONFIG.NOISE_DENSITY;
 
-  const texture = CONFIG.NOISE_TEXTURE || 'none';
+  const texture = useTexture ? CONFIG.NOISE_TEXTURE || 'none' : 'none';
   const texScale = Math.max(1, CONFIG.NOISE_TEXTURE_SCALE || 16);
-  let texStrength = Math.max(0, Math.min(1, CONFIG.NOISE_TEXTURE_STRENGTH ?? 0));
+  let texStrength = useTexture ? Math.max(0, Math.min(1, CONFIG.NOISE_TEXTURE_STRENGTH ?? 0)) : 0;
   // Procedural textures use the base seed (not the regen-bumped one) so the
   // texture field stays put while the noise underneath regenerates.
   const texSeed = CONFIG.NOISE_SEED || 1;
 
-  // Time-based texture animation.
-  const animate = !!CONFIG.ANIMATE;
+  // Time-based texture animation (only active in textured ribbon mode).
+  const animate = useTexture && !!CONFIG.ANIMATE;
   const t = animate ? time || 0 : 0;
   const offX = animate ? (CONFIG.TEXTURE_DRIFT_X || 0) * t : 0;
   const offY = animate ? (CONFIG.TEXTURE_DRIFT_Y || 0) * t : 0;
@@ -161,11 +174,16 @@ export class Stereogram {
     this.lastRegenMs = 0;
     this.palette = { ...DEFAULT_PALETTE };
 
-    this.patternWidth = effectivePatternWidth();
+    this.stereoMode = CONFIG.STEREO_MODE === 'ribbon' ? 'ribbon' : 'sirds';
+    this.patternWidth = this._effectiveFieldWidth();
     this.pattern = this._build();
-    this.imageData = new ImageData(width, height);
+    this.imageData = createImageData(width, height);
     // Scratch buffers reused each frame.
     this.same = new Int32Array(width);
+  }
+
+  _effectiveFieldWidth() {
+    return this.stereoMode === 'sirds' ? this.width : effectivePatternWidth();
   }
 
   setPalette(swatches) {
@@ -187,25 +205,33 @@ export class Stereogram {
   }
 
   _build() {
-    return buildPattern(this.patternWidth, this.height, this._seed(), this.texTime, this.palette);
+    return buildPattern(
+      this.patternWidth,
+      this.height,
+      this._seed(),
+      this.texTime,
+      this.palette,
+      this.stereoMode === 'ribbon'
+    );
   }
 
   // Resize the render target (changes resolution, reallocates buffers).
   resize(width, height) {
     this.width = width;
     this.height = height;
-    this.imageData = new ImageData(width, height);
+    this.imageData = createImageData(width, height);
     this.same = new Int32Array(width);
     this.rebuildPattern();
   }
 
-  // Rebuild the noise ribbon (call when noise or pattern params change).
+  // Rebuild the dot field or noise ribbon (call when mode, noise, or pattern params change).
   rebuildPattern() {
-    this.patternWidth = effectivePatternWidth();
+    this.stereoMode = CONFIG.STEREO_MODE === 'ribbon' ? 'ribbon' : 'sirds';
+    this.patternWidth = this._effectiveFieldWidth();
     this.pattern = this._build();
   }
 
-  // Advance ribbon animation. Returns true if the ribbon changed and the
+  // Advance dot-field / ribbon animation. Returns true if it changed and the
   // stereogram needs re-rendering.
   update(nowMs) {
     if (!CONFIG.ANIMATE) return false;
@@ -218,7 +244,8 @@ export class Stereogram {
       rebuild = true;
     }
 
-    const textured = (CONFIG.NOISE_TEXTURE || 'none') !== 'none';
+    const isRibbon = CONFIG.STEREO_MODE === 'ribbon';
+    const textured = isRibbon && (CONFIG.NOISE_TEXTURE || 'none') !== 'none';
     const moving =
       textured && (CONFIG.TEXTURE_DRIFT_X || CONFIG.TEXTURE_DRIFT_Y || CONFIG.TEXTURE_PULSE_HZ);
     if (moving) {
@@ -230,6 +257,53 @@ export class Stereogram {
     return rebuild;
   }
 
+  // Draw the two classic SIRDS alignment / fusion guide dots spaced by the
+  // far-plane background separation (`sep(0)`). When a viewer relaxes their
+  // eyes so the two dots fuse into three, their vergence matches the far plane.
+  _drawGuideDots() {
+    const { width, height, palette } = this;
+    const data = this.imageData.data;
+    const sep = this._separation(0);
+    const center = width >> 1;
+    const lx = center - (sep >> 1);
+    const rx = lx + sep;
+    const cy = Math.min(16, Math.max(8, (height * 0.03) | 0));
+    const innerR = 4.5;
+    const outerR = 6.5;
+    const innerSq = innerR * innerR;
+    const outerSq = outerR * outerR;
+    const [coreR, coreG, coreB] = palette.accent;
+    const [ringR, ringG, ringB] = [0, 0, 0];
+
+    for (const cx of [lx, rx]) {
+      if (cx < outerR || cx >= width - outerR) continue;
+      const x0 = Math.max(0, Math.floor(cx - outerR));
+      const x1 = Math.min(width - 1, Math.ceil(cx + outerR));
+      const y0 = Math.max(0, Math.floor(cy - outerR));
+      const y1 = Math.min(height - 1, Math.ceil(cy + outerR));
+      for (let y = y0; y <= y1; y++) {
+        const dy = y - cy;
+        const rowOff = y * width;
+        for (let x = x0; x <= x1; x++) {
+          const dx = x - cx;
+          const d2 = dx * dx + dy * dy;
+          if (d2 > outerSq) continue;
+          const idx = (rowOff + x) * 4;
+          if (d2 <= innerSq) {
+            data[idx] = coreR;
+            data[idx + 1] = coreG;
+            data[idx + 2] = coreB;
+          } else {
+            data[idx] = ringR;
+            data[idx + 1] = ringG;
+            data[idx + 2] = ringB;
+          }
+          data[idx + 3] = 255;
+        }
+      }
+    }
+  }
+
   // Separation (in px) between the two eye-images for a given depth z (0..1).
   _separation(z) {
     const E = CONFIG.EYE_SEPARATION_PX;
@@ -238,7 +312,12 @@ export class Stereogram {
   }
 
   renderStereogram(ctx, depthBuffer) {
+    const desiredMode = CONFIG.STEREO_MODE === 'ribbon' ? 'ribbon' : 'sirds';
+    if (this.stereoMode !== desiredMode) {
+      this.rebuildPattern();
+    }
     const { width, height, same, pattern } = this;
+    const isSirds = this.stereoMode === 'sirds';
     const patternWidth = this.patternWidth;
     const data = this.imageData.data;
     const center = width >> 1;
@@ -324,21 +403,36 @@ export class Stereogram {
         }
       }
 
-      // Assign colors: every pixel takes the ribbon color at its anchor's
-      // column. Sampling the ribbon directly (instead of copying from the
-      // output buffer) makes the result independent of visiting order.
-      // Previously, left-half pixels copied from anchors to their right
-      // that hadn't been written yet this frame and picked up stale
-      // colors from the previous render.
-      for (let x = 0; x < width; x++) {
-        const anchor = find(x);
-        const p = ((anchor % patternWidth) + rowPat) * 3;
-        const idx = (rowOff + x) * 4;
-        data[idx] = pattern[p];
-        data[idx + 1] = pattern[p + 1];
-        data[idx + 2] = pattern[p + 2];
-        data[idx + 3] = 255;
+      // Assign colors: every pixel takes the dot color at its anchor's column.
+      // In Classic SIRDS mode (`isSirds`), `pattern` is full-width so every
+      // independent equivalence class gets its own independent random dot with
+      // zero repeating-ribbon aliasing. In Textured Ribbon mode, anchors wrap
+      // modulo `patternWidth` across the procedural texture strip.
+      if (isSirds) {
+        for (let x = 0; x < width; x++) {
+          const anchor = find(x);
+          const p = (rowOff + anchor) * 3;
+          const idx = (rowOff + x) * 4;
+          data[idx] = pattern[p];
+          data[idx + 1] = pattern[p + 1];
+          data[idx + 2] = pattern[p + 2];
+          data[idx + 3] = 255;
+        }
+      } else {
+        for (let x = 0; x < width; x++) {
+          const anchor = find(x);
+          const p = ((anchor % patternWidth) + rowPat) * 3;
+          const idx = (rowOff + x) * 4;
+          data[idx] = pattern[p];
+          data[idx + 1] = pattern[p + 1];
+          data[idx + 2] = pattern[p + 2];
+          data[idx + 3] = 255;
+        }
       }
+    }
+
+    if (CONFIG.GUIDE_DOTS) {
+      this._drawGuideDots();
     }
 
     ctx.putImageData(this.imageData, 0, 0);

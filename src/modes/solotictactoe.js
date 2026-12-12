@@ -35,7 +35,9 @@ export class SoloTicTacToeMode extends TicTacToeMode {
       blockProb: CONFIG.TTT_BLOCK_PROB,
       optimalProb: CONFIG.TTT_OPTIMAL_PROB,
     });
-    if (cell !== null) this.game.move(cell);
+    if (cell !== null && this.game.move(cell)) {
+      this._emitMoveAudio(cell, this.ai);
+    }
     return true;
   }
 
@@ -45,9 +47,11 @@ export class SoloTicTacToeMode extends TicTacToeMode {
       return true;
     }
     if (this._aiTurn()) return false;
-    const moved = super.onClick(x, y);
-    if (moved) this.timer = 0.6;
-    return moved;
+    const cell = this.pixelToCell(x, y);
+    if (cell === null || !this.game.move(cell)) return false;
+    this._emitMoveAudio(cell, this.ai);
+    this.timer = 0.6;
+    return true;
   }
 
   onKeyDown(e) {

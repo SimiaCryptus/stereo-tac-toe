@@ -132,7 +132,9 @@ test("Episode 4: Memory, Outlier, Word Search, and live Appearance tuning", asyn
   );
 
   await narrator.speakDuring(page, NARRATION.noiseModes, async () => {
-    const noiseSelect = page.locator("#appearance-panel select").first();
+    const noiseSelect = page
+      .locator("#appearance-panel label.knob", { hasText: "Noise mode" })
+      .locator("select");
     await demoSelect(page, noiseSelect, "grayscale", paced, 600);
     await demoSelect(page, noiseSelect, "bw", paced, 600);
   });
@@ -143,6 +145,9 @@ test("Episode 4: Memory, Outlier, Word Search, and live Appearance tuning", asyn
   );
 
   await narrator.speakDuring(page, NARRATION.tuningSliders, async () => {
+    const stereoSelect = page
+      .locator("#appearance-panel label.knob", { hasText: "Stereogram mode" })
+      .locator("select");
     const eyeSep = page
       .locator("#appearance-panel label.knob", { hasText: "Eye separation" })
       .locator("input[type='range']");
@@ -152,6 +157,7 @@ test("Episode 4: Memory, Outlier, Word Search, and live Appearance tuning", asyn
     const autoRibbon = page
       .locator("#appearance-panel label.knob", { hasText: "Auto ribbon width" })
       .locator("input[type='checkbox']");
+    await demoSelect(page, stereoSelect, "ribbon", paced, 400);
     await demoSetRange(page, eyeSep, 220, paced, 400);
     await demoSetRange(page, muSlider, 0.55, paced, 400);
     await demoClick(page, autoRibbon, paced, 400);

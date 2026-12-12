@@ -14,6 +14,8 @@ import { createThemeSync } from './color/themeSync.js';
 import { createDifficultySync, DEFAULT_DIFFICULTY } from './difficultySync.js';
 import { applyDifficultyToConfig } from './difficultyConfig.js';
 import { recordResult, formatBest } from './scores.js';
+import { AudioManager } from './audio/audioManager.js';
+import { createAudioSync } from './audio/audioSync.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -24,6 +26,10 @@ const diagnosticsWrap = document.getElementById('diagnostics-wrap');
 const resetBtn = document.getElementById('reset');
 const pauseBtn = document.getElementById('pause-btn');
 const helpBtn = document.getElementById('help-btn');
+const muteBtn = document.getElementById('btn-mute');
+const audioDrawerBtn = document.getElementById('btn-audio-drawer');
+const audioDrawer = document.getElementById('audio-drawer');
+const tartletPlayer = document.getElementById('soundtrack-player');
 const modeSelect = document.getElementById('mode');
 const difficultySelect = document.getElementById('difficulty');
 const blurbEl = document.getElementById('blurb');
@@ -73,6 +79,10 @@ if (reducedMotionQuery && reducedMotionQuery.matches) {
 // --- Initial URL Parameters ---
 
 const initialParams = new URLSearchParams(window.location.search);
+const stereoParam = initialParams.get('stereo');
+if (stereoParam === 'sirds' || stereoParam === 'ribbon') {
+  CONFIG.STEREO_MODE = stereoParam;
+}
 let isClassic =
   initialParams.get('classic') === '1' ||
   initialParams.get('classic') === 'true' ||
@@ -151,6 +161,134 @@ window.addEventListener('resize', () => {
   applyResolution(w, h);
 });
 
+// --- Tartlet Adaptive Audio & Site-Wide Audio Sync ---
+
+const audio = new AudioManager(tartletPlayer);
+audio.loadSoundtrack('./audio/soundtrack.tartlet');
+
+function syncMuteUi() {
+  if (!muteBtn) return;
+  const muted = audio.muted;
+  muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
+  muteBtn.setAttribute('aria-pressed', String(muted));
+}
+
+const audioSync = createAudioSync({
+  onApply(prefs) {
+    audio.applyPrefs(prefs);
+    syncMuteUi();
+  },
+});
+
+function handleModeAudio(type, data) {
+  if (!audio.unlocked) return;
+  switch (type) {
+    case 'move':
+      audio.sfx.playMove(data);
+      break;
+    case 'paddle':
+      audio.sfx.playPaddleHit(data);
+      break;
+    case 'wall':
+      audio.sfx.playWallBounce(data);
+      break;
+    case 'correct':
+      audio.sfx.playCorrect(data);
+      break;
+    case 'wrong':
+      audio.sfx.playWrong(data);
+      break;
+    case 'victory':
+      audio.sfx.playVictory();
+      break;
+    case 'gameover':
+      audio.sfx.playGameOver();
+      break;
+    case 'draw':
+      audio.sfx.playDraw();
+      break;
+    default:
+      break;
+  }
+}
+
+function computeAudioTelemetry() {
+  const slowMo =
+    paused ||
+    !welcomeOverlay.hidden ||
+    !helpOverlay.hidden ||
+    (!isClassic && diagnosticsToggle.checked);
+  let combo = 0;
+  let danger = 0.1;
+  let ambientBoost = 0;
+
+  if (mode) {
+    if (currentModeId === 'pong') {
+      combo = Math.max(0, (mode.speedMul - 1) * 5 + mode.scoreR * 0.8);
+      danger = Math.min(0.95, Math.max(mode.scoreL / 5, (mode.speedMul - 1) * 0.7));
+    } else if (currentModeId === 'memory') {
+      combo = mode.correct || 0;
+      const revealDur = Math.max(1, CONFIG.MEMORY_REVEAL_SEC || 5);
+      danger =
+        mode.phase === 'reveal'
+          ? Math.min(0.75, Math.max(0, 1 - mode.timer / revealDur) * 0.7)
+          : 0.15;
+      ambientBoost = mode.phase === 'reveal' ? 0.45 : 0;
+    } else if (currentModeId === 'outlier') {
+      combo = Math.min(10, mode.score || 0);
+      danger = Math.min(0.7, ((CONFIG.OUTLIER_DIFFICULTY || 1) - 1) * 0.15 + 0.1);
+    } else if (currentModeId === 'maze') {
+      combo = Math.min(8, (mode.moves || 0) * 0.25);
+      danger = Math.min(0.85, (mode.hits || 0) * 0.28 + 0.12);
+    } else if (currentModeId === 'wordsearch') {
+      const foundCount = mode.found ? mode.found.size : 0;
+      const totalWords = mode.words ? mode.words.length : 1;
+      combo = foundCount * 1.8;
+      danger = Math.min(0.6, (foundCount / Math.max(1, totalWords)) * 0.45 + 0.1);
+    } else if (mode.game && Array.isArray(mode.game.board)) {
+      const filled = mode.game.board.filter(Boolean).length;
+      combo = filled * 0.6;
+      danger = filled >= 5 ? Math.min(0.75, (filled - 4) * 0.16) : 0.08;
+    }
+  }
+
+  return {
+    combo,
+    danger,
+    slowMo,
+    stereo3D: !isClassic,
+    ambientBoost,
+    discreteStateKey: `${currentModeId}|${isClassic ? 1 : 0}|${paused ? 1 : 0}`,
+  };
+}
+
+if (muteBtn) {
+  muteBtn.addEventListener('click', async () => {
+    if (!audio.unlocked) {
+      await audio.unlockAndStartMusic();
+    }
+    audioSync.toggleMute();
+    if (!audio.muted) audio.sfx.playUiClick();
+    muteBtn.blur();
+  });
+}
+
+if (audioDrawerBtn && audioDrawer) {
+  audioDrawerBtn.addEventListener('click', () => {
+    const isOpen = !audioDrawer.hidden;
+    audioDrawer.hidden = isOpen;
+    audioDrawerBtn.setAttribute('aria-expanded', String(!isOpen));
+    if (audio.unlocked && !audio.muted) audio.sfx.playUiClick();
+    if (isOpen) audioDrawerBtn.blur();
+  });
+}
+
+canvas.addEventListener('pointerdown', () => {
+  if (!audio.unlocked) {
+    audio.unlockAndStartMusic();
+  }
+});
+
 // --- Mode list ---
 
 let mode = null;
@@ -188,6 +326,7 @@ const controls = new Controls({
   onRedraw: markDirty,
   onPatternChange: () => {
     stereogram.rebuildPattern();
+    syncUrl();
     markDirty();
   },
   onResize: (w, h) => {
@@ -248,6 +387,11 @@ function syncUrl() {
       url.searchParams.delete('mode');
     }
   }
+  if (CONFIG.STEREO_MODE && CONFIG.STEREO_MODE !== 'sirds') {
+    url.searchParams.set('stereo', CONFIG.STEREO_MODE);
+  } else {
+    url.searchParams.delete('stereo');
+  }
   if (currentDifficultyId && currentDifficultyId !== DEFAULT_DIFFICULTY) {
     url.searchParams.set('difficulty', currentDifficultyId);
   } else {
@@ -285,7 +429,7 @@ function setClassicMode(next, { sync = true } = {}) {
   if (welcomeModeNote) {
     welcomeModeNote.textContent = isClassic
       ? 'High-contrast 2D arcade rendering with stereogram static turned off.'
-      : 'Autostereogram depth illusion — relax your eyes to fuse the 3D layers.';
+      : 'Classic SIRDS random-dot stereogram — relax your eyes until the two top guide dots fuse into three.';
   }
   if (pauseToggleClassicBtn) {
     pauseToggleClassicBtn.textContent = isClassic
@@ -463,6 +607,7 @@ function setMode(id, { sync = true } = {}) {
   const M = MODES.find((m) => m.id === id) || MODES[0];
   currentModeId = M.id;
   mode = createMode(M.id);
+  mode.onAudio = handleModeAudio;
   roundRecorded = false;
   lastOutlierScore = 0;
   modeSelect.value = M.id;
@@ -554,6 +699,7 @@ function openWelcome() {
 function startPlay() {
   welcomeOverlay.hidden = true;
   paused = false;
+  audio.unlockAndStartMusic();
   markDirty();
 }
 
@@ -720,6 +866,8 @@ function frame(now) {
     if (!isClassic && !diagnosticsToggle.checked && stereogram.update(now)) dirty = true;
   }
 
+  audio.update(dt, computeAudioTelemetry());
+
   if (dirty) {
     mode.render(depthBuffer, CONFIG.WIDTH, CONFIG.HEIGHT);
 
@@ -816,15 +964,24 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'p' || e.key === 'P') {
     e.preventDefault();
     setPaused(!paused);
+  } else if (e.key === 'm' || e.key === 'M') {
+    e.preventDefault();
+    if (!audio.unlocked) audio.unlockAndStartMusic();
+    audioSync.toggleMute();
   } else if (!paused && (e.key === 'c' || e.key === 'C')) {
     e.preventDefault();
     setClassicMode(!isClassic);
+    if (audio.unlocked && !audio.muted) audio.sfx.playUiClick();
   } else if (!paused && !isClassic && (e.key === 'd' || e.key === 'D')) {
     diagnosticsToggle.checked = !diagnosticsToggle.checked;
+    if (audio.unlocked && !audio.muted) audio.sfx.playUiClick();
     markDirty();
   } else if (!paused && (e.key === 'r' || e.key === 'R')) {
     resetMode();
+    if (audio.unlocked && !audio.muted) audio.sfx.playUiClick();
   }
 });
+
+window.__game = { audio, getMode: () => mode };
 
 requestAnimationFrame(frame);

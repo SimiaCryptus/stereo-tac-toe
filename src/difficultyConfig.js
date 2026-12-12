@@ -24,16 +24,16 @@ const OUTLIER_TIER = Object.freeze({
 
 const WORDSEARCH_TIER = Object.freeze({
   'grade-3': { size: 4, allowDiagonals: false, minWordLen: 3, maxWordLen: 4, wordCount: 2 },
-  'grade-4': { size: 4, allowDiagonals: false, minWordLen: 3, maxWordLen: 4, wordCount: 3 },
-  'grade-5': { size: 5, allowDiagonals: false, minWordLen: 3, maxWordLen: 4, wordCount: 3 },
-  'grade-6': { size: 5, allowDiagonals: true, minWordLen: 3, maxWordLen: 5, wordCount: 3 },
-  'grade-7': { size: 5, allowDiagonals: true, minWordLen: 3, maxWordLen: 5, wordCount: 3 },
-  'grade-8': { size: 5, allowDiagonals: true, minWordLen: 3, maxWordLen: 5, wordCount: 3 },
-  'grade-9': { size: 5, allowDiagonals: true, minWordLen: 3, maxWordLen: 5, wordCount: 3 },
-  'grade-10': { size: 5, allowDiagonals: true, minWordLen: 3, maxWordLen: 5, wordCount: 3 },
-  hard: { size: 7, allowDiagonals: true, minWordLen: 4, maxWordLen: 7, wordCount: 5 },
-  'very-hard': { size: 8, allowDiagonals: true, minWordLen: 4, maxWordLen: 8, wordCount: 6 },
-  insane: { size: 10, allowDiagonals: true, minWordLen: 5, maxWordLen: 10, wordCount: 7 },
+  'grade-4': { size: 4, allowDiagonals: false, minWordLen: 3, maxWordLen: 4, wordCount: 2 },
+  'grade-5': { size: 4, allowDiagonals: false, minWordLen: 3, maxWordLen: 4, wordCount: 3 },
+  'grade-6': { size: 4, allowDiagonals: true, minWordLen: 3, maxWordLen: 4, wordCount: 3 },
+  'grade-7': { size: 4, allowDiagonals: true, minWordLen: 3, maxWordLen: 4, wordCount: 3 },
+  'grade-8': { size: 4, allowDiagonals: true, minWordLen: 3, maxWordLen: 4, wordCount: 3 },
+  'grade-9': { size: 4, allowDiagonals: true, minWordLen: 3, maxWordLen: 4, wordCount: 3 },
+  'grade-10': { size: 4, allowDiagonals: true, minWordLen: 3, maxWordLen: 4, wordCount: 3 },
+  hard: { size: 5, allowDiagonals: true, minWordLen: 3, maxWordLen: 5, wordCount: 4 },
+  'very-hard': { size: 6, allowDiagonals: true, minWordLen: 4, maxWordLen: 6, wordCount: 5 },
+  insane: { size: 7, allowDiagonals: true, minWordLen: 4, maxWordLen: 7, wordCount: 6 },
 });
 
 const TTT_OPTIMAL_TIER = Object.freeze({
@@ -66,10 +66,10 @@ export function getDifficultyConfig(levelOrId) {
   const memoryRevealSec = Number(roundTo(interpolateDifficulty(12, 5, 2, id), 0.5).toFixed(1));
   const outlierDifficulty = pickDifficultyTier(OUTLIER_TIER, id);
 
-  const mazeSize = Math.round(interpolateDifficulty(4, 6, 12, id));
+  const mazeSize = Math.round(interpolateDifficulty(3, 4, 7, id));
   const mazeHazardDensity = Number(interpolateDifficulty(0.0, 0.08, 0.22, id).toFixed(3));
 
-  const pongSpeed = Math.round(roundTo(interpolateDifficulty(130, 220, 380, id), 10));
+  const pongSpeed = Math.round(roundTo(interpolateDifficulty(110, 180, 320, id), 10));
   const pongAiSpeedFactor = Number(interpolateDifficulty(0.45, 0.75, 1.05, id).toFixed(3));
   const pongPaddleScale = Number(interpolateDifficulty(1.35, 1.0, 0.75, id).toFixed(3));
   const pongSpeedRamp = Number(interpolateDifficulty(1.03, 1.06, 1.1, id).toFixed(3));

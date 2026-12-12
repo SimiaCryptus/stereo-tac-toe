@@ -168,13 +168,14 @@ export function renderDepthMap(buffer, game) {
   }
 
   // Cursor marker (raised block behind the mark region) at CURSOR depth.
+  const inset = Math.min(MARK_INSET, cellSize * 0.26);
   if (game.cursor !== null && !game.winner) {
     const cRow = Math.floor(game.cursor / 3);
     const cCol = game.cursor % 3;
-    const cx0 = originX + cCol * cellSize + MARK_INSET / 2;
-    const cy0 = originY + cRow * cellSize + MARK_INSET / 2;
-    const cx1 = originX + (cCol + 1) * cellSize - MARK_INSET / 2;
-    const cy1 = originY + (cRow + 1) * cellSize - MARK_INSET / 2;
+    const cx0 = originX + cCol * cellSize + inset / 2;
+    const cy0 = originY + cRow * cellSize + inset / 2;
+    const cx1 = originX + (cCol + 1) * cellSize - inset / 2;
+    const cy1 = originY + (cRow + 1) * cellSize - inset / 2;
     // Only draw cursor if cell empty (a placement hint).
     if (game.board[game.cursor] === null) {
       fillRect(buffer, WIDTH, HEIGHT, cx0, cy0, cx1, cy1, DEPTH_LEVELS.CURSOR);
@@ -188,10 +189,10 @@ export function renderDepthMap(buffer, game) {
     if (!mark) continue;
     const row = Math.floor(i / 3);
     const col = i % 3;
-    const x0 = originX + col * cellSize + MARK_INSET;
-    const y0 = originY + row * cellSize + MARK_INSET;
-    const x1 = originX + (col + 1) * cellSize - MARK_INSET;
-    const y1 = originY + (row + 1) * cellSize - MARK_INSET;
+    const x0 = originX + col * cellSize + inset;
+    const y0 = originY + row * cellSize + inset;
+    const x1 = originX + (col + 1) * cellSize - inset;
+    const y1 = originY + (row + 1) * cellSize - inset;
 
     if (mark === 'X') {
       drawLine(buffer, WIDTH, HEIGHT, x0, y0, x1, y1, MARK_THICKNESS, markDepth);
@@ -211,6 +212,6 @@ export function renderDepthMap(buffer, game) {
     const ay = originY + Math.floor(a / 3) * cellSize + cellSize / 2;
     const cx = originX + (c % 3) * cellSize + cellSize / 2;
     const cy = originY + Math.floor(c / 3) * cellSize + cellSize / 2;
-    drawLine(buffer, WIDTH, HEIGHT, ax, ay, cx, cy, MARK_THICKNESS + 4, DEPTH_LEVELS.CURSOR);
+    drawLine(buffer, WIDTH, HEIGHT, ax, ay, cx, cy, MARK_THICKNESS + 8, DEPTH_LEVELS.CURSOR);
   }
 }

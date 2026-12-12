@@ -75,9 +75,11 @@ export function drawShape(buf, w, h, shape, cx, cy, size, thickness, depth) {
         depth
       );
       break;
-    case 'ring':
-      drawRing(buf, w, h, cx, cy, size - thickness / 2, thickness, depth);
+    case 'ring': {
+      const rt = Math.min(thickness, size * 0.52);
+      drawRing(buf, w, h, cx, cy, size - rt / 2, rt, depth);
       break;
+    }
     case 'cross':
       drawLine(buf, w, h, cx - size, cy - size, cx + size, cy + size, thickness, depth);
       drawLine(buf, w, h, cx + size, cy - size, cx - size, cy + size, thickness, depth);

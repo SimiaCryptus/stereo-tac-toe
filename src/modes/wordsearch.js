@@ -69,8 +69,8 @@ const DIRS_ALL = [
   [-1, 1],
 ];
 
-const N_MIN = 4;
-const N_MAX = 10;
+const N_MIN = 3;
+const N_MAX = 8;
 
 function frame(buf, w, h, x0, y0, x1, y1, t, depth) {
   fillRect(buf, w, h, x0, y0, x1, y0 + t, depth);
@@ -93,7 +93,7 @@ export class WordSearchMode extends Mode {
   }
 
   reset() {
-    this.n = clamp(Math.round(CONFIG.WORDSEARCH_SIZE || 6), N_MIN, N_MAX);
+    this.n = clamp(Math.round(CONFIG.WORDSEARCH_SIZE || 4), N_MIN, N_MAX);
     this._generate();
     this.cursor = null;
     this.sel = null; // first clicked cell, or null
@@ -167,7 +167,7 @@ export class WordSearchMode extends Mode {
 
   _geometry() {
     const { WIDTH: W, HEIGHT: H, GRID_MARGIN } = CONFIG;
-    const m = Math.max(12, GRID_MARGIN * 0.5);
+    const m = Math.max(8, GRID_MARGIN * 0.25);
     const size = Math.max(40, Math.min(W, H) - 2 * m);
     const cell = size / this.n;
     return { size, cell, ox: (W - size) / 2, oy: (H - size) / 2 };
@@ -205,9 +205,11 @@ export class WordSearchMode extends Mode {
   }
 
   _trySelect(a, b) {
+    const xNorm = ((b % this.n) + 0.5) / this.n;
     const cells = this._lineCells(a, b);
     if (!cells) {
       this._say('Not a straight line');
+      this.emitAudio('wrong', { xNorm });
       return;
     }
     const s = cells.map((i) => this.grid[i]).join('');
@@ -216,8 +218,14 @@ export class WordSearchMode extends Mode {
     if (hit) {
       this.found.add(hit.word);
       this._say(`Found ${hit.word}!`);
+      if (this._done()) {
+        this.emitAudio('victory');
+      } else {
+        this.emitAudio('correct', { streak: this.found.size, xNorm });
+      }
     } else {
       this._say(`"${s}" is not one of the words`);
+      this.emitAudio('wrong', { xNorm });
     }
   }
 
@@ -269,6 +277,7 @@ export class WordSearchMode extends Mode {
     }
     if (this.sel === null) {
       this.sel = c;
+      this.emitAudio('move', { xNorm: ((c % this.n) + 0.5) / this.n, step: this.found.size });
       return true;
     }
     if (c !== this.sel) this._trySelect(this.sel, c);
@@ -327,14 +336,15 @@ export class WordSearchMode extends Mode {
       );
     };
     if (!this._done() && this.cursor !== null && this.cursor !== this.sel) {
-      cellFrame(this.cursor, Math.max(2, LINE_THICKNESS / 2), D.GRID);
+      cellFrame(this.cursor, Math.max(4, Math.min(LINE_THICKNESS * 0.4, cell * 0.1)), D.GRID);
     }
     if (this.sel !== null) {
-      cellFrame(this.sel, Math.max(3, LINE_THICKNESS), D.CURSOR);
+      cellFrame(this.sel, Math.max(8, Math.min(LINE_THICKNESS * 0.65, cell * 0.14)), D.CURSOR);
     }
 
-    // Letters at mark depth.
-    const px = Math.max(1, Math.floor((cell * 0.62) / GLYPH_H));
+    // Letters at mark depth — fill most of each cell so strokes are wide
+    // enough to fuse reliably in a coarse stereogram channel.
+    const px = Math.max(2, Math.floor((cell * 0.78) / GLYPH_H));
     for (let i = 0; i < n * n; i++) {
       const [cx, cy] = center(i);
       drawGlyph(buf, w, h, this.grid[i], cx, cy, px, D.MARK);

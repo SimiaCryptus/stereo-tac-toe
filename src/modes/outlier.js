@@ -50,8 +50,8 @@ export class OutlierMode extends Mode {
       // diff 1 → ±38%, diff 5 → ±10%
       this.outlier.sizeMul = 1 + sign * (0.45 - 0.07 * diff);
     } else {
-      // diff 1 → ±0.25, diff 5 → ±0.05 (in depth units)
-      this.outlier.depthDelta = sign * (0.3 - 0.05 * diff);
+      // diff 1 → ±0.32, diff 5 → ±0.12 (in depth units, always perceivable in stereo)
+      this.outlier.depthDelta = sign * (0.37 - 0.05 * diff);
     }
     this.picked = null;
     this.phase = 'play';
@@ -59,7 +59,7 @@ export class OutlierMode extends Mode {
 
   _geometry() {
     const { WIDTH: W, HEIGHT: H, GRID_MARGIN } = CONFIG;
-    const m = Math.max(12, GRID_MARGIN * 0.5);
+    const m = Math.max(10, GRID_MARGIN * 0.3);
     const cell = Math.max(20, Math.min((W - 2 * m) / COLS, (H - 2 * m) / ROWS));
     const gw = cell * COLS;
     const gh = cell * ROWS;
@@ -107,7 +107,13 @@ export class OutlierMode extends Mode {
     const c = this._pixelToCell(x, y);
     if (c === null) return false;
     this.picked = c;
-    if (c === this.target) this.score++;
+    const xNorm = ((c % COLS) + 0.5) / COLS;
+    if (c === this.target) {
+      this.score++;
+      this.emitAudio('correct', { streak: this.score, xNorm });
+    } else {
+      this.emitAudio('wrong', { xNorm });
+    }
     this.phase = 'feedback';
     this.timer = 0.9;
     return true;
@@ -120,18 +126,28 @@ export class OutlierMode extends Mode {
 
     buf.fill(D.BACKGROUND);
 
-    const baseSize = cell * 0.28;
+    const baseSize = cell * 0.35;
     for (let i = 0; i < COLS * ROWS; i++) {
       const isT = i === this.target;
       const cx = originX + (i % COLS) * cell + cell / 2;
       const cy = originY + Math.floor(i / COLS) * cell + cell / 2;
       const size = baseSize * (isT ? this.outlier.sizeMul : 1);
-      const depth = clamp(D.MARK + (isT ? this.outlier.depthDelta : 0), 0, 1);
+      const depth = clamp(D.MARK + (isT ? this.outlier.depthDelta : 0), 0.15, 1);
       const shape = isT ? this.outlier.shape : this.base;
-      drawShape(buf, w, h, shape, cx, cy, size, Math.min(MARK_THICKNESS, size * 0.4), depth);
+      drawShape(
+        buf,
+        w,
+        h,
+        shape,
+        cx,
+        cy,
+        size,
+        Math.max(12, Math.min(MARK_THICKNESS, size * 0.62)),
+        depth
+      );
     }
 
-    // Hover frame (thin, at grid depth so it doesn't mask depth outliers).
+    // Hover frame (at grid depth so it doesn't mask depth outliers).
     if (this.phase === 'play' && this.cursor !== null) {
       const c = this.cursor % COLS;
       const r = Math.floor(this.cursor / COLS);
@@ -139,7 +155,7 @@ export class OutlierMode extends Mode {
       const y0 = originY + r * cell + 4;
       const x1 = originX + (c + 1) * cell - 4;
       const y1 = originY + (r + 1) * cell - 4;
-      const t = Math.max(2, LINE_THICKNESS / 2);
+      const t = Math.max(6, Math.min(LINE_THICKNESS * 0.45, cell * 0.1));
       fillRect(buf, w, h, x0, y0, x1, y0 + t, D.GRID);
       fillRect(buf, w, h, x0, y1 - t, x1, y1, D.GRID);
       fillRect(buf, w, h, x0, y0, x0 + t, y1, D.GRID);
