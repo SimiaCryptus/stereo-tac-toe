@@ -40,18 +40,36 @@ const WORD_BANK = [
   'NOISE',
   'PIXEL',
   'FOCUS',
+  'STEREO',
+  'PUZZLE',
+  'ARCADE',
+  'VISION',
+  'MIRROR',
+  'SHADOW',
+  'VECTOR',
+  'MATRIX',
+  'PATTERN',
+  'HORIZON',
+  'CRYSTAL',
+  'SPECTRUM',
+  'ILLUSION',
+  'GEOMETRY',
 ];
 
 // Forward-reading directions only (E, S, SE, NE) — reversed words are
-// brutal to read inside a stereogram.
-const DIRS = [
+// brutal to read inside a stereogram. Lower grade levels use H/V only.
+const DIRS_HV = [
+  [0, 1],
+  [1, 0],
+];
+const DIRS_ALL = [
   [0, 1],
   [1, 0],
   [1, 1],
   [-1, 1],
 ];
 
-const N_MIN = 5;
+const N_MIN = 4;
 const N_MAX = 10;
 
 function frame(buf, w, h, x0, y0, x1, y1, t, depth) {
@@ -87,12 +105,23 @@ export class WordSearchMode extends Mode {
   _generate() {
     const n = this.n;
     const grid = new Array(n * n).fill(null);
-    const bank = shuffle(WORD_BANK.filter((w) => w.length <= n));
-    const target = Math.min(6, Math.max(3, n - 2));
+    const minLen = Math.min(n, Math.max(3, CONFIG.WORDSEARCH_MIN_WORD_LEN || 3));
+    const maxLen = Math.min(n, Math.max(minLen, CONFIG.WORDSEARCH_MAX_WORD_LEN || n));
+    const primary = shuffle(WORD_BANK.filter((w) => w.length >= minLen && w.length <= maxLen));
+    const fallback = shuffle(
+      WORD_BANK.filter((w) => w.length <= n && (w.length < minLen || w.length > maxLen))
+    );
+    const bank = primary.concat(fallback);
+    const target = clamp(
+      Math.round(CONFIG.WORDSEARCH_WORD_COUNT || Math.min(6, Math.max(3, n - 2))),
+      2,
+      8
+    );
+    const dirs = CONFIG.WORDSEARCH_ALLOW_DIAGONALS === false ? DIRS_HV : DIRS_ALL;
     const placed = [];
     for (const word of bank) {
       if (placed.length >= target) break;
-      const cells = this._tryPlace(grid, word);
+      const cells = this._tryPlace(grid, word, dirs);
       if (cells) placed.push({ word, cells });
     }
     for (let i = 0; i < grid.length; i++) {
@@ -102,11 +131,11 @@ export class WordSearchMode extends Mode {
     this.words = placed;
   }
 
-  _tryPlace(grid, word) {
+  _tryPlace(grid, word, dirs = DIRS_ALL) {
     const n = this.n;
     const L = word.length;
     for (let attempt = 0; attempt < 80; attempt++) {
-      const [dr, dc] = DIRS[randInt(DIRS.length)];
+      const [dr, dc] = dirs[randInt(dirs.length)];
       const rMin = dr < 0 ? L - 1 : 0;
       const rMax = dr > 0 ? n - L : n - 1;
       const cMin = dc < 0 ? L - 1 : 0;

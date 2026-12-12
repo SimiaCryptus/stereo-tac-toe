@@ -45,12 +45,24 @@ export const DEFAULTS = Object.freeze({
   LINE_THICKNESS: 24, // grid line thickness in px
   MARK_THICKNESS: 30, // stroke thickness for X / O
   MARK_INSET: 44, // inset of a mark from its cell edge
-  // Game-mode tuning.
+  // Game-mode tuning (anchored at Grade 10 / Normal).
+  DIFFICULTY: 'grade-10',
   MEMORY_REVEAL_SEC: 5, // how long memory shapes stay visible
   OUTLIER_DIFFICULTY: 2, // 1 (obvious) .. 5 (subtle)
   MAZE_SIZE: 6, // maze cells per side (applied on New Game)
+  MAZE_HAZARD_DENSITY: 0.08, // fraction of off-path cells with X hazards
   PONG_SPEED: 220, // initial ball speed, px/s
+  PONG_AI_SPEED_FACTOR: 0.75, // AI paddle speed relative to ball speed
+  PONG_PADDLE_SCALE: 1.0, // player paddle height multiplier
+  PONG_SPEED_RAMP: 1.06, // rally speed multiplier per paddle hit
   WORDSEARCH_SIZE: 5, // word-search letters per side (applied on New Game)
+  WORDSEARCH_ALLOW_DIAGONALS: true, // allow diagonal word placements
+  WORDSEARCH_MIN_WORD_LEN: 3, // minimum hidden word length
+  WORDSEARCH_MAX_WORD_LEN: 5, // maximum hidden word length
+  WORDSEARCH_WORD_COUNT: 3, // target number of hidden words
+  TTT_WIN_PROB: 0.95, // 1-player AI chance to take an immediate win
+  TTT_BLOCK_PROB: 0.8, // 1-player AI chance to block an immediate threat
+  TTT_OPTIMAL_PROB: 0.0, // 1-player AI chance to use full minimax
   AUTO_MOVE_SEC: 1.2, // seconds between moves in 0-player tic-tac-toe
   SOLO_AI_SIDE: 'O', // side the computer plays in 1-player tic-tac-toe
 });

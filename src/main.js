@@ -11,6 +11,8 @@ import { Controls } from './controls.js';
 import { MODES, createMode } from './modes/index.js';
 import { themes, applyTheme, getTheme } from '../themes.js';
 import { createThemeSync } from './color/themeSync.js';
+import { createDifficultySync, DEFAULT_DIFFICULTY } from './difficultySync.js';
+import { applyDifficultyToConfig } from './difficultyConfig.js';
 import { recordResult, formatBest } from './scores.js';
 
 const canvas = document.getElementById('game');
@@ -23,6 +25,7 @@ const resetBtn = document.getElementById('reset');
 const pauseBtn = document.getElementById('pause-btn');
 const helpBtn = document.getElementById('help-btn');
 const modeSelect = document.getElementById('mode');
+const difficultySelect = document.getElementById('difficulty');
 const blurbEl = document.getElementById('blurb');
 const appearanceEl = document.getElementById('appearance-panel');
 const gameSettingsEl = document.getElementById('game-settings');
@@ -38,6 +41,7 @@ const welcomeSigBtn = document.getElementById('welcome-sig-btn');
 const welcomeClassicBtn = document.getElementById('welcome-classic-btn');
 const welcomeModeNote = document.getElementById('welcome-mode-note');
 const welcomeModeSelect = document.getElementById('welcome-mode');
+const welcomeDifficultySelect = document.getElementById('welcome-difficulty');
 const welcomeGameDesc = document.getElementById('welcome-game-desc');
 const welcomeBest = document.getElementById('welcome-best');
 const welcomePlayBtn = document.getElementById('welcome-play');
@@ -175,6 +179,8 @@ const input = new Input(
 // Appearance menu: stereogram / noise / depth / drawing / animation knobs.
 // Game menu: mode picker plus only the active mode's settings.
 let themeSync = null;
+let difficultySync = null;
+let currentDifficultyId = DEFAULT_DIFFICULTY;
 
 const controls = new Controls({
   appearanceEl,
@@ -194,6 +200,9 @@ const controls = new Controls({
   themes,
   onThemeSelect: (id) => {
     if (themeSync) themeSync.select(id);
+  },
+  onResetKnobs: () => {
+    applyDifficultyToConfig(CONFIG, currentDifficultyId);
   },
 });
 
@@ -238,6 +247,12 @@ function syncUrl() {
     if (url.searchParams.get('mode') === 'classic') {
       url.searchParams.delete('mode');
     }
+  }
+  if (currentDifficultyId && currentDifficultyId !== DEFAULT_DIFFICULTY) {
+    url.searchParams.set('difficulty', currentDifficultyId);
+  } else {
+    url.searchParams.delete('difficulty');
+    url.searchParams.delete('diff');
   }
   url.hash = `#${currentModeId}`;
   const next = `${url.pathname}${url.search}${url.hash}`;
@@ -469,6 +484,20 @@ welcomeModeSelect.addEventListener('change', () => {
   setMode(welcomeModeSelect.value);
 });
 
+if (difficultySelect) {
+  difficultySelect.addEventListener('change', () => {
+    if (difficultySync) difficultySync.set(difficultySelect.value);
+    // Drop focus so arrow keys drive the game, not the select.
+    difficultySelect.blur();
+  });
+}
+
+if (welcomeDifficultySelect) {
+  welcomeDifficultySelect.addEventListener('change', () => {
+    if (difficultySync) difficultySync.set(welcomeDifficultySelect.value);
+  });
+}
+
 window.addEventListener('hashchange', () => {
   const id = location.hash.slice(1);
   if (id && id !== currentModeId) setMode(id, { sync: false });
@@ -528,6 +557,12 @@ function startPlay() {
   markDirty();
 }
 
+function formatPauseSummary() {
+  const M = MODES.find((m) => m.id === currentModeId) || MODES[0];
+  const diffLabel = difficultySync ? difficultySync.getInfo().shortLabel : 'Normal';
+  return `${M.label} · ${isClassic ? 'Classic 2D' : 'Signature 3D'} · ${diffLabel}`;
+}
+
 function setPaused(next) {
   if (!welcomeOverlay.hidden) return;
   paused = !!next;
@@ -535,8 +570,7 @@ function setPaused(next) {
     lastFocusedEl = document.activeElement;
     closeMenus(null);
     helpOverlay.hidden = true;
-    const M = MODES.find((m) => m.id === currentModeId) || MODES[0];
-    pauseSummary.textContent = `${M.label} · ${isClassic ? 'Classic 2D' : 'Signature 3D'}`;
+    pauseSummary.textContent = formatPauseSummary();
     pauseOverlay.hidden = false;
     pauseResumeBtn.focus();
   } else {
@@ -584,8 +618,7 @@ pauseRestartBtn.addEventListener('click', () => {
 });
 pauseToggleClassicBtn.addEventListener('click', () => {
   setClassicMode(!isClassic);
-  const M = MODES.find((m) => m.id === currentModeId) || MODES[0];
-  pauseSummary.textContent = `${M.label} · ${isClassic ? 'Classic 2D' : 'Signature 3D'}`;
+  pauseSummary.textContent = formatPauseSummary();
 });
 pauseHelpBtn.addEventListener('click', openHelp);
 pauseMenuBtn.addEventListener('click', openWelcome);
@@ -641,6 +674,26 @@ function checkRoundRecording() {
 }
 
 // --- Boot Initial State ---
+
+difficultySync = createDifficultySync({
+  onApply(info, { source }) {
+    currentDifficultyId = info.id;
+    applyDifficultyToConfig(CONFIG, info.id);
+    if (difficultySelect) difficultySelect.value = info.id;
+    if (welcomeDifficultySelect) welcomeDifficultySelect.value = info.id;
+    controls.syncFromConfig();
+    if (mode && source !== 'boot' && source !== 'url') {
+      resetMode();
+      syncUrl();
+      if (paused && pauseSummary) {
+        pauseSummary.textContent = formatPauseSummary();
+      }
+    }
+  },
+});
+
+difficultySync.populateSelect(difficultySelect);
+difficultySync.populateSelect(welcomeDifficultySelect);
 
 const initialModeId = initialParams.get('game') || location.hash.slice(1) || MODES[0].id;
 setMode(initialModeId, { sync: false });

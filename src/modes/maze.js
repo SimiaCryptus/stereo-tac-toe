@@ -112,7 +112,9 @@ export class MazeMode extends Mode {
     const candidates = [];
     for (let i = 0; i < total; i++) if (!onPath[i]) candidates.push(i);
     shuffle(candidates);
-    const count = Math.min(candidates.length, Math.max(1, Math.round(total * 0.08)));
+    const density = clamp(CONFIG.MAZE_HAZARD_DENSITY ?? 0.08, 0, 0.5);
+    const count =
+      density <= 0 ? 0 : Math.min(candidates.length, Math.max(1, Math.round(total * density)));
     for (let i = 0; i < count; i++) hazards[candidates[i]] = 1;
 
     this.open = open;

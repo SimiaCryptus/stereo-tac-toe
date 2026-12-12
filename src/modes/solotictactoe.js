@@ -30,7 +30,11 @@ export class SoloTicTacToeMode extends TicTacToeMode {
     if (!this._aiTurn()) return false;
     this.timer -= dt;
     if (this.timer > 0) return false;
-    const cell = chooseMove(this.game.board, this.ai);
+    const cell = chooseMove(this.game.board, this.ai, {
+      winProb: CONFIG.TTT_WIN_PROB,
+      blockProb: CONFIG.TTT_BLOCK_PROB,
+      optimalProb: CONFIG.TTT_OPTIMAL_PROB,
+    });
     if (cell !== null) this.game.move(cell);
     return true;
   }

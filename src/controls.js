@@ -133,10 +133,10 @@ const GAME_SETTINGS = {
   ],
   tictactoe0: [{ key: 'AUTO_MOVE_SEC', label: 'Move delay (s)', min: 0.2, max: 5, step: 0.1 }],
   memory: [{ key: 'MEMORY_REVEAL_SEC', label: 'Reveal time (s)', min: 1, max: 20, step: 0.5 }],
-  outlier: [{ key: 'OUTLIER_DIFFICULTY', label: 'Difficulty', min: 1, max: 5, step: 1 }],
+  outlier: [{ key: 'OUTLIER_DIFFICULTY', label: 'Outlier subtlety', min: 1, max: 5, step: 1 }],
   maze: [{ key: 'MAZE_SIZE', label: 'Maze size (New Game)', min: 4, max: 25, step: 1 }],
   pong: [{ key: 'PONG_SPEED', label: 'Ball speed', min: 60, max: 600, step: 10 }],
-  wordsearch: [{ key: 'WORDSEARCH_SIZE', label: 'Grid size (New Game)', min: 5, max: 10, step: 1 }],
+  wordsearch: [{ key: 'WORDSEARCH_SIZE', label: 'Grid size (New Game)', min: 4, max: 10, step: 1 }],
 };
 
 export class Controls {
@@ -154,6 +154,7 @@ export class Controls {
     canvas,
     themes = [],
     onThemeSelect = null,
+    onResetKnobs = null,
   }) {
     this.appearanceEl = appearanceEl;
     this.gameEl = gameEl;
@@ -164,6 +165,7 @@ export class Controls {
     this.canvas = canvas;
     this.themes = themes;
     this.onThemeSelect = onThemeSelect;
+    this.onResetKnobs = onResetKnobs;
     this.themeButtons = new Map();
     this.inputs = new Map();
     this.gameKeys = [];
@@ -238,6 +240,7 @@ export class Controls {
     resetKnobs.textContent = 'Reset knobs';
     resetKnobs.addEventListener('click', () => {
       resetConfig();
+      if (this.onResetKnobs) this.onResetKnobs();
       this.syncFromConfig();
       this._reflectAutoPattern();
       this.onPatternChange();

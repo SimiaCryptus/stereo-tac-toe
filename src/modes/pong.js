@@ -36,11 +36,14 @@ export class PongMode extends Mode {
   _dims() {
     const W = CONFIG.WIDTH;
     const H = CONFIG.HEIGHT;
+    const basePh = Math.max(30, H * 0.2);
+    const scale = clamp(CONFIG.PONG_PADDLE_SCALE || 1.0, 0.5, 1.8);
     return {
       W,
       H,
       pw: Math.max(6, W * 0.02),
-      ph: Math.max(30, H * 0.2),
+      ph: Math.max(24, Math.min(H * 0.45, basePh * scale)),
+      aiPh: basePh,
       margin: W * 0.06,
       r: Math.max(5, Math.min(W, H) * 0.02),
     };
@@ -62,7 +65,8 @@ export class PongMode extends Mode {
     const ang = off * 1.0; // up to ~57°
     this.vx = dirX * Math.cos(ang);
     this.vy = Math.sin(ang);
-    this.speedMul = Math.min(2.2, this.speedMul * 1.06);
+    const ramp = clamp(CONFIG.PONG_SPEED_RAMP || 1.06, 1.01, 1.2);
+    this.speedMul = Math.min(2.2, this.speedMul * ramp);
   }
 
   _afterPoint(dir) {
@@ -76,7 +80,7 @@ export class PongMode extends Mode {
 
   update(dt) {
     if (this.over) return false;
-    const { W, H, pw, ph, margin, r } = this._dims();
+    const { W, H, pw, ph, aiPh, margin, r } = this._dims();
     const speed = (CONFIG.PONG_SPEED || 220) * this.speedMul;
     const paddleSpeed = Math.max(speed, 300);
 
@@ -89,8 +93,9 @@ export class PongMode extends Mode {
     // Computer paddle: chase the ball when it approaches, else recenter.
     const aiTarget = this.vx < 0 ? this.by : H / 2;
     const d = aiTarget - this.ay;
-    this.ay += Math.sign(d) * Math.min(Math.abs(d), speed * 0.75 * dt);
-    this.ay = clamp(this.ay, ph / 2, H - ph / 2);
+    const aiFactor = clamp(CONFIG.PONG_AI_SPEED_FACTOR || 0.75, 0.3, 1.3);
+    this.ay += Math.sign(d) * Math.min(Math.abs(d), speed * aiFactor * dt);
+    this.ay = clamp(this.ay, aiPh / 2, H - aiPh / 2);
 
     if (this.serveDelay > 0) {
       this.serveDelay -= dt;
@@ -117,10 +122,10 @@ export class PongMode extends Mode {
       this.vx < 0 &&
       prevX - r > lx &&
       this.bx - r <= lx &&
-      Math.abs(this.by - this.ay) <= ph / 2 + r
+      Math.abs(this.by - this.ay) <= aiPh / 2 + r
     ) {
       this.bx = lx + r;
-      this._bounce(this.ay, ph, 1);
+      this._bounce(this.ay, aiPh, 1);
     } else if (
       this.vx > 0 &&
       prevX + r < rx &&
@@ -197,7 +202,7 @@ export class PongMode extends Mode {
   render(buf, w, h) {
     const D = CONFIG.DEPTH_LEVELS;
     const { LINE_THICKNESS } = CONFIG;
-    const { W, H, pw, ph, margin, r } = this._dims();
+    const { W, H, pw, ph, aiPh, margin, r } = this._dims();
 
     buf.fill(D.BACKGROUND);
 
@@ -221,7 +226,7 @@ export class PongMode extends Mode {
     }
 
     // Paddles.
-    fillRect(buf, w, h, margin, this.ay - ph / 2, margin + pw, this.ay + ph / 2, D.MARK);
+    fillRect(buf, w, h, margin, this.ay - aiPh / 2, margin + pw, this.ay + aiPh / 2, D.MARK);
     fillRect(buf, w, h, W - margin - pw, this.py - ph / 2, W - margin, this.py + ph / 2, D.MARK);
 
     // Ball.
