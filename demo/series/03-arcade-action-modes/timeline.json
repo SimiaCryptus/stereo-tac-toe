@@ -3,45 +3,36 @@
   "slug": "03-arcade-action-modes",
   "title": "Episode 3 — Stereo Pong & Depth Maze",
   "projectName": "Stereo Arcade",
-  "generatedAt": "2026-12-10T20:16:32.602Z",
-  "clockOriginEpochMs": 1796933714530,
+  "generatedAt": "2026-12-17T05:41:30.606Z",
+  "clockOriginEpochMs": 1797485751454,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "videoRelPath": "video.mp4",
-    "srtRelPath": "video.srt",
-    "vttRelPath": "video.vtt",
-    "durationMs": 71160,
-    "rawVideoDurationMs": 70640
+    "durationMs": 339152
   },
   "segments": {
     "introSplash": {
-      "startMs": 3,
-      "endMs": 2501,
-      "durationMs": 2498,
+      "startMs": 10,
+      "endMs": 2522,
+      "durationMs": 2512,
       "label": "Stereo Pong & Depth Maze"
     },
     "gameplay": {
-      "startMs": 2501,
-      "endMs": 66959,
-      "durationMs": 64458,
+      "startMs": 2522,
+      "endMs": 339152,
+      "durationMs": 336630,
       "label": "gameplay"
     },
-    "outroSplash": {
-      "startMs": 66959,
-      "endMs": 70827,
-      "durationMs": 3868,
-      "label": "Explore Stereo Arcade · Autostereogram Games"
-    },
+    "outroSplash": null,
     "sections": [
       {
         "title": "Episode 3: Stereo Pong rally and Depth Maze navigation",
-        "status": "passed",
+        "status": "failed",
         "startMs": 0,
-        "endMs": 70828,
-        "durationMs": 70901
+        "endMs": 299890,
+        "durationMs": 300002
       }
     ]
   },
@@ -49,33 +40,38 @@
     {
       "kind": "splash_intro",
       "label": "Stereo Pong & Depth Maze",
-      "startMs": 3,
-      "endMs": 2501,
+      "startMs": 10,
+      "endMs": 2522,
       "box": {
-        "x": 165.1,
-        "y": 305.5,
-        "width": 1109.7,
-        "height": 410.9,
-        "normX": 0.1147,
-        "normY": 0.3055,
-        "normWidth": 0.7706,
-        "normHeight": 0.4109
+        "x": 168.4,
+        "y": 313.7,
+        "width": 1103.2,
+        "height": 408.5,
+        "normX": 0.1169,
+        "normY": 0.3137,
+        "normWidth": 0.7661,
+        "normHeight": 0.4085
       },
       "data": {
         "badge": "Episode 3",
         "title": "Stereo Pong & Depth Maze",
         "subtitle": "Real-time paddle rallies and procedurally generated labyrinths rendered in a live depth field.",
-        "commands": ["Pong", "Mouse / ↑↓", "Maze", "Arrow Keys"],
+        "commands": [
+          "Pong",
+          "Mouse / ↑↓",
+          "Maze",
+          "Arrow Keys"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2498
+      "durationMs": 2512
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2786,
-      "endMs": 10626,
+      "startMs": 2964,
+      "endMs": 10804,
       "durationMs": 7840,
       "data": {
         "cueIndex": 1,
@@ -84,652 +80,6 @@
         "provider": "elevenlabs"
       },
       "id": 2
-    },
-    {
-      "kind": "click",
-      "label": "game-btn",
-      "startMs": 3470,
-      "endMs": 3862,
-      "point": {
-        "x": 175.6,
-        "y": 22.6,
-        "normX": 0.1219,
-        "normY": 0.0226
-      },
-      "box": {
-        "x": 137.6,
-        "y": 8,
-        "width": 76,
-        "height": 29.2,
-        "normX": 0.0956,
-        "normY": 0.008,
-        "normWidth": 0.0528,
-        "normHeight": 0.0292
-      },
-      "target": {
-        "tag": "button",
-        "id": "game-btn",
-        "className": "menu-btn",
-        "text": "Game ▾"
-      },
-      "data": {
-        "button": "left",
-        "glideStartMs": 2820
-      },
-      "id": 3,
-      "durationMs": 392
-    },
-    {
-      "kind": "select",
-      "label": "mode",
-      "startMs": 3862,
-      "endMs": 5465,
-      "point": {
-        "x": 307.6,
-        "y": 97.1,
-        "normX": 0.2136,
-        "normY": 0.0971
-      },
-      "box": {
-        "x": 150.6,
-        "y": 83.6,
-        "width": 314,
-        "height": 27,
-        "normX": 0.1046,
-        "normY": 0.0836,
-        "normWidth": 0.2181,
-        "normHeight": 0.027
-      },
-      "target": {
-        "tag": "select",
-        "id": "mode",
-        "text": "Tic-Tac-Toe Tic-Tac-Toe (1-player) Tic-Tac-Toe (0-player) Memory Spot the Outlie"
-      },
-      "data": {
-        "value": "pong"
-      },
-      "id": 4,
-      "durationMs": 1603
-    },
-    {
-      "kind": "click",
-      "label": "game-btn",
-      "startMs": 11778,
-      "endMs": 14058,
-      "point": {
-        "x": 175.6,
-        "y": 22.6,
-        "normX": 0.1219,
-        "normY": 0.0226
-      },
-      "box": {
-        "x": 137.6,
-        "y": 8,
-        "width": 76,
-        "height": 29.2,
-        "normX": 0.0956,
-        "normY": 0.008,
-        "normWidth": 0.0528,
-        "normHeight": 0.0292
-      },
-      "target": {
-        "tag": "button",
-        "id": "game-btn",
-        "className": "menu-btn",
-        "text": "Game ▾"
-      },
-      "data": {
-        "button": "left",
-        "glideStartMs": 5465
-      },
-      "id": 5,
-      "durationMs": 2280
-    },
-    {
-      "kind": "narration",
-      "label": "cue-2",
-      "startMs": 14705,
-      "endMs": 21745,
-      "durationMs": 7040,
-      "data": {
-        "cueIndex": 2,
-        "text": "In Depth view, the center net, left and right paddles, and moving ball each float on their own elevation plane.",
-        "mode": "speakDuring",
-        "provider": "elevenlabs"
-      },
-      "id": 6
-    },
-    {
-      "kind": "key",
-      "label": "d",
-      "startMs": 14705,
-      "endMs": 15508,
-      "data": {
-        "key": "d"
-      },
-      "id": 7,
-      "durationMs": 803
-    },
-    {
-      "kind": "screenshot",
-      "label": "pong-depth-rally",
-      "startMs": 22276,
-      "endMs": 22611,
-      "data": {
-        "slug": "pong-depth-rally",
-        "narrative": "Stereo Pong depth view showing the net, paddles, and ball at distinct depths.",
-        "imageRelPath": "screenshots/01-pong-depth-rally.png",
-        "index": 1
-      },
-      "id": 8,
-      "durationMs": 335
-    },
-    {
-      "kind": "narration",
-      "label": "cue-3",
-      "startMs": 22611,
-      "endMs": 29091,
-      "durationMs": 6480,
-      "data": {
-        "cueIndex": 3,
-        "text": "Glide the mouse up and down to track the ball with the right paddle, then toggle back to the stereogram mid-rally.",
-        "mode": "speakDuring",
-        "provider": "elevenlabs"
-      },
-      "id": 9
-    },
-    {
-      "kind": "hover",
-      "label": "hover",
-      "startMs": 22759,
-      "endMs": 23444,
-      "point": {
-        "x": 1154,
-        "y": 271,
-        "normX": 0.8014,
-        "normY": 0.271
-      },
-      "id": 10,
-      "durationMs": 685
-    },
-    {
-      "kind": "hover",
-      "label": "hover",
-      "startMs": 23444,
-      "endMs": 24151,
-      "point": {
-        "x": 1154,
-        "y": 695,
-        "normX": 0.8014,
-        "normY": 0.695
-      },
-      "id": 11,
-      "durationMs": 707
-    },
-    {
-      "kind": "hover",
-      "label": "hover",
-      "startMs": 24151,
-      "endMs": 24723,
-      "point": {
-        "x": 1154,
-        "y": 496,
-        "normX": 0.8014,
-        "normY": 0.496
-      },
-      "id": 12,
-      "durationMs": 572
-    },
-    {
-      "kind": "key",
-      "label": "d",
-      "startMs": 24723,
-      "endMs": 25620,
-      "data": {
-        "key": "d"
-      },
-      "id": 13,
-      "durationMs": 897
-    },
-    {
-      "kind": "screenshot",
-      "label": "pong-stereogram",
-      "startMs": 30056,
-      "endMs": 31749,
-      "data": {
-        "slug": "pong-stereogram",
-        "narrative": "Live Pong rally inside the autostereogram.",
-        "imageRelPath": "screenshots/02-pong-stereogram.png",
-        "index": 2
-      },
-      "id": 14,
-      "durationMs": 1693
-    },
-    {
-      "kind": "narration",
-      "label": "cue-4",
-      "startMs": 31749,
-      "endMs": 39029,
-      "durationMs": 7280,
-      "data": {
-        "cueIndex": 4,
-        "text": "Next up is Maze. Arrow keys steer a raised disc from the top-left corner to the exit ring in the bottom-right.",
-        "mode": "speakDuring",
-        "provider": "elevenlabs"
-      },
-      "id": 15
-    },
-    {
-      "kind": "click",
-      "label": "game-btn",
-      "startMs": 38397,
-      "endMs": 40918,
-      "point": {
-        "x": 175.6,
-        "y": 22.6,
-        "normX": 0.1219,
-        "normY": 0.0226
-      },
-      "box": {
-        "x": 137.6,
-        "y": 8,
-        "width": 76,
-        "height": 29.2,
-        "normX": 0.0956,
-        "normY": 0.008,
-        "normWidth": 0.0528,
-        "normHeight": 0.0292
-      },
-      "target": {
-        "tag": "button",
-        "id": "game-btn",
-        "className": "menu-btn",
-        "text": "Game ▾"
-      },
-      "data": {
-        "button": "left",
-        "glideStartMs": 32066
-      },
-      "id": 16,
-      "durationMs": 2521
-    },
-    {
-      "kind": "select",
-      "label": "mode",
-      "startMs": 40918,
-      "endMs": 48541,
-      "point": {
-        "x": 307.6,
-        "y": 97.1,
-        "normX": 0.2136,
-        "normY": 0.0971
-      },
-      "box": {
-        "x": 150.6,
-        "y": 83.6,
-        "width": 314,
-        "height": 27,
-        "normX": 0.1046,
-        "normY": 0.0836,
-        "normWidth": 0.2181,
-        "normHeight": 0.027
-      },
-      "target": {
-        "tag": "select",
-        "id": "mode",
-        "text": "Tic-Tac-Toe Tic-Tac-Toe (1-player) Tic-Tac-Toe (0-player) Memory Spot the Outlie"
-      },
-      "data": {
-        "value": "maze"
-      },
-      "id": 17,
-      "durationMs": 7623
-    },
-    {
-      "kind": "click",
-      "label": "game-btn",
-      "startMs": 49184,
-      "endMs": 49545,
-      "point": {
-        "x": 175.6,
-        "y": 22.6,
-        "normX": 0.1219,
-        "normY": 0.0226
-      },
-      "box": {
-        "x": 137.6,
-        "y": 8,
-        "width": 76,
-        "height": 29.2,
-        "normX": 0.0956,
-        "normY": 0.008,
-        "normWidth": 0.0528,
-        "normHeight": 0.0292
-      },
-      "target": {
-        "tag": "button",
-        "id": "game-btn",
-        "className": "menu-btn",
-        "text": "Game ▾"
-      },
-      "data": {
-        "button": "left",
-        "glideStartMs": 48541
-      },
-      "id": 18,
-      "durationMs": 361
-    },
-    {
-      "kind": "key",
-      "label": "d",
-      "startMs": 49545,
-      "endMs": 50025,
-      "data": {
-        "key": "d"
-      },
-      "id": 19,
-      "durationMs": 480
-    },
-    {
-      "kind": "screenshot",
-      "label": "maze-depth-initial",
-      "startMs": 50041,
-      "endMs": 50126,
-      "data": {
-        "slug": "maze-depth-initial",
-        "narrative": "6x6 procedural Maze in depth view with start disc, X hazards, and exit ring.",
-        "imageRelPath": "screenshots/03-maze-depth-initial.png",
-        "index": 3
-      },
-      "id": 20,
-      "durationMs": 85
-    },
-    {
-      "kind": "narration",
-      "label": "cue-5",
-      "startMs": 50126,
-      "endMs": 58286,
-      "durationMs": 8160,
-      "data": {
-        "cueIndex": 5,
-        "text": "Avoid the X-shaped hazards tucked into side passages—touching one sends you right back to the start. Let's navigate a few turns.",
-        "mode": "speakDuring",
-        "provider": "elevenlabs"
-      },
-      "id": 21
-    },
-    {
-      "kind": "key",
-      "label": "ArrowRight",
-      "startMs": 50126,
-      "endMs": 50393,
-      "data": {
-        "key": "ArrowRight"
-      },
-      "id": 22,
-      "durationMs": 267
-    },
-    {
-      "kind": "key",
-      "label": "ArrowDown",
-      "startMs": 50393,
-      "endMs": 50678,
-      "data": {
-        "key": "ArrowDown"
-      },
-      "id": 23,
-      "durationMs": 285
-    },
-    {
-      "kind": "key",
-      "label": "ArrowRight",
-      "startMs": 50678,
-      "endMs": 50965,
-      "data": {
-        "key": "ArrowRight"
-      },
-      "id": 24,
-      "durationMs": 287
-    },
-    {
-      "kind": "key",
-      "label": "ArrowDown",
-      "startMs": 50965,
-      "endMs": 51236,
-      "data": {
-        "key": "ArrowDown"
-      },
-      "id": 25,
-      "durationMs": 271
-    },
-    {
-      "kind": "key",
-      "label": "ArrowLeft",
-      "startMs": 51236,
-      "endMs": 51506,
-      "data": {
-        "key": "ArrowLeft"
-      },
-      "id": 26,
-      "durationMs": 270
-    },
-    {
-      "kind": "key",
-      "label": "ArrowDown",
-      "startMs": 51506,
-      "endMs": 51777,
-      "data": {
-        "key": "ArrowDown"
-      },
-      "id": 27,
-      "durationMs": 271
-    },
-    {
-      "kind": "screenshot",
-      "label": "maze-depth-progress",
-      "startMs": 58751,
-      "endMs": 58819,
-      "data": {
-        "slug": "maze-depth-progress",
-        "narrative": "Maze after steering the raised disc through open corridors.",
-        "imageRelPath": "screenshots/04-maze-depth-progress.png",
-        "index": 4
-      },
-      "id": 28,
-      "durationMs": 68
-    },
-    {
-      "kind": "narration",
-      "label": "cue-6",
-      "startMs": 58819,
-      "endMs": 66419,
-      "durationMs": 7600,
-      "data": {
-        "cueIndex": 6,
-        "text": "You can also resize the labyrinth from the Game menu. Raise Maze size to ten and click New Game for a denser puzzle.",
-        "mode": "speakDuring",
-        "provider": "elevenlabs"
-      },
-      "id": 29
-    },
-    {
-      "kind": "click",
-      "label": "game-btn",
-      "startMs": 59449,
-      "endMs": 59799,
-      "point": {
-        "x": 175.6,
-        "y": 22.6,
-        "normX": 0.1219,
-        "normY": 0.0226
-      },
-      "box": {
-        "x": 137.6,
-        "y": 8,
-        "width": 76,
-        "height": 29.2,
-        "normX": 0.0956,
-        "normY": 0.008,
-        "normWidth": 0.0528,
-        "normHeight": 0.0292
-      },
-      "target": {
-        "tag": "button",
-        "id": "game-btn",
-        "className": "menu-btn",
-        "text": "Game ▾"
-      },
-      "data": {
-        "button": "left",
-        "glideStartMs": 58819
-      },
-      "id": 30,
-      "durationMs": 350
-    },
-    {
-      "kind": "range",
-      "label": "range",
-      "startMs": 59799,
-      "endMs": 60814,
-      "point": {
-        "x": 309.6,
-        "y": 210.3,
-        "normX": 0.215,
-        "normY": 0.2103
-      },
-      "box": {
-        "x": 152.6,
-        "y": 202.3,
-        "width": 314,
-        "height": 16,
-        "normX": 0.106,
-        "normY": 0.2023,
-        "normWidth": 0.2181,
-        "normHeight": 0.016
-      },
-      "target": {
-        "tag": "input"
-      },
-      "data": {
-        "value": 10
-      },
-      "id": 31,
-      "durationMs": 1015
-    },
-    {
-      "kind": "click",
-      "label": "game-btn",
-      "startMs": 61455,
-      "endMs": 61765,
-      "point": {
-        "x": 175.6,
-        "y": 22.6,
-        "normX": 0.1219,
-        "normY": 0.0226
-      },
-      "box": {
-        "x": 137.6,
-        "y": 8,
-        "width": 76,
-        "height": 29.2,
-        "normX": 0.0956,
-        "normY": 0.008,
-        "normWidth": 0.0528,
-        "normHeight": 0.0292
-      },
-      "target": {
-        "tag": "button",
-        "id": "game-btn",
-        "className": "menu-btn",
-        "text": "Game ▾"
-      },
-      "data": {
-        "button": "left",
-        "glideStartMs": 60814
-      },
-      "id": 32,
-      "durationMs": 310
-    },
-    {
-      "kind": "click",
-      "label": "reset",
-      "startMs": 62410,
-      "endMs": 62913,
-      "point": {
-        "x": 345.2,
-        "y": 22.6,
-        "normX": 0.2397,
-        "normY": 0.0226
-      },
-      "box": {
-        "x": 297.6,
-        "y": 9.5,
-        "width": 95.1,
-        "height": 26.2,
-        "normX": 0.2067,
-        "normY": 0.0095,
-        "normWidth": 0.066,
-        "normHeight": 0.0262
-      },
-      "target": {
-        "tag": "button",
-        "id": "reset",
-        "text": "New Game"
-      },
-      "data": {
-        "button": "left",
-        "glideStartMs": 61765
-      },
-      "id": 33,
-      "durationMs": 503
-    },
-    {
-      "kind": "screenshot",
-      "label": "maze-resized-10x10",
-      "startMs": 66883,
-      "endMs": 66955,
-      "data": {
-        "slug": "maze-resized-10x10",
-        "narrative": "Fresh 10x10 Maze generated after raising Maze size and clicking New Game.",
-        "imageRelPath": "screenshots/05-maze-resized-10x10.png",
-        "index": 5
-      },
-      "id": 34,
-      "durationMs": 72
-    },
-    {
-      "kind": "splash_outro",
-      "label": "Explore Stereo Arcade · Autostereogram Games",
-      "startMs": 66959,
-      "endMs": 70827,
-      "box": {
-        "x": 166.1,
-        "y": 228.5,
-        "width": 1107.7,
-        "height": 569.2,
-        "normX": 0.1154,
-        "normY": 0.2285,
-        "normWidth": 0.7693,
-        "normHeight": 0.5692
-      },
-      "data": {
-        "heading": "Explore Stereo Arcade · Autostereogram Games",
-        "repoUrl": "https://games.cognotik.com/games/stereo-arcade/index.html",
-        "installCmd": "npx serve games/stereo-arcade",
-        "theme": "newGame",
-        "qrBox": {
-          "x": 946.5,
-          "y": 372.2,
-          "width": 255.2,
-          "height": 281.9,
-          "normX": 0.6573,
-          "normY": 0.3722,
-          "normWidth": 0.1772,
-          "normHeight": 0.2819
-        }
-      },
-      "id": 35,
-      "durationMs": 3868
     }
   ]
 }

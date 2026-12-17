@@ -63,6 +63,11 @@ export async function waitForCanvasReady(page: Page): Promise<void> {
         status.textContent.trim().length > 0,
     );
   });
+  const welcomeOverlay = page.locator("#welcome-overlay:not([hidden])");
+  if (await welcomeOverlay.isVisible().catch(() => false)) {
+    await page.keyboard.press("Escape");
+    await welcomeOverlay.waitFor({ state: "hidden", timeout: 5000 }).catch(() => {});
+  }
   await page.evaluate(
     () =>
       new Promise<void>((resolve) =>
