@@ -3,36 +3,45 @@
   "slug": "02-solo-and-auto-modes",
   "title": "Episode 2 — Solo AI & Zero-Player Fusion Trainer",
   "projectName": "Stereo Arcade",
-  "generatedAt": "2026-12-17T05:35:48.970Z",
-  "clockOriginEpochMs": 1797485409402,
+  "generatedAt": "2026-12-17T14:25:25.578Z",
+  "clockOriginEpochMs": 1797517457591,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 339568
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 56160,
+    "rawVideoDurationMs": 55640
   },
   "segments": {
     "introSplash": {
-      "startMs": 9,
-      "endMs": 2523,
-      "durationMs": 2514,
+      "startMs": 20,
+      "endMs": 2553,
+      "durationMs": 2533,
       "label": "Solo AI & Fusion Trainer"
     },
     "gameplay": {
-      "startMs": 2523,
-      "endMs": 339568,
-      "durationMs": 337045,
+      "startMs": 2553,
+      "endMs": 51659,
+      "durationMs": 49106,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 51659,
+      "endMs": 55707,
+      "durationMs": 4048,
+      "label": "Explore Stereo Arcade · Autostereogram Games"
+    },
     "sections": [
       {
         "title": "Episode 2: 1-player AI opponent and 0-player auto-play trainer",
-        "status": "failed",
+        "status": "passed",
         "startMs": 0,
-        "endMs": 299890,
-        "durationMs": 300001
+        "endMs": 55709,
+        "durationMs": 55787
       }
     ]
   },
@@ -40,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Solo AI & Fusion Trainer",
-      "startMs": 9,
-      "endMs": 2523,
+      "startMs": 20,
+      "endMs": 2553,
       "box": {
-        "x": 168.4,
-        "y": 313.7,
-        "width": 1103.2,
-        "height": 408.5,
-        "normX": 0.1169,
-        "normY": 0.3137,
-        "normWidth": 0.7661,
-        "normHeight": 0.4085
+        "x": 163.5,
+        "y": 301.5,
+        "width": 1113,
+        "height": 412.1,
+        "normX": 0.1136,
+        "normY": 0.3015,
+        "normWidth": 0.7729,
+        "normHeight": 0.4121
       },
       "data": {
         "badge": "Episode 2",
@@ -65,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2514
+      "durationMs": 2533
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2945,
-      "endMs": 9505,
+      "startMs": 3476,
+      "endMs": 10036,
       "durationMs": 6560,
       "data": {
         "cueIndex": 1,
@@ -80,6 +89,490 @@
         "provider": "elevenlabs"
       },
       "id": 2
+    },
+    {
+      "kind": "click",
+      "label": "game-btn",
+      "startMs": 4303,
+      "endMs": 4795,
+      "point": {
+        "x": 277.4,
+        "y": 26,
+        "normX": 0.1926,
+        "normY": 0.026
+      },
+      "box": {
+        "x": 238.6,
+        "y": 8,
+        "width": 77.6,
+        "height": 36,
+        "normX": 0.1657,
+        "normY": 0.008,
+        "normWidth": 0.0539,
+        "normHeight": 0.036
+      },
+      "target": {
+        "tag": "button",
+        "id": "game-btn",
+        "className": "menu-btn",
+        "text": "Game ▾"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 3488
+      },
+      "id": 3,
+      "durationMs": 492
+    },
+    {
+      "kind": "select",
+      "label": "mode",
+      "startMs": 4795,
+      "endMs": 6324,
+      "point": {
+        "x": 423.6,
+        "y": 110.7,
+        "normX": 0.2942,
+        "normY": 0.1107
+      },
+      "box": {
+        "x": 253.2,
+        "y": 96.4,
+        "width": 340.8,
+        "height": 28.6,
+        "normX": 0.1758,
+        "normY": 0.0964,
+        "normWidth": 0.2367,
+        "normHeight": 0.0286
+      },
+      "target": {
+        "tag": "select",
+        "id": "mode",
+        "text": "Tic-Tac-Toe Tic-Tac-Toe (1-player) Tic-Tac-Toe (0-player) Memory Spot the Outlie"
+      },
+      "data": {
+        "value": "tictactoe1"
+      },
+      "id": 4,
+      "durationMs": 1529
+    },
+    {
+      "kind": "screenshot",
+      "label": "game-menu-solo",
+      "startMs": 10523,
+      "endMs": 10688,
+      "data": {
+        "slug": "game-menu-solo",
+        "narrative": "Game menu showing 1-player Tic-Tac-Toe and its Computer plays setting.",
+        "imageRelPath": "screenshots/01-game-menu-solo.png",
+        "index": 1
+      },
+      "id": 5,
+      "durationMs": 165
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 10689,
+      "endMs": 18609,
+      "durationMs": 7920,
+      "data": {
+        "cueIndex": 2,
+        "text": "In 1-player Tic-Tac-Toe, you face a computer opponent on the hidden board. Let's toggle Depth view so we can watch the AI respond.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 6
+    },
+    {
+      "kind": "click",
+      "label": "game-btn",
+      "startMs": 11450,
+      "endMs": 11847,
+      "point": {
+        "x": 277.4,
+        "y": 26,
+        "normX": 0.1926,
+        "normY": 0.026
+      },
+      "box": {
+        "x": 238.6,
+        "y": 8,
+        "width": 77.6,
+        "height": 36,
+        "normX": 0.1657,
+        "normY": 0.008,
+        "normWidth": 0.0539,
+        "normHeight": 0.036
+      },
+      "target": {
+        "tag": "button",
+        "id": "game-btn",
+        "className": "menu-btn",
+        "text": "Game ▾"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 10689
+      },
+      "id": 7,
+      "durationMs": 397
+    },
+    {
+      "kind": "key",
+      "label": "d",
+      "startMs": 11847,
+      "endMs": 12422,
+      "data": {
+        "key": "d"
+      },
+      "id": 8,
+      "durationMs": 575
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 19089,
+      "endMs": 28769,
+      "durationMs": 9680,
+      "data": {
+        "cueIndex": 3,
+        "text": "Place X in the center cell, and moments later the computer drops O into a corner. Take another cell and the AI immediately blocks or counters.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 9
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 19554,
+      "endMs": 20033,
+      "point": {
+        "x": 720,
+        "y": 485,
+        "normX": 0.5,
+        "normY": 0.485
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 19098
+      },
+      "id": 10,
+      "durationMs": 479
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 21118,
+      "endMs": 21566,
+      "point": {
+        "x": 720,
+        "y": 250,
+        "normX": 0.5,
+        "normY": 0.25
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 20698
+      },
+      "id": 11,
+      "durationMs": 448
+    },
+    {
+      "kind": "screenshot",
+      "label": "solo-ai-depth",
+      "startMs": 29245,
+      "endMs": 29344,
+      "data": {
+        "slug": "solo-ai-depth",
+        "narrative": "1-player Tic-Tac-Toe depth view after trading moves with the computer AI.",
+        "imageRelPath": "screenshots/02-solo-ai-depth.png",
+        "index": 2
+      },
+      "id": 12,
+      "durationMs": 99
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 29344,
+      "endMs": 36784,
+      "durationMs": 7440,
+      "data": {
+        "cueIndex": 4,
+        "text": "For hands-free fusion practice, switch to 0-player Tic-Tac-Toe. Two computer players trade moves at a steady pace.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 13
+    },
+    {
+      "kind": "key",
+      "label": "d",
+      "startMs": 29344,
+      "endMs": 29663,
+      "data": {
+        "key": "d"
+      },
+      "id": 14,
+      "durationMs": 319
+    },
+    {
+      "kind": "click",
+      "label": "game-btn",
+      "startMs": 30613,
+      "endMs": 31022,
+      "point": {
+        "x": 277.4,
+        "y": 26,
+        "normX": 0.1926,
+        "normY": 0.026
+      },
+      "box": {
+        "x": 238.6,
+        "y": 8,
+        "width": 77.6,
+        "height": 36,
+        "normX": 0.1657,
+        "normY": 0.008,
+        "normWidth": 0.0539,
+        "normHeight": 0.036
+      },
+      "target": {
+        "tag": "button",
+        "id": "game-btn",
+        "className": "menu-btn",
+        "text": "Game ▾"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 29675
+      },
+      "id": 15,
+      "durationMs": 409
+    },
+    {
+      "kind": "select",
+      "label": "mode",
+      "startMs": 31023,
+      "endMs": 32486,
+      "point": {
+        "x": 423.6,
+        "y": 110.7,
+        "normX": 0.2942,
+        "normY": 0.1107
+      },
+      "box": {
+        "x": 253.2,
+        "y": 96.4,
+        "width": 340.8,
+        "height": 28.6,
+        "normX": 0.1758,
+        "normY": 0.0964,
+        "normWidth": 0.2367,
+        "normHeight": 0.0286
+      },
+      "target": {
+        "tag": "select",
+        "id": "mode",
+        "text": "Tic-Tac-Toe Tic-Tac-Toe (1-player) Tic-Tac-Toe (0-player) Memory Spot the Outlie"
+      },
+      "data": {
+        "value": "tictactoe0"
+      },
+      "id": 16,
+      "durationMs": 1463
+    },
+    {
+      "kind": "screenshot",
+      "label": "game-menu-auto",
+      "startMs": 37266,
+      "endMs": 37454,
+      "data": {
+        "slug": "game-menu-auto",
+        "narrative": "0-player Tic-Tac-Toe selected with its Move delay slider.",
+        "imageRelPath": "screenshots/03-game-menu-auto.png",
+        "index": 3
+      },
+      "id": 17,
+      "durationMs": 188
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 37454,
+      "endMs": 43854,
+      "durationMs": 6400,
+      "data": {
+        "cueIndex": 5,
+        "text": "Let's dial the move delay down to half a second and close the menu so we can watch marks rise out of the noise.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 18
+    },
+    {
+      "kind": "range",
+      "label": "range",
+      "startMs": 37454,
+      "endMs": 38554,
+      "point": {
+        "x": 425.6,
+        "y": 386,
+        "normX": 0.2956,
+        "normY": 0.386
+      },
+      "box": {
+        "x": 255.2,
+        "y": 378,
+        "width": 340.8,
+        "height": 16,
+        "normX": 0.1772,
+        "normY": 0.378,
+        "normWidth": 0.2367,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input"
+      },
+      "data": {
+        "value": 0.5
+      },
+      "id": 19,
+      "durationMs": 1100
+    },
+    {
+      "kind": "click",
+      "label": "game-btn",
+      "startMs": 39277,
+      "endMs": 39715,
+      "point": {
+        "x": 277.4,
+        "y": 26,
+        "normX": 0.1926,
+        "normY": 0.026
+      },
+      "box": {
+        "x": 238.6,
+        "y": 8,
+        "width": 77.6,
+        "height": 36,
+        "normX": 0.1657,
+        "normY": 0.008,
+        "normWidth": 0.0539,
+        "normHeight": 0.036
+      },
+      "target": {
+        "tag": "button",
+        "id": "game-btn",
+        "className": "menu-btn",
+        "text": "Game ▾"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 38554
+      },
+      "id": 20,
+      "durationMs": 438
+    },
+    {
+      "kind": "screenshot",
+      "label": "auto-play-stereogram",
+      "startMs": 44350,
+      "endMs": 44537,
+      "data": {
+        "slug": "auto-play-stereogram",
+        "narrative": "0-player auto-play running inside the live stereogram.",
+        "imageRelPath": "screenshots/04-auto-play-stereogram.png",
+        "index": 4
+      },
+      "id": 21,
+      "durationMs": 187
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 44537,
+      "endMs": 50857,
+      "durationMs": 6320,
+      "data": {
+        "cueIndex": 6,
+        "text": "Peek at the depth map to follow the live tally, then press Space to pause the match whenever you want to hold a frame.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 22
+    },
+    {
+      "kind": "key",
+      "label": "d",
+      "startMs": 44537,
+      "endMs": 44982,
+      "data": {
+        "key": "d"
+      },
+      "id": 23,
+      "durationMs": 445
+    },
+    {
+      "kind": "key",
+      "label": "Space",
+      "startMs": 46393,
+      "endMs": 46882,
+      "data": {
+        "key": "Space"
+      },
+      "id": 24,
+      "durationMs": 489
+    },
+    {
+      "kind": "screenshot",
+      "label": "auto-play-paused",
+      "startMs": 51394,
+      "endMs": 51636,
+      "data": {
+        "slug": "auto-play-paused",
+        "narrative": "0-player depth view paused via Space with live tally in the status bar.",
+        "imageRelPath": "screenshots/05-auto-play-paused.png",
+        "index": 5
+      },
+      "id": 25,
+      "durationMs": 242
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Stereo Arcade · Autostereogram Games",
+      "startMs": 51659,
+      "endMs": 55707,
+      "box": {
+        "x": 168.4,
+        "y": 234.6,
+        "width": 1103.2,
+        "height": 566.8,
+        "normX": 0.1169,
+        "normY": 0.2346,
+        "normWidth": 0.7661,
+        "normHeight": 0.5668
+      },
+      "data": {
+        "heading": "Explore Stereo Arcade · Autostereogram Games",
+        "repoUrl": "https://games.cognotik.com/games/stereo-arcade/index.html",
+        "installCmd": "npx serve games/stereo-arcade",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 947.6,
+          "y": 365.9,
+          "width": 256.4,
+          "height": 283.2,
+          "normX": 0.658,
+          "normY": 0.3659,
+          "normWidth": 0.178,
+          "normHeight": 0.2832
+        }
+      },
+      "id": 26,
+      "durationMs": 4048
     }
   ]
 }

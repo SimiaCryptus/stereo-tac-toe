@@ -3,22 +3,74 @@
   "slug": "04-perception-and-tuning",
   "title": "Episode 4 — Perception Puzzles & Stereogram Tuning",
   "projectName": "Stereo Arcade",
-  "generatedAt": "2026-12-17T05:47:12.500Z",
+  "generatedAt": "2026-12-17T14:28:33.429Z",
   "theme": "dark",
   "stats": {
     "sectionsTotal": 1,
-    "sectionsPassed": 0,
-    "sectionsFailed": 1,
-    "screenshots": 0
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 7
   },
-  "video": null,
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 68.96,
+    "cueCount": 7
+  },
   "timelineRelPath": "timeline.json",
   "sections": [
     {
       "title": "Episode 4: Memory, Outlier, Word Search, and live Appearance tuning",
-      "status": "failed",
-      "entries": [],
-      "durationMs": 300002
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Memory mode depth view revealing nine distinct geometric shapes.",
+          "imageRelPath": "screenshots/01-memory-depth-reveal.png",
+          "alt": "Memory mode depth view revealing nine distinct geometric shapes."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Spot the Outlier mode displaying twelve shapes with one subtle difference.",
+          "imageRelPath": "screenshots/02-outlier-depth.png",
+          "alt": "Spot the Outlier mode displaying twelve shapes with one subtle difference."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Word Search mode with depth-rendered letters and target words in the status bar.",
+          "imageRelPath": "screenshots/03-wordsearch-depth.png",
+          "alt": "Word Search mode with depth-rendered letters and target words in the status bar."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Appearance panel exposing Stereogram, Noise, Depth, Drawing, Animation, and Resolution knobs.",
+          "imageRelPath": "screenshots/04-appearance-panel-open.png",
+          "alt": "Appearance panel exposing Stereogram, Noise, Depth, Drawing, Animation, and Resolution knobs."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Stereogram switched to high-contrast Black & White dot noise.",
+          "imageRelPath": "screenshots/05-appearance-bw-noise.png",
+          "alt": "Stereogram switched to high-contrast Black & White dot noise."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Custom eye separation, depth factor, and manual pattern width unlocked.",
+          "imageRelPath": "screenshots/06-appearance-tuned.png",
+          "alt": "Custom eye separation, depth factor, and manual pattern width unlocked."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Default RGB stereogram restored after clicking Reset knobs.",
+          "imageRelPath": "screenshots/07-appearance-restored.png",
+          "alt": "Default RGB stereogram restored after clicking Reset knobs."
+        }
+      ],
+      "durationMs": 68701
     }
   ]
 }

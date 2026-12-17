@@ -1,24 +1,24 @@
 1
-00:00:02,786 --> 00:00:10,626
+00:00:04,566 --> 00:00:12,406
 Stereo Arcade goes well beyond board games. Switch to Pong to see a continuous real-time rally encoded in depth.
 
 2
-00:00:14,705 --> 00:00:21,745
+00:00:25,591 --> 00:00:32,631
 In Depth view, the center net, left and right paddles, and moving ball each float on their own elevation plane.
 
 3
-00:00:22,611 --> 00:00:29,091
+00:00:33,654 --> 00:00:40,134
 Glide the mouse up and down to track the ball with the right paddle, then toggle back to the stereogram mid-rally.
 
 4
-00:00:31,749 --> 00:00:39,029
+00:00:44,925 --> 00:00:52,205
 Next up is Maze. Arrow keys steer a raised disc from the top-left corner to the exit ring in the bottom-right.
 
 5
-00:00:50,126 --> 00:00:58,286
+00:01:10,744 --> 00:01:18,904
 Avoid the X-shaped hazards tucked into side passages—touching one sends you right back to the start. Let's navigate a few turns.
 
 6
-00:00:58,819 --> 00:01:06,419
+00:01:19,591 --> 00:01:27,191
 You can also resize the labyrinth from the Game menu. Raise Maze size to ten and click New Game for a denser puzzle.
 
