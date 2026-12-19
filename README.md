@@ -7,7 +7,7 @@
 
 > **Play eight classic arcade and puzzle games—Tic-Tac-Toe, Pong, Maze, Memory, Spot the Outlier, and Word Search—hidden live inside a Magic Eye–style 3D autostereogram.**
 
-![Stereo Arcade screenshot](demo/series/01-magic-eye-basics/screenshots/04-stereogram-midgame.png)
+![Stereo Arcade screenshot](demo/series/01-magic-eye-basics/screenshots/04-stereogram-midgame.webp)
 
 ## Play Online
 

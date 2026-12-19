@@ -209,7 +209,7 @@
       "data": {
         "slug": "memory-depth-reveal",
         "narrative": "Memory mode depth view revealing nine distinct geometric shapes.",
-        "imageRelPath": "screenshots/01-memory-depth-reveal.png",
+        "imageRelPath": "screenshots/01-memory-depth-reveal.webp",
         "index": 1
       },
       "id": 7,
@@ -355,7 +355,7 @@
       "data": {
         "slug": "outlier-depth",
         "narrative": "Spot the Outlier mode displaying twelve shapes with one subtle difference.",
-        "imageRelPath": "screenshots/02-outlier-depth.png",
+        "imageRelPath": "screenshots/02-outlier-depth.webp",
         "index": 2
       },
       "id": 13,
@@ -483,7 +483,7 @@
       "data": {
         "slug": "wordsearch-depth",
         "narrative": "Word Search mode with depth-rendered letters and target words in the status bar.",
-        "imageRelPath": "screenshots/03-wordsearch-depth.png",
+        "imageRelPath": "screenshots/03-wordsearch-depth.webp",
         "index": 3
       },
       "id": 18,
@@ -656,7 +656,7 @@
       "data": {
         "slug": "appearance-panel-open",
         "narrative": "Appearance panel exposing Stereogram, Noise, Depth, Drawing, Animation, and Resolution knobs.",
-        "imageRelPath": "screenshots/04-appearance-panel-open.png",
+        "imageRelPath": "screenshots/04-appearance-panel-open.webp",
         "index": 4
       },
       "id": 25,
@@ -746,7 +746,7 @@
       "data": {
         "slug": "appearance-bw-noise",
         "narrative": "Stereogram switched to high-contrast Black & White dot noise.",
-        "imageRelPath": "screenshots/05-appearance-bw-noise.png",
+        "imageRelPath": "screenshots/05-appearance-bw-noise.webp",
         "index": 5
       },
       "id": 29,
@@ -896,7 +896,7 @@
       "data": {
         "slug": "appearance-tuned",
         "narrative": "Custom eye separation, depth factor, and manual pattern width unlocked.",
-        "imageRelPath": "screenshots/06-appearance-tuned.png",
+        "imageRelPath": "screenshots/06-appearance-tuned.webp",
         "index": 6
       },
       "id": 35,
@@ -990,7 +990,7 @@
       "data": {
         "slug": "appearance-restored",
         "narrative": "Default RGB stereogram restored after clicking Reset knobs.",
-        "imageRelPath": "screenshots/07-appearance-restored.png",
+        "imageRelPath": "screenshots/07-appearance-restored.webp",
         "index": 7
       },
       "id": 39,

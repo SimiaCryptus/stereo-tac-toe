@@ -98,7 +98,7 @@
       "data": {
         "slug": "initial-stereogram",
         "narrative": "Initial autostereogram view hiding the 3x3 tic-tac-toe board.",
-        "imageRelPath": "screenshots/01-initial-stereogram.png",
+        "imageRelPath": "screenshots/01-initial-stereogram.webp",
         "index": 1
       },
       "id": 3,
@@ -193,7 +193,7 @@
       "data": {
         "slug": "depth-map-empty",
         "narrative": "Pressing D reveals the raw grayscale depth map of the empty grid and cursor.",
-        "imageRelPath": "screenshots/02-depth-map-empty.png",
+        "imageRelPath": "screenshots/02-depth-map-empty.webp",
         "index": 2
       },
       "id": 10,
@@ -293,7 +293,7 @@
       "data": {
         "slug": "depth-map-midgame",
         "narrative": "Mid-game depth map showing distinct elevation layers for the grid, X/O marks, and cursor.",
-        "imageRelPath": "screenshots/03-depth-map-midgame.png",
+        "imageRelPath": "screenshots/03-depth-map-midgame.webp",
         "index": 3
       },
       "id": 16,
@@ -332,7 +332,7 @@
       "data": {
         "slug": "stereogram-midgame",
         "narrative": "Back in autostereogram view with four marks encoded in the noise field.",
-        "imageRelPath": "screenshots/04-stereogram-midgame.png",
+        "imageRelPath": "screenshots/04-stereogram-midgame.webp",
         "index": 4
       },
       "id": 19,
@@ -389,7 +389,7 @@
       "data": {
         "slug": "depth-map-victory",
         "narrative": "X wins along the main diagonal with the victory line rendered in the depth buffer.",
-        "imageRelPath": "screenshots/05-depth-map-victory.png",
+        "imageRelPath": "screenshots/05-depth-map-victory.webp",
         "index": 5
       },
       "id": 23,
@@ -450,7 +450,7 @@
       "data": {
         "slug": "board-reset",
         "narrative": "Board cleared and ready for a fresh game.",
-        "imageRelPath": "screenshots/06-board-reset.png",
+        "imageRelPath": "screenshots/06-board-reset.webp",
         "index": 6
       },
       "id": 26,

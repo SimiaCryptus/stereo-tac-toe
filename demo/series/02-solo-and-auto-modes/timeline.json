@@ -164,7 +164,7 @@
       "data": {
         "slug": "game-menu-solo",
         "narrative": "Game menu showing 1-player Tic-Tac-Toe and its Computer plays setting.",
-        "imageRelPath": "screenshots/01-game-menu-solo.png",
+        "imageRelPath": "screenshots/01-game-menu-solo.webp",
         "index": 1
       },
       "id": 5,
@@ -287,7 +287,7 @@
       "data": {
         "slug": "solo-ai-depth",
         "narrative": "1-player Tic-Tac-Toe depth view after trading moves with the computer AI.",
-        "imageRelPath": "screenshots/02-solo-ai-depth.png",
+        "imageRelPath": "screenshots/02-solo-ai-depth.webp",
         "index": 2
       },
       "id": 12,
@@ -392,7 +392,7 @@
       "data": {
         "slug": "game-menu-auto",
         "narrative": "0-player Tic-Tac-Toe selected with its Move delay slider.",
-        "imageRelPath": "screenshots/03-game-menu-auto.png",
+        "imageRelPath": "screenshots/03-game-menu-auto.webp",
         "index": 3
       },
       "id": 17,
@@ -484,7 +484,7 @@
       "data": {
         "slug": "auto-play-stereogram",
         "narrative": "0-player auto-play running inside the live stereogram.",
-        "imageRelPath": "screenshots/04-auto-play-stereogram.png",
+        "imageRelPath": "screenshots/04-auto-play-stereogram.webp",
         "index": 4
       },
       "id": 21,
@@ -534,7 +534,7 @@
       "data": {
         "slug": "auto-play-paused",
         "narrative": "0-player depth view paused via Space with live tally in the status bar.",
-        "imageRelPath": "screenshots/05-auto-play-paused.png",
+        "imageRelPath": "screenshots/05-auto-play-paused.webp",
         "index": 5
       },
       "id": 25,

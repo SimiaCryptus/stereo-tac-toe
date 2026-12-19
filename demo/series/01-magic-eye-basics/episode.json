@@ -30,37 +30,37 @@
         {
           "kind": "screenshot",
           "text": "Initial autostereogram view hiding the 3x3 tic-tac-toe board.",
-          "imageRelPath": "screenshots/01-initial-stereogram.png",
+          "imageRelPath": "screenshots/01-initial-stereogram.webp",
           "alt": "Initial autostereogram view hiding the 3x3 tic-tac-toe board."
         },
         {
           "kind": "screenshot",
           "text": "Pressing D reveals the raw grayscale depth map of the empty grid and cursor.",
-          "imageRelPath": "screenshots/02-depth-map-empty.png",
+          "imageRelPath": "screenshots/02-depth-map-empty.webp",
           "alt": "Pressing D reveals the raw grayscale depth map of the empty grid and cursor."
         },
         {
           "kind": "screenshot",
           "text": "Mid-game depth map showing distinct elevation layers for the grid, X/O marks, and cursor.",
-          "imageRelPath": "screenshots/03-depth-map-midgame.png",
+          "imageRelPath": "screenshots/03-depth-map-midgame.webp",
           "alt": "Mid-game depth map showing distinct elevation layers for the grid, X/O marks, and cursor."
         },
         {
           "kind": "screenshot",
           "text": "Back in autostereogram view with four marks encoded in the noise field.",
-          "imageRelPath": "screenshots/04-stereogram-midgame.png",
+          "imageRelPath": "screenshots/04-stereogram-midgame.webp",
           "alt": "Back in autostereogram view with four marks encoded in the noise field."
         },
         {
           "kind": "screenshot",
           "text": "X wins along the main diagonal with the victory line rendered in the depth buffer.",
-          "imageRelPath": "screenshots/05-depth-map-victory.png",
+          "imageRelPath": "screenshots/05-depth-map-victory.webp",
           "alt": "X wins along the main diagonal with the victory line rendered in the depth buffer."
         },
         {
           "kind": "screenshot",
           "text": "Board cleared and ready for a fresh game.",
-          "imageRelPath": "screenshots/06-board-reset.png",
+          "imageRelPath": "screenshots/06-board-reset.webp",
           "alt": "Board cleared and ready for a fresh game."
         }
       ],

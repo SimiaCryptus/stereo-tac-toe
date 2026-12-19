@@ -30,31 +30,31 @@
         {
           "kind": "screenshot",
           "text": "Game menu showing 1-player Tic-Tac-Toe and its Computer plays setting.",
-          "imageRelPath": "screenshots/01-game-menu-solo.png",
+          "imageRelPath": "screenshots/01-game-menu-solo.webp",
           "alt": "Game menu showing 1-player Tic-Tac-Toe and its Computer plays setting."
         },
         {
           "kind": "screenshot",
           "text": "1-player Tic-Tac-Toe depth view after trading moves with the computer AI.",
-          "imageRelPath": "screenshots/02-solo-ai-depth.png",
+          "imageRelPath": "screenshots/02-solo-ai-depth.webp",
           "alt": "1-player Tic-Tac-Toe depth view after trading moves with the computer AI."
         },
         {
           "kind": "screenshot",
           "text": "0-player Tic-Tac-Toe selected with its Move delay slider.",
-          "imageRelPath": "screenshots/03-game-menu-auto.png",
+          "imageRelPath": "screenshots/03-game-menu-auto.webp",
           "alt": "0-player Tic-Tac-Toe selected with its Move delay slider."
         },
         {
           "kind": "screenshot",
           "text": "0-player auto-play running inside the live stereogram.",
-          "imageRelPath": "screenshots/04-auto-play-stereogram.png",
+          "imageRelPath": "screenshots/04-auto-play-stereogram.webp",
           "alt": "0-player auto-play running inside the live stereogram."
         },
         {
           "kind": "screenshot",
           "text": "0-player depth view paused via Space with live tally in the status bar.",
-          "imageRelPath": "screenshots/05-auto-play-paused.png",
+          "imageRelPath": "screenshots/05-auto-play-paused.webp",
           "alt": "0-player depth view paused via Space with live tally in the status bar."
         }
       ],

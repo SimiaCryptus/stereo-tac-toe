@@ -30,43 +30,43 @@
         {
           "kind": "screenshot",
           "text": "Memory mode depth view revealing nine distinct geometric shapes.",
-          "imageRelPath": "screenshots/01-memory-depth-reveal.png",
+          "imageRelPath": "screenshots/01-memory-depth-reveal.webp",
           "alt": "Memory mode depth view revealing nine distinct geometric shapes."
         },
         {
           "kind": "screenshot",
           "text": "Spot the Outlier mode displaying twelve shapes with one subtle difference.",
-          "imageRelPath": "screenshots/02-outlier-depth.png",
+          "imageRelPath": "screenshots/02-outlier-depth.webp",
           "alt": "Spot the Outlier mode displaying twelve shapes with one subtle difference."
         },
         {
           "kind": "screenshot",
           "text": "Word Search mode with depth-rendered letters and target words in the status bar.",
-          "imageRelPath": "screenshots/03-wordsearch-depth.png",
+          "imageRelPath": "screenshots/03-wordsearch-depth.webp",
           "alt": "Word Search mode with depth-rendered letters and target words in the status bar."
         },
         {
           "kind": "screenshot",
           "text": "Appearance panel exposing Stereogram, Noise, Depth, Drawing, Animation, and Resolution knobs.",
-          "imageRelPath": "screenshots/04-appearance-panel-open.png",
+          "imageRelPath": "screenshots/04-appearance-panel-open.webp",
           "alt": "Appearance panel exposing Stereogram, Noise, Depth, Drawing, Animation, and Resolution knobs."
         },
         {
           "kind": "screenshot",
           "text": "Stereogram switched to high-contrast Black & White dot noise.",
-          "imageRelPath": "screenshots/05-appearance-bw-noise.png",
+          "imageRelPath": "screenshots/05-appearance-bw-noise.webp",
           "alt": "Stereogram switched to high-contrast Black & White dot noise."
         },
         {
           "kind": "screenshot",
           "text": "Custom eye separation, depth factor, and manual pattern width unlocked.",
-          "imageRelPath": "screenshots/06-appearance-tuned.png",
+          "imageRelPath": "screenshots/06-appearance-tuned.webp",
           "alt": "Custom eye separation, depth factor, and manual pattern width unlocked."
         },
         {
           "kind": "screenshot",
           "text": "Default RGB stereogram restored after clicking Reset knobs.",
-          "imageRelPath": "screenshots/07-appearance-restored.png",
+          "imageRelPath": "screenshots/07-appearance-restored.webp",
           "alt": "Default RGB stereogram restored after clicking Reset knobs."
         }
       ],
