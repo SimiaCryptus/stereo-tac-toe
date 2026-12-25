@@ -3,8 +3,8 @@
   "slug": "04-perception-and-tuning",
   "title": "Episode 4 — Perception Puzzles & Stereogram Tuning",
   "projectName": "Stereo Arcade",
-  "generatedAt": "2026-12-17T14:28:33.426Z",
-  "clockOriginEpochMs": 1797517627453,
+  "generatedAt": "2026-12-25T03:03:48.500Z",
+  "clockOriginEpochMs": 1798167750862,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 68960,
-    "rawVideoDurationMs": 68440
+    "durationMs": 70320,
+    "rawVideoDurationMs": 69800
   },
   "segments": {
     "introSplash": {
-      "startMs": 2,
-      "endMs": 2532,
-      "durationMs": 2530,
+      "startMs": 4,
+      "endMs": 2484,
+      "durationMs": 2480,
       "label": "Perception Puzzles & Tuning"
     },
     "gameplay": {
-      "startMs": 2532,
-      "endMs": 64540,
-      "durationMs": 62008,
+      "startMs": 2484,
+      "endMs": 66049,
+      "durationMs": 63565,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 64540,
-      "endMs": 68625,
-      "durationMs": 4085,
+      "startMs": 66049,
+      "endMs": 69950,
+      "durationMs": 3901,
       "label": "Explore Stereo Arcade · Autostereogram Games"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: Memory, Outlier, Word Search, and live Appearance tuning",
         "status": "passed",
         "startMs": 0,
-        "endMs": 68626,
-        "durationMs": 68701
+        "endMs": 69951,
+        "durationMs": 70011
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Perception Puzzles & Tuning",
-      "startMs": 2,
-      "endMs": 2532,
+      "startMs": 4,
+      "endMs": 2484,
       "box": {
         "x": 164.3,
         "y": 303.4,
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2530
+      "durationMs": 2480
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3309,
-      "endMs": 13069,
+      "startMs": 3175,
+      "endMs": 12935,
       "durationMs": 9760,
       "data": {
         "cueIndex": 1,
@@ -93,31 +93,31 @@
     {
       "kind": "key",
       "label": "d",
-      "startMs": 3309,
-      "endMs": 3650,
+      "startMs": 3175,
+      "endMs": 3490,
       "data": {
         "key": "d"
       },
       "id": 3,
-      "durationMs": 341
+      "durationMs": 315
     },
     {
       "kind": "click",
       "label": "game-btn",
-      "startMs": 4355,
-      "endMs": 4761,
+      "startMs": 4180,
+      "endMs": 4569,
       "point": {
-        "x": 277.4,
+        "x": 176.4,
         "y": 26,
-        "normX": 0.1926,
+        "normX": 0.1225,
         "normY": 0.026
       },
       "box": {
-        "x": 238.6,
+        "x": 137.6,
         "y": 8,
         "width": 77.6,
         "height": 36,
-        "normX": 0.1657,
+        "normX": 0.0956,
         "normY": 0.008,
         "normWidth": 0.0539,
         "normHeight": 0.036
@@ -130,28 +130,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 3659
+        "glideStartMs": 3497
       },
       "id": 4,
-      "durationMs": 406
+      "durationMs": 389
     },
     {
       "kind": "select",
       "label": "mode",
-      "startMs": 4761,
-      "endMs": 5997,
+      "startMs": 4569,
+      "endMs": 5724,
       "point": {
-        "x": 423.6,
+        "x": 322.6,
         "y": 110.7,
-        "normX": 0.2942,
+        "normX": 0.224,
         "normY": 0.1107
       },
       "box": {
-        "x": 253.2,
+        "x": 152.2,
         "y": 96.4,
         "width": 340.8,
         "height": 28.6,
-        "normX": 0.1758,
+        "normX": 0.1057,
         "normY": 0.0964,
         "normWidth": 0.2367,
         "normHeight": 0.0286
@@ -165,25 +165,25 @@
         "value": "memory"
       },
       "id": 5,
-      "durationMs": 1236
+      "durationMs": 1155
     },
     {
       "kind": "click",
       "label": "game-btn",
-      "startMs": 6700,
-      "endMs": 7059,
+      "startMs": 6380,
+      "endMs": 6751,
       "point": {
-        "x": 277.4,
+        "x": 176.4,
         "y": 26,
-        "normX": 0.1926,
+        "normX": 0.1225,
         "normY": 0.026
       },
       "box": {
-        "x": 238.6,
+        "x": 137.6,
         "y": 8,
         "width": 77.6,
         "height": 36,
-        "normX": 0.1657,
+        "normX": 0.0956,
         "normY": 0.008,
         "normWidth": 0.0539,
         "normHeight": 0.036
@@ -196,16 +196,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 5997
+        "glideStartMs": 5724
       },
       "id": 6,
-      "durationMs": 359
+      "durationMs": 371
     },
     {
       "kind": "screenshot",
       "label": "memory-depth-reveal",
-      "startMs": 13553,
-      "endMs": 13649,
+      "startMs": 13408,
+      "endMs": 13817,
       "data": {
         "slug": "memory-depth-reveal",
         "narrative": "Memory mode depth view revealing nine distinct geometric shapes.",
@@ -213,13 +213,13 @@
         "index": 1
       },
       "id": 7,
-      "durationMs": 96
+      "durationMs": 409
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13649,
-      "endMs": 22209,
+      "startMs": 13818,
+      "endMs": 22378,
       "durationMs": 8560,
       "data": {
         "cueIndex": 2,
@@ -232,20 +232,20 @@
     {
       "kind": "click",
       "label": "game-btn",
-      "startMs": 14335,
-      "endMs": 14715,
+      "startMs": 14472,
+      "endMs": 14843,
       "point": {
-        "x": 277.4,
+        "x": 176.4,
         "y": 26,
-        "normX": 0.1926,
+        "normX": 0.1225,
         "normY": 0.026
       },
       "box": {
-        "x": 238.6,
+        "x": 137.6,
         "y": 8,
         "width": 77.6,
         "height": 36,
-        "normX": 0.1657,
+        "normX": 0.0956,
         "normY": 0.008,
         "normWidth": 0.0539,
         "normHeight": 0.036
@@ -258,28 +258,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13657
+        "glideStartMs": 13823
       },
       "id": 9,
-      "durationMs": 380
+      "durationMs": 371
     },
     {
       "kind": "select",
       "label": "mode",
-      "startMs": 14715,
-      "endMs": 15903,
+      "startMs": 14843,
+      "endMs": 15994,
       "point": {
-        "x": 423.6,
+        "x": 322.6,
         "y": 110.7,
-        "normX": 0.2942,
+        "normX": 0.224,
         "normY": 0.1107
       },
       "box": {
-        "x": 253.2,
+        "x": 152.2,
         "y": 96.4,
         "width": 340.8,
         "height": 28.6,
-        "normX": 0.1758,
+        "normX": 0.1057,
         "normY": 0.0964,
         "normWidth": 0.2367,
         "normHeight": 0.0286
@@ -293,25 +293,25 @@
         "value": "outlier"
       },
       "id": 10,
-      "durationMs": 1188
+      "durationMs": 1151
     },
     {
       "kind": "click",
       "label": "game-btn",
-      "startMs": 16567,
-      "endMs": 16926,
+      "startMs": 16621,
+      "endMs": 16975,
       "point": {
-        "x": 277.4,
+        "x": 176.4,
         "y": 26,
-        "normX": 0.1926,
+        "normX": 0.1225,
         "normY": 0.026
       },
       "box": {
-        "x": 238.6,
+        "x": 137.6,
         "y": 8,
         "width": 77.6,
         "height": 36,
-        "normX": 0.1657,
+        "normX": 0.0956,
         "normY": 0.008,
         "normWidth": 0.0539,
         "normHeight": 0.036
@@ -324,16 +324,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 15903
+        "glideStartMs": 15994
       },
       "id": 11,
-      "durationMs": 359
+      "durationMs": 354
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 17439,
-      "endMs": 17907,
+      "startMs": 17543,
+      "endMs": 18030,
       "point": {
         "x": 557,
         "y": 355,
@@ -342,16 +342,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 16936
+        "glideStartMs": 16997
       },
       "id": 12,
-      "durationMs": 468
+      "durationMs": 487
     },
     {
       "kind": "screenshot",
       "label": "outlier-depth",
-      "startMs": 22693,
-      "endMs": 22789,
+      "startMs": 22861,
+      "endMs": 23298,
       "data": {
         "slug": "outlier-depth",
         "narrative": "Spot the Outlier mode displaying twelve shapes with one subtle difference.",
@@ -359,13 +359,13 @@
         "index": 2
       },
       "id": 13,
-      "durationMs": 96
+      "durationMs": 437
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 22789,
-      "endMs": 31909,
+      "startMs": 23298,
+      "endMs": 32418,
       "durationMs": 9120,
       "data": {
         "cueIndex": 3,
@@ -378,20 +378,20 @@
     {
       "kind": "click",
       "label": "game-btn",
-      "startMs": 23512,
-      "endMs": 23900,
+      "startMs": 23946,
+      "endMs": 24330,
       "point": {
-        "x": 277.4,
+        "x": 176.4,
         "y": 26,
-        "normX": 0.1926,
+        "normX": 0.1225,
         "normY": 0.026
       },
       "box": {
-        "x": 238.6,
+        "x": 137.6,
         "y": 8,
         "width": 77.6,
         "height": 36,
-        "normX": 0.1657,
+        "normX": 0.0956,
         "normY": 0.008,
         "normWidth": 0.0539,
         "normHeight": 0.036
@@ -404,28 +404,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 22801
+        "glideStartMs": 23304
       },
       "id": 15,
-      "durationMs": 388
+      "durationMs": 384
     },
     {
       "kind": "select",
       "label": "mode",
-      "startMs": 23900,
-      "endMs": 25124,
+      "startMs": 24330,
+      "endMs": 25447,
       "point": {
-        "x": 423.6,
+        "x": 322.6,
         "y": 110.7,
-        "normX": 0.2942,
+        "normX": 0.224,
         "normY": 0.1107
       },
       "box": {
-        "x": 253.2,
+        "x": 152.2,
         "y": 96.4,
         "width": 340.8,
         "height": 28.6,
-        "normX": 0.1758,
+        "normX": 0.1057,
         "normY": 0.0964,
         "normWidth": 0.2367,
         "normHeight": 0.0286
@@ -439,25 +439,25 @@
         "value": "wordsearch"
       },
       "id": 16,
-      "durationMs": 1224
+      "durationMs": 1117
     },
     {
       "kind": "click",
       "label": "game-btn",
-      "startMs": 25796,
-      "endMs": 26159,
+      "startMs": 26108,
+      "endMs": 26455,
       "point": {
-        "x": 277.4,
+        "x": 176.4,
         "y": 26,
-        "normX": 0.1926,
+        "normX": 0.1225,
         "normY": 0.026
       },
       "box": {
-        "x": 238.6,
+        "x": 137.6,
         "y": 8,
         "width": 77.6,
         "height": 36,
-        "normX": 0.1657,
+        "normX": 0.0956,
         "normY": 0.008,
         "normWidth": 0.0539,
         "normHeight": 0.036
@@ -470,16 +470,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 25124
+        "glideStartMs": 25447
       },
       "id": 17,
-      "durationMs": 363
+      "durationMs": 347
     },
     {
       "kind": "screenshot",
       "label": "wordsearch-depth",
-      "startMs": 32393,
-      "endMs": 32484,
+      "startMs": 32898,
+      "endMs": 33327,
       "data": {
         "slug": "wordsearch-depth",
         "narrative": "Word Search mode with depth-rendered letters and target words in the status bar.",
@@ -487,13 +487,13 @@
         "index": 3
       },
       "id": 18,
-      "durationMs": 91
+      "durationMs": 429
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 32484,
-      "endMs": 39684,
+      "startMs": 33327,
+      "endMs": 40527,
       "durationMs": 7200,
       "data": {
         "cueIndex": 4,
@@ -506,31 +506,31 @@
     {
       "kind": "key",
       "label": "d",
-      "startMs": 32484,
-      "endMs": 32814,
+      "startMs": 33327,
+      "endMs": 33798,
       "data": {
         "key": "d"
       },
       "id": 20,
-      "durationMs": 330
+      "durationMs": 471
     },
     {
       "kind": "click",
       "label": "game-btn",
-      "startMs": 33498,
-      "endMs": 33883,
+      "startMs": 34453,
+      "endMs": 34839,
       "point": {
-        "x": 277.4,
+        "x": 176.4,
         "y": 26,
-        "normX": 0.1926,
+        "normX": 0.1225,
         "normY": 0.026
       },
       "box": {
-        "x": 238.6,
+        "x": 137.6,
         "y": 8,
         "width": 77.6,
         "height": 36,
-        "normX": 0.1657,
+        "normX": 0.0956,
         "normY": 0.008,
         "normWidth": 0.0539,
         "normHeight": 0.036
@@ -543,28 +543,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32826
+        "glideStartMs": 33805
       },
       "id": 21,
-      "durationMs": 385
+      "durationMs": 386
     },
     {
       "kind": "select",
       "label": "mode",
-      "startMs": 33883,
-      "endMs": 35294,
+      "startMs": 34839,
+      "endMs": 36320,
       "point": {
-        "x": 423.6,
+        "x": 322.6,
         "y": 110.7,
-        "normX": 0.2942,
+        "normX": 0.224,
         "normY": 0.1107
       },
       "box": {
-        "x": 253.2,
+        "x": 152.2,
         "y": 96.4,
         "width": 340.8,
         "height": 28.6,
-        "normX": 0.1758,
+        "normX": 0.1057,
         "normY": 0.0964,
         "normWidth": 0.2367,
         "normHeight": 0.0286
@@ -578,25 +578,25 @@
         "value": "tictactoe"
       },
       "id": 22,
-      "durationMs": 1411
+      "durationMs": 1481
     },
     {
       "kind": "click",
       "label": "game-btn",
-      "startMs": 35993,
-      "endMs": 36394,
+      "startMs": 37034,
+      "endMs": 37422,
       "point": {
-        "x": 277.4,
+        "x": 176.4,
         "y": 26,
-        "normX": 0.1926,
+        "normX": 0.1225,
         "normY": 0.026
       },
       "box": {
-        "x": 238.6,
+        "x": 137.6,
         "y": 8,
         "width": 77.6,
         "height": 36,
-        "normX": 0.1657,
+        "normX": 0.0956,
         "normY": 0.008,
         "normWidth": 0.0539,
         "normHeight": 0.036
@@ -609,28 +609,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35294
+        "glideStartMs": 36320
       },
       "id": 23,
-      "durationMs": 401
+      "durationMs": 388
     },
     {
       "kind": "click",
       "label": "appearance-btn",
-      "startMs": 37353,
-      "endMs": 37855,
+      "startMs": 38308,
+      "endMs": 38829,
       "point": {
-        "x": 171.8,
+        "x": 70.8,
         "y": 26,
-        "normX": 0.1193,
+        "normX": 0.0492,
         "normY": 0.026
       },
       "box": {
-        "x": 113,
+        "x": 12,
         "y": 8,
         "width": 117.6,
         "height": 36,
-        "normX": 0.0785,
+        "normX": 0.0083,
         "normY": 0.008,
         "normWidth": 0.0817,
         "normHeight": 0.036
@@ -643,16 +643,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 36394
+        "glideStartMs": 37422
       },
       "id": 24,
-      "durationMs": 502
+      "durationMs": 521
     },
     {
       "kind": "screenshot",
       "label": "appearance-panel-open",
-      "startMs": 40211,
-      "endMs": 40522,
+      "startMs": 41008,
+      "endMs": 41592,
       "data": {
         "slug": "appearance-panel-open",
         "narrative": "Appearance panel exposing Stereogram, Noise, Depth, Drawing, Animation, and Resolution knobs.",
@@ -660,13 +660,13 @@
         "index": 4
       },
       "id": 25,
-      "durationMs": 311
+      "durationMs": 584
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 40522,
-      "endMs": 47722,
+      "startMs": 41592,
+      "endMs": 48792,
       "durationMs": 7200,
       "data": {
         "cueIndex": 5,
@@ -679,20 +679,20 @@
     {
       "kind": "select",
       "label": "select",
-      "startMs": 40522,
-      "endMs": 42798,
+      "startMs": 41593,
+      "endMs": 43113,
       "point": {
-        "x": 533,
+        "x": 432,
         "y": 135.7,
-        "normX": 0.3701,
+        "normX": 0.3,
         "normY": 0.1357
       },
       "box": {
-        "x": 414.6,
+        "x": 313.6,
         "y": 121.4,
         "width": 236.8,
         "height": 28.6,
-        "normX": 0.2879,
+        "normX": 0.2178,
         "normY": 0.1214,
         "normWidth": 0.1645,
         "normHeight": 0.0286
@@ -705,25 +705,25 @@
         "value": "grayscale"
       },
       "id": 27,
-      "durationMs": 2276
+      "durationMs": 1520
     },
     {
       "kind": "select",
       "label": "select",
-      "startMs": 42798,
-      "endMs": 44622,
+      "startMs": 43113,
+      "endMs": 44600,
       "point": {
-        "x": 533,
+        "x": 432,
         "y": 135.7,
-        "normX": 0.3701,
+        "normX": 0.3,
         "normY": 0.1357
       },
       "box": {
-        "x": 414.6,
+        "x": 313.6,
         "y": 121.4,
         "width": 236.8,
         "height": 28.6,
-        "normX": 0.2879,
+        "normX": 0.2178,
         "normY": 0.1214,
         "normWidth": 0.1645,
         "normHeight": 0.0286
@@ -736,13 +736,13 @@
         "value": "bw"
       },
       "id": 28,
-      "durationMs": 1824
+      "durationMs": 1487
     },
     {
       "kind": "screenshot",
       "label": "appearance-bw-noise",
-      "startMs": 48212,
-      "endMs": 48546,
+      "startMs": 49258,
+      "endMs": 49828,
       "data": {
         "slug": "appearance-bw-noise",
         "narrative": "Stereogram switched to high-contrast Black & White dot noise.",
@@ -750,13 +750,13 @@
         "index": 5
       },
       "id": 29,
-      "durationMs": 334
+      "durationMs": 570
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 48546,
-      "endMs": 55826,
+      "startMs": 49828,
+      "endMs": 57108,
       "durationMs": 7280,
       "data": {
         "cueIndex": 6,
@@ -769,20 +769,20 @@
     {
       "kind": "select",
       "label": "select",
-      "startMs": 48546,
-      "endMs": 50559,
+      "startMs": 49828,
+      "endMs": 51150,
       "point": {
-        "x": 259,
+        "x": 158,
         "y": 135.7,
-        "normX": 0.1799,
+        "normX": 0.1097,
         "normY": 0.1357
       },
       "box": {
-        "x": 140.6,
+        "x": 39.6,
         "y": 121.4,
         "width": 236.8,
         "height": 28.6,
-        "normX": 0.0976,
+        "normX": 0.0275,
         "normY": 0.1214,
         "normWidth": 0.1645,
         "normHeight": 0.0286
@@ -795,25 +795,25 @@
         "value": "ribbon"
       },
       "id": 31,
-      "durationMs": 2013
+      "durationMs": 1322
     },
     {
       "kind": "range",
       "label": "range",
-      "startMs": 50559,
-      "endMs": 52401,
+      "startMs": 51151,
+      "endMs": 52238,
       "point": {
-        "x": 261,
+        "x": 160,
         "y": 217.9,
-        "normX": 0.1813,
+        "normX": 0.1111,
         "normY": 0.2179
       },
       "box": {
-        "x": 142.6,
+        "x": 41.6,
         "y": 209.9,
         "width": 236.8,
         "height": 16,
-        "normX": 0.099,
+        "normX": 0.0289,
         "normY": 0.2099,
         "normWidth": 0.1645,
         "normHeight": 0.016
@@ -825,25 +825,25 @@
         "value": 220
       },
       "id": 32,
-      "durationMs": 1842
+      "durationMs": 1087
     },
     {
       "kind": "range",
       "label": "range",
-      "startMs": 52401,
-      "endMs": 54336,
+      "startMs": 52238,
+      "endMs": 53523,
       "point": {
-        "x": 261,
+        "x": 160,
         "y": 394.9,
-        "normX": 0.1813,
+        "normX": 0.1111,
         "normY": 0.3949
       },
       "box": {
-        "x": 142.6,
+        "x": 41.6,
         "y": 386.9,
         "width": 236.8,
         "height": 16,
-        "normX": 0.099,
+        "normX": 0.0289,
         "normY": 0.3869,
         "normWidth": 0.1645,
         "normHeight": 0.016
@@ -855,25 +855,25 @@
         "value": 0.55
       },
       "id": 33,
-      "durationMs": 1935
+      "durationMs": 1285
     },
     {
       "kind": "click",
       "label": "click",
-      "startMs": 55383,
-      "endMs": 56540,
+      "startMs": 54191,
+      "endMs": 54976,
       "point": {
-        "x": 367.9,
+        "x": 266.9,
         "y": 268.2,
-        "normX": 0.2555,
+        "normX": 0.1854,
         "normY": 0.2682
       },
       "box": {
-        "x": 361.4,
+        "x": 260.4,
         "y": 261.7,
         "width": 13,
         "height": 13,
-        "normX": 0.251,
+        "normX": 0.1808,
         "normY": 0.2617,
         "normWidth": 0.009,
         "normHeight": 0.013
@@ -883,16 +883,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 54336
+        "glideStartMs": 53523
       },
       "id": 34,
-      "durationMs": 1157
+      "durationMs": 785
     },
     {
       "kind": "screenshot",
       "label": "appearance-tuned",
-      "startMs": 56559,
-      "endMs": 56887,
+      "startMs": 57572,
+      "endMs": 58143,
       "data": {
         "slug": "appearance-tuned",
         "narrative": "Custom eye separation, depth factor, and manual pattern width unlocked.",
@@ -900,13 +900,13 @@
         "index": 6
       },
       "id": 35,
-      "durationMs": 328
+      "durationMs": 571
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 56887,
-      "endMs": 63687,
+      "startMs": 58143,
+      "endMs": 64943,
       "durationMs": 6800,
       "data": {
         "cueIndex": 7,
@@ -919,20 +919,20 @@
     {
       "kind": "click",
       "label": "Reset knobs",
-      "startMs": 58110,
-      "endMs": 59391,
+      "startMs": 58807,
+      "endMs": 59650,
       "point": {
-        "x": 766.4,
+        "x": 665.4,
         "y": 797.4,
-        "normX": 0.5322,
+        "normX": 0.4621,
         "normY": 0.7974
       },
       "box": {
-        "x": 712.4,
+        "x": 611.4,
         "y": 1057.4,
         "width": 108,
         "height": 36,
-        "normX": 0.4947,
+        "normX": 0.4246,
         "normY": 1.0574,
         "normWidth": 0.075,
         "normHeight": 0.036
@@ -943,28 +943,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 56888
+        "glideStartMs": 58144
       },
       "id": 37,
-      "durationMs": 1281
+      "durationMs": 843
     },
     {
       "kind": "click",
       "label": "appearance-btn",
-      "startMs": 60689,
-      "endMs": 61323,
+      "startMs": 60317,
+      "endMs": 60748,
       "point": {
-        "x": 171.8,
+        "x": 70.8,
         "y": 26,
-        "normX": 0.1193,
+        "normX": 0.0492,
         "normY": 0.026
       },
       "box": {
-        "x": 113,
+        "x": 12,
         "y": 8,
         "width": 117.6,
         "height": 36,
-        "normX": 0.0785,
+        "normX": 0.0083,
         "normY": 0.008,
         "normWidth": 0.0817,
         "normHeight": 0.036
@@ -977,16 +977,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 59391
+        "glideStartMs": 59650
       },
       "id": 38,
-      "durationMs": 634
+      "durationMs": 431
     },
     {
       "kind": "screenshot",
       "label": "appearance-restored",
-      "startMs": 64228,
-      "endMs": 64503,
+      "startMs": 65412,
+      "endMs": 66043,
       "data": {
         "slug": "appearance-restored",
         "narrative": "Default RGB stereogram restored after clicking Reset knobs.",
@@ -994,22 +994,22 @@
         "index": 7
       },
       "id": 39,
-      "durationMs": 275
+      "durationMs": 631
     },
     {
       "kind": "splash_outro",
       "label": "Explore Stereo Arcade · Autostereogram Games",
-      "startMs": 64540,
-      "endMs": 68625,
+      "startMs": 66049,
+      "endMs": 69950,
       "box": {
-        "x": 164.3,
-        "y": 223.6,
-        "width": 1111.5,
-        "height": 571.1,
-        "normX": 0.1141,
-        "normY": 0.2236,
-        "normWidth": 0.7718,
-        "normHeight": 0.5711
+        "x": 167.2,
+        "y": 231.4,
+        "width": 1105.6,
+        "height": 568,
+        "normX": 0.1161,
+        "normY": 0.2314,
+        "normWidth": 0.7678,
+        "normHeight": 0.568
       },
       "data": {
         "heading": "Explore Stereo Arcade · Autostereogram Games",
@@ -1017,18 +1017,18 @@
         "installCmd": "npx serve games/stereo-arcade",
         "theme": "newGame",
         "qrBox": {
-          "x": 947.3,
-          "y": 367.7,
-          "width": 256,
-          "height": 282.8,
-          "normX": 0.6578,
-          "normY": 0.3677,
-          "normWidth": 0.1778,
-          "normHeight": 0.2828
+          "x": 946,
+          "y": 374.8,
+          "width": 254.7,
+          "height": 281.3,
+          "normX": 0.657,
+          "normY": 0.3748,
+          "normWidth": 0.1769,
+          "normHeight": 0.2813
         }
       },
       "id": 40,
-      "durationMs": 4085
+      "durationMs": 3901
     }
   ]
 }
