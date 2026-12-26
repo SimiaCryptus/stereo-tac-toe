@@ -180,7 +180,13 @@ const audioSync = createAudioSync({
   },
 });
 
+const playtestStartAt = performance.now();
+let playtestPaddleHits = 0;
+
 function handleModeAudio(type, data) {
+  if (type === 'paddle' && data?.isPlayer) {
+    playtestPaddleHits += 1;
+  }
   if (!audio.unlocked) return;
   switch (type) {
     case 'move':
@@ -983,5 +989,107 @@ document.addEventListener('keydown', (e) => {
 });
 
 window.__game = { audio, getMode: () => mode };
+
+// Standardized read-only playtest observation adapter (visible state only; no cheating)
+window.__cognotikPlaytest = Object.freeze({
+  version: 1,
+  gameId: 'stereo-arcade',
+  getConfig() {
+    const diffId = currentDifficultyId || DEFAULT_DIFFICULTY;
+    const params = new URLSearchParams();
+    if (currentModeId) params.set('game', currentModeId);
+    if (diffId && diffId !== DEFAULT_DIFFICULTY) params.set('difficulty', diffId);
+    if (isClassic) params.set('classic', '1');
+    const seed = new URLSearchParams(window.location.search).get('seed');
+    if (seed) params.set('seed', seed);
+    const qs = params.toString();
+    return {
+      difficultyId: diffId,
+      levelOrMode: isClassic ? `${currentModeId}-classic` : currentModeId,
+      seed: seed || undefined,
+      params: {
+        pongSpeed: CONFIG.PONG_SPEED,
+        pongAiSpeedFactor: CONFIG.PONG_AI_SPEED_FACTOR,
+        pongPaddleScale: CONFIG.PONG_PADDLE_SCALE,
+        pongSpeedRamp: CONFIG.PONG_SPEED_RAMP,
+      },
+      shareUrl: qs ? `../../index.html?${qs}` : '../../index.html',
+    };
+  },
+  getPhase() {
+    if (!welcomeOverlay.hidden) return 'title';
+    if (paused) return 'paused';
+    if (currentModeId === 'pong' && mode?.over) {
+      return mode.winner === 'You' ? 'won' : 'lost';
+    }
+    if (currentModeId === 'maze' && mode?.solved) return 'won';
+    if (currentModeId === 'memory' && mode?.phase === 'done') return 'won';
+    if (currentModeId === 'tictactoe1' && mode?.game?.winner) {
+      return mode.game.winner === 'X' ? 'won' : 'lost';
+    }
+    return 'playing';
+  },
+  getMetrics() {
+    const elapsedMs = Math.max(0, Math.round(performance.now() - playtestStartAt));
+    if (currentModeId === 'pong' && mode) {
+      const scoreR = mode.scoreR ?? 0;
+      const scoreL = mode.scoreL ?? 0;
+      const speedMul = mode.speedMul ?? 1;
+      return {
+        score: scoreR * 100 + playtestPaddleHits * 15 + Math.round(Math.max(0, speedMul - 1) * 80),
+        elapsedMs,
+        lives: Math.max(0, 5 - scoreL),
+        moves: playtestPaddleHits + scoreR + scoreL,
+        progress: Math.max(0, Math.min(1, (scoreR + Math.min(2, playtestPaddleHits * 0.25)) / 5)),
+        mistakes: scoreL,
+        custom: {
+          mode: 'pong',
+          scoreR,
+          scoreL,
+          paddleHits: playtestPaddleHits,
+          speedMul: Number(speedMul.toFixed(2)),
+        },
+      };
+    }
+    return {
+      score: mode?.score ?? 0,
+      elapsedMs,
+      lives: 1,
+      moves: mode?.moves ?? 0,
+      progress: 0,
+      mistakes: mode?.hits ?? 0,
+      custom: { mode: currentModeId },
+    };
+  },
+  getVisibleState() {
+    const rect = canvas.getBoundingClientRect();
+    const canvasRect = { x: rect.left, y: rect.top, width: rect.width, height: rect.height };
+    if (currentModeId === 'pong' && mode) {
+      const dims = typeof mode._dims === 'function' ? mode._dims() : { ph: 120, aiPh: 120 };
+      return {
+        mode: 'pong',
+        width: CONFIG.WIDTH,
+        height: CONFIG.HEIGHT,
+        canvasRect,
+        paddleY: mode.py,
+        aiPaddleY: mode.ay,
+        paddleH: dims.ph,
+        ball: {
+          x: mode.bx,
+          y: mode.by,
+          vx: mode.vx,
+          vy: mode.vy,
+          serveDelay: mode.serveDelay ?? 0,
+        },
+      };
+    }
+    return {
+      mode: currentModeId,
+      width: CONFIG.WIDTH,
+      height: CONFIG.HEIGHT,
+      canvasRect,
+    };
+  },
+});
 
 requestAnimationFrame(frame);
